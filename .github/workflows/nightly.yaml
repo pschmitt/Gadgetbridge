@@ -1,0 +1,76 @@
+name: Nightly
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Accept Android SDK licenses
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Install Android SDK platform/build-tools
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36.1' 'build-tools;36.1.0'
+
+      - name: Build mainline nightly APK
+        run: ./gradlew assembleMainlineNightly --stacktrace
+
+      - name: Rename APK to a fixed filename
+        id: apk
+        run: |
+          src=$(find app/build/outputs/apk/mainline/nightly -name '*.apk' | head -n1)
+          if [ -z "$src" ]; then
+            echo "No APK found" >&2
+            exit 1
+          fi
+          dest="$(dirname "$src")/gadgetbridge-nightly.apk"
+          mv "$src" "$dest"
+          echo "path=$dest" >> "$GITHUB_OUTPUT"
+
+      - name: Move nightly tag
+        run: |
+          git tag -f nightly
+          git push origin nightly --force
+
+      - name: Record build time
+        id: date
+        run: echo "date=$(date -u +'%Y-%m-%d %H:%M UTC')" >> "$GITHUB_OUTPUT"
+
+      - name: Publish nightly release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nightly
+          name: "Nightly build"
+          body: |
+            Automated build of the latest master (${{ github.sha }}), built ${{ steps.date.outputs.date }}.
+
+            Not a stable release — see [tagged releases](../../releases) for those.
+          files: ${{ steps.apk.outputs.path }}
+          prerelease: true
+          make_latest: false
