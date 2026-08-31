@@ -1,0 +1,614 @@
+/*  Copyright (C) 2026 Vitalii Tomin
+
+    This file is part of Gadgetbridge.
+
+    Gadgetbridge is free software: you can redistribute it and/or modify
+    it under the terms of the GNU Affero General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Gadgetbridge is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU Affero General Public License for more details.
+
+    You should have received a copy of the GNU Affero General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>. */
+package nodomain.freeyourgadget.gadgetbridge.service.devices.veryfit;
+
+import android.bluetooth.BluetoothGatt;
+import android.bluetooth.BluetoothGattCharacteristic;
+import android.content.Intent;
+import android.content.SharedPreferences;
+
+import androidx.annotation.NonNull;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+import nodomain.freeyourgadget.gadgetbridge.GBApplication;
+import nodomain.freeyourgadget.gadgetbridge.database.DBHelper;
+import nodomain.freeyourgadget.gadgetbridge.activities.SettingsActivity;
+import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.DeviceSettingsPreferenceConst;
+import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventBatteryInfo;
+import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventFindPhone;
+import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventVersionInfo;
+import nodomain.freeyourgadget.gadgetbridge.devices.veryfit.VeryFitCapabilities;
+import nodomain.freeyourgadget.gadgetbridge.devices.veryfit.VeryFitConstants;
+import nodomain.freeyourgadget.gadgetbridge.devices.veryfit.VeryFitFeature;
+import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
+import nodomain.freeyourgadget.gadgetbridge.model.ActivityUser;
+import nodomain.freeyourgadget.gadgetbridge.model.Alarm;
+import nodomain.freeyourgadget.gadgetbridge.model.DeviceService;
+import nodomain.freeyourgadget.gadgetbridge.model.NotificationSpec;
+import nodomain.freeyourgadget.gadgetbridge.service.btle.AbstractBTLESingleDeviceSupport;
+import nodomain.freeyourgadget.gadgetbridge.service.btle.GattService;
+import nodomain.freeyourgadget.gadgetbridge.service.btle.TransactionBuilder;
+import nodomain.freeyourgadget.gadgetbridge.util.GB;
+import nodomain.freeyourgadget.gadgetbridge.util.preferences.DevicePrefs;
+import nodomain.freeyourgadget.gadgetbridge.util.StringUtils;
+
+/**
+ * Connection handling for the VeryFit family.
+ * <p>
+ * Newer watches challenge the host on every connect and stay silent until they get the right
+ * answer back, so the settings are only pushed once the feature tables have arrived. Older bands
+ * answer neither the bind nor the feature queries, so the same flow just falls through to pushing
+ * the settings straight away.
+ */
+public class VeryFitSupport extends AbstractBTLESingleDeviceSupport {
+    private static final Logger LOG = LoggerFactory.getLogger(VeryFitSupport.class);
+
+    private static final int TARGET_MTU = 247;
+    private static final String PREF_BIND_AUTH = "veryfit_bind_auth";
+    private static final int QUERY_TIMEOUT_MILLIS = 2000;
+    private static final int LINK_EVENT_ECHO_LEN = 12;
+    private static final int MIN_CHUNK_LEN = 20;
+
+    private final VeryFitProtocol protocol = new VeryFitProtocol();
+
+    private ByteArrayOutputStream pending;
+    private int pendingLength;
+    private byte[] pendingAuth;
+    private byte[] features;
+    private byte[] featuresExtra;
+
+    public VeryFitSupport() {
+        super(LOG);
+        addSupportedService(GattService.SERVICE_GAP.uuid);
+        addSupportedService(GattService.SERVICE_GATT.uuid);
+        addSupportedService(VeryFitConstants.UUID_SERVICE);
+    }
+
+    @Override
+    protected TransactionBuilder initializeDevice(@NonNull final TransactionBuilder builder) {
+        builder.setDeviceState(GBDevice.State.INITIALIZING);
+        builder.requestMtu(TARGET_MTU);
+        builder.notify(VeryFitConstants.UUID_CHARACTERISTIC_NOTIFY, true);
+
+        pending = null;
+        pendingAuth = null;
+        features = null;
+        featuresExtra = null;
+
+        final byte[] storedAuth = getStoredAuth();
+        if (storedAuth != null) {
+            pendingAuth = storedAuth;
+            write(builder, protocol.bindAuth(storedAuth));
+        } else {
+            write(builder, protocol.bindRequest());
+        }
+
+        // Older devices ignore both the bind and the queries, so give the answers a moment to
+        // arrive and then carry on with whatever we learned.
+        queryDevice(builder);
+        builder.sleep(QUERY_TIMEOUT_MILLIS);
+        builder.run(this::finishInitialization);
+        return builder;
+    }
+
+    private void queryDevice(final TransactionBuilder builder) {
+        write(builder, VeryFitProtocol.query(VeryFitConstants.QUERY_DEVICE));
+        write(builder, VeryFitProtocol.query(VeryFitConstants.QUERY_FEATURES));
+        write(builder, VeryFitProtocol.query(VeryFitConstants.QUERY_FEATURES_EXTRA));
+        write(builder, VeryFitProtocol.query(VeryFitConstants.QUERY_FIRMWARE));
+        write(builder, VeryFitProtocol.query(VeryFitConstants.QUERY_BATTERY));
+    }
+
+    @Override
+    public boolean useAutoConnect() {
+        return true;
+    }
+
+    @Override
+    public boolean getImplicitCallbackModify() {
+        return true;
+    }
+
+    @Override
+    public boolean getSendWriteRequestResponse() {
+        return false;
+    }
+
+    @Override
+    public boolean onCharacteristicChanged(final BluetoothGatt gatt,
+                                           final BluetoothGattCharacteristic characteristic,
+                                           final byte[] value) {
+        if (super.onCharacteristicChanged(gatt, characteristic, value)) {
+            return true;
+        }
+        if (!VeryFitConstants.UUID_CHARACTERISTIC_NOTIFY.equals(characteristic.getUuid())) {
+            return false;
+        }
+
+        final byte[] complete = reassemble(value);
+        if (complete == null) {
+            return true;
+        }
+
+        final VeryFitProtocol.Packet packet = protocol.parse(complete);
+        if (packet.kind == VeryFitProtocol.Packet.Kind.SHORT) {
+            handleShort(packet);
+        } else if (packet.kind == VeryFitProtocol.Packet.Kind.FRAMED) {
+            handleFramed(packet);
+        }
+        return true;
+    }
+
+    /**
+     * Long frames arrive split across notifications, every piece marked but only the first one
+     * carrying the header. Short packets can turn up between two pieces, so only a marked,
+     * headerless notification counts as a continuation of what is being collected.
+     */
+    private byte[] reassemble(final byte[] value) {
+        if (value.length == 0) {
+            return value;
+        }
+
+        if (pending != null) {
+            if (value[0] != VeryFitConstants.FRAME_MARKER) {
+                return value;
+            }
+            if (!VeryFitProtocol.isFramed(value)) {
+                pending.write(value, 1, value.length - 1);
+                if (pending.size() < pendingLength) {
+                    return null;
+                }
+                final byte[] complete = pending.toByteArray();
+                pending = null;
+                return complete;
+            }
+            LOG.warn("Dropping {} bytes of an unfinished frame", pending.size());
+            pending = null;
+        }
+
+        if (!VeryFitProtocol.isFramed(value)) {
+            return value;
+        }
+        pendingLength = ((value[6] & 0xff) | ((value[7] & 0xff) << 8)) + 3;
+        if (value.length >= pendingLength) {
+            return value;
+        }
+        pending = new ByteArrayOutputStream();
+        pending.write(value, 0, value.length);
+        return null;
+    }
+
+    private void handleFramed(final VeryFitProtocol.Packet packet) {
+        if (packet.cmd == VeryFitConstants.FRAMED_ALARMS_QUERY) {
+            handleAlarms(packet.payload);
+            return;
+        }
+        LOG.debug("Unhandled framed packet cmd=0x{} crc={} payload={}",
+                Integer.toHexString(packet.cmd), packet.crcValid, GB.hexdump(packet.payload));
+    }
+
+    private void handleShort(final VeryFitProtocol.Packet packet) {
+        switch (packet.group) {
+            case VeryFitConstants.GROUP_QUERY:
+                handleQueryResponse(packet);
+                break;
+            case VeryFitConstants.GROUP_BIND:
+                handleBind(packet);
+                break;
+            case VeryFitConstants.GROUP_LINK:
+                handleLink(packet);
+                break;
+            default:
+                LOG.debug("Unhandled packet {} {}", Integer.toHexString(packet.group),
+                        Integer.toHexString(packet.key));
+        }
+    }
+
+    private void handleQueryResponse(final VeryFitProtocol.Packet packet) {
+        switch ((byte) packet.key) {
+            case VeryFitConstants.QUERY_FEATURES:
+                features = packet.payload;
+                storeFeatures();
+                break;
+            case VeryFitConstants.QUERY_FEATURES_EXTRA:
+                featuresExtra = packet.payload;
+                storeFeatures();
+                break;
+            case VeryFitConstants.QUERY_BATTERY:
+                handleBattery(packet.payload);
+                break;
+            case VeryFitConstants.QUERY_FIRMWARE:
+                handleFirmware(packet.payload);
+                break;
+            default:
+                LOG.debug("Unhandled query response {}: {}", Integer.toHexString(packet.key),
+                        GB.hexdump(packet.payload));
+        }
+    }
+
+    /** Battery level, and the cell voltage in millivolts ahead of it. */
+    private void handleBattery(final byte[] payload) {
+        if (payload.length < 5) {
+            return;
+        }
+        final GBDeviceEventBatteryInfo event = new GBDeviceEventBatteryInfo();
+        event.level = payload[4] & 0xff;
+        event.voltage = ((payload[1] & 0xff) | ((payload[2] & 0xff) << 8)) / 1000f;
+        evaluateGBDeviceEvent(event);
+    }
+
+    private void handleFirmware(final byte[] payload) {
+        if (payload.length < 3) {
+            return;
+        }
+        final GBDeviceEventVersionInfo event = new GBDeviceEventVersionInfo();
+        event.fwVersion = String.format("%d.%d.%d", payload[0] & 0xff, payload[1] & 0xff, payload[2] & 0xff);
+        evaluateGBDeviceEvent(event);
+    }
+
+    private void storeFeatures() {
+        if (features == null || featuresExtra == null) {
+            return;
+        }
+        final SharedPreferences.Editor editor =
+                GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit();
+        editor.putString(VeryFitCapabilities.PREF_FEATURES, GB.hexdump(features));
+        editor.putString(VeryFitCapabilities.PREF_FEATURES_EXTRA, GB.hexdump(featuresExtra));
+        editor.apply();
+
+        final VeryFitCapabilities capabilities = getCapabilities();
+        LOG.info("Device reports {} alarm slots and features {}",
+                capabilities.getAlarmSlots(), capabilities.getFeatures());
+    }
+
+    private void finishInitialization() {
+        applyAllSettings();
+        setInitialized();
+        if (getCapabilities().supports(VeryFitFeature.FRAMED_PROTOCOL)) {
+            queryAlarms();
+        }
+    }
+
+    private void handleBind(final VeryFitProtocol.Packet packet) {
+        if (packet.key == VeryFitConstants.BIND_START) {
+            handleBindChallenge(packet.payload);
+            return;
+        }
+        if (packet.key != VeryFitConstants.BIND_AUTH && packet.key != VeryFitConstants.BIND_PLAIN_AUTH) {
+            return;
+        }
+
+        final boolean accepted = packet.payload.length >= 1 && packet.payload[0] == 0x00;
+        LOG.info("Bind {}", accepted ? "accepted" : "rejected");
+        if (accepted) {
+            if (pendingAuth != null) {
+                storeAuth(pendingAuth);
+                pendingAuth = null;
+            }
+            return;
+        }
+
+        // The watch was re-bound elsewhere; drop the stored credential and start over.
+        clearAuth();
+        pendingAuth = null;
+        final TransactionBuilder builder = createTransactionBuilder("veryfit rebind");
+        write(builder, protocol.bindRequest());
+        builder.queue();
+    }
+
+    private void handleBindChallenge(final byte[] payload) {
+        if (payload.length < 3 || payload[0] != 0x00) {
+            LOG.warn("Unusable bind challenge {}", GB.hexdump(payload));
+            return;
+        }
+        final int length = (payload[1] & 0xff) | ((payload[2] & 0xff) << 8);
+        if (length < 12 || payload.length < 15) {
+            LOG.warn("Bind challenge too short ({})", length);
+            return;
+        }
+
+        pendingAuth = VeryFitConstants.bindResponse(Arrays.copyOfRange(payload, 3, 15));
+        // Still INITIALIZING here, so this cannot go through performInitialized.
+        final TransactionBuilder builder = createTransactionBuilder("veryfit bind");
+        write(builder, protocol.bindAuth(pendingAuth));
+        builder.queue();
+    }
+
+    private void handleLink(final VeryFitProtocol.Packet packet) {
+        switch ((byte) packet.key) {
+            case VeryFitConstants.LINK_EVENT:
+                acknowledgeLinkEvent(packet.payload);
+                if (packet.payload.length > 2
+                        && packet.payload[0] == VeryFitConstants.LINK_EVENT_CHANGED
+                        && packet.payload[2] == VeryFitConstants.LINK_EVENT_CHANGED_ALARMS
+                        && getCapabilities().supports(VeryFitFeature.FRAMED_PROTOCOL)) {
+                    queryAlarms();
+                }
+                break;
+            case VeryFitConstants.LINK_FIND_PHONE:
+                handleFindPhone(packet.payload);
+                break;
+            default:
+                LOG.debug("Unhandled link event {}", Integer.toHexString(packet.key));
+        }
+    }
+
+    /** Sent as a start/stop pair, one pair per press of the watch's find-my-phone button. */
+    private void handleFindPhone(final byte[] payload) {
+        final boolean stop = payload.length > 0 && payload[0] == VeryFitConstants.LINK_FIND_PHONE_STOP;
+        final GBDeviceEventFindPhone event = new GBDeviceEventFindPhone();
+        event.event = stop ? GBDeviceEventFindPhone.Event.STOP : GBDeviceEventFindPhone.Event.START;
+        evaluateGBDeviceEvent(event);
+    }
+
+    /** The watch has its own alarm UI, so what it reports wins over what we last pushed. */
+    private void handleAlarms(final byte[] payload) {
+        LOG.info("Watch alarms: {}", VeryFitProtocol.describeAlarms(payload));
+
+        int updated = 0;
+        for (final nodomain.freeyourgadget.gadgetbridge.entities.Alarm alarm
+                : DBHelper.getAlarms(gbDevice)) {
+            final int offset = 2 + alarm.getPosition() * VeryFitConstants.ALARM_RECORD_LEN;
+            if (offset + VeryFitConstants.ALARM_RECORD_LEN > payload.length) {
+                continue;
+            }
+
+            final boolean unused = payload[offset + 1] != VeryFitConstants.ALARM_IN_USE;
+            final int repeat = payload[offset + 5] & 0xff;
+            final boolean enabled = !unused && (repeat & 1) != 0;
+            final int repetition = (repeat >> 1) & 0x7f;
+            final int hour = payload[offset + 3] & 0xff;
+            final int minute = payload[offset + 4] & 0xff;
+            final String title = new String(payload, offset + 10, VeryFitConstants.ALARM_NAME_LEN,
+                    StandardCharsets.UTF_8).split("\u0000", 2)[0];
+
+            if (alarm.getUnused() == unused && alarm.getEnabled() == enabled
+                    && alarm.getHour() == hour && alarm.getMinute() == minute
+                    && alarm.getRepetition() == repetition) {
+                continue;
+            }
+
+            LOG.debug("Alarm {} was unused={} on={} {}:{} repeat={}, watch says unused={} on={} {}:{} repeat={}",
+                    alarm.getPosition(), alarm.getUnused(), alarm.getEnabled(), alarm.getHour(),
+                    alarm.getMinute(), alarm.getRepetition(), unused, enabled, hour, minute, repetition);
+
+            alarm.setUnused(unused);
+            alarm.setEnabled(enabled);
+            alarm.setHour(hour);
+            alarm.setMinute(minute);
+            alarm.setRepetition(repetition);
+            if (!title.isEmpty()) {
+                alarm.setTitle(title);
+            }
+            DBHelper.store(alarm);
+            updated++;
+        }
+
+        if (updated > 0) {
+            LOG.info("Took {} alarm changes from the watch", updated);
+            LocalBroadcastManager.getInstance(getContext())
+                    .sendBroadcast(new Intent(DeviceService.ACTION_SAVE_ALARMS));
+        }
+    }
+
+    /** The watch wants the event echoed back without the device address it appends. */
+    private void acknowledgeLinkEvent(final byte[] payload) {
+        final byte[] echo = Arrays.copyOf(payload, Math.min(payload.length, LINK_EVENT_ECHO_LEN));
+        final TransactionBuilder builder = createTransactionBuilder("veryfit link event");
+        write(builder, VeryFitProtocol.command(VeryFitConstants.GROUP_LINK, VeryFitConstants.LINK_EVENT, echo));
+        builder.queue();
+    }
+
+    private void setInitialized() {
+        if (gbDevice.getState() == GBDevice.State.INITIALIZED) {
+            return;
+        }
+        gbDevice.setState(GBDevice.State.INITIALIZED);
+        gbDevice.sendDeviceUpdateIntent(getContext());
+    }
+
+    private void applyAllSettings() {
+        final VeryFitCapabilities capabilities = getCapabilities();
+        final DevicePrefs prefs = getDevicePrefs();
+        final TransactionBuilder builder = createTransactionBuilder("veryfit settings");
+
+        write(builder, VeryFitSettings.hostOs());
+        write(builder, VeryFitSettings.time(capabilities));
+        write(builder, VeryFitSettings.user(capabilities));
+        write(builder, VeryFitSettings.units(prefs));
+        write(builder, VeryFitSettings.stepGoal(capabilities));
+        write(builder, VeryFitSettings.findPhone(prefs));
+        write(builder, VeryFitSettings.heartRate(prefs));
+        if (capabilities.isKnown()) {
+            write(builder, VeryFitSettings.inactivity(prefs));
+            write(builder, VeryFitSettings.hydration(prefs));
+        }
+        builder.queue();
+    }
+
+    @Override
+    public void onSendConfiguration(final String config) {
+        final VeryFitCapabilities capabilities = getCapabilities();
+        final DevicePrefs prefs = getDevicePrefs();
+        final byte[] command;
+
+        switch (config) {
+            case ActivityUser.PREF_USER_HEIGHT_CM:
+            case ActivityUser.PREF_USER_WEIGHT_KG:
+            case ActivityUser.PREF_USER_GENDER:
+            case ActivityUser.PREF_USER_DATE_OF_BIRTH:
+                command = VeryFitSettings.user(capabilities);
+                break;
+            case ActivityUser.PREF_USER_STEPS_GOAL:
+                command = VeryFitSettings.stepGoal(capabilities);
+                break;
+            case SettingsActivity.PREF_UNIT_DISTANCE:
+            case SettingsActivity.PREF_UNIT_WEIGHT:
+            case SettingsActivity.PREF_UNIT_TEMPERATURE:
+            case DeviceSettingsPreferenceConst.PREF_TIMEFORMAT:
+            case DeviceSettingsPreferenceConst.PREF_LANGUAGE:
+                command = VeryFitSettings.units(prefs);
+                break;
+            case DeviceSettingsPreferenceConst.PREF_FIND_PHONE:
+                command = VeryFitSettings.findPhone(prefs);
+                break;
+            case DeviceSettingsPreferenceConst.PREF_INACTIVITY_ENABLE:
+            case DeviceSettingsPreferenceConst.PREF_INACTIVITY_START:
+            case DeviceSettingsPreferenceConst.PREF_INACTIVITY_END:
+            case DeviceSettingsPreferenceConst.PREF_INACTIVITY_THRESHOLD:
+            case DeviceSettingsPreferenceConst.PREF_INACTIVITY_MO:
+            case DeviceSettingsPreferenceConst.PREF_INACTIVITY_TU:
+            case DeviceSettingsPreferenceConst.PREF_INACTIVITY_WE:
+            case DeviceSettingsPreferenceConst.PREF_INACTIVITY_TH:
+            case DeviceSettingsPreferenceConst.PREF_INACTIVITY_FR:
+            case DeviceSettingsPreferenceConst.PREF_INACTIVITY_SA:
+            case DeviceSettingsPreferenceConst.PREF_INACTIVITY_SU:
+                command = VeryFitSettings.inactivity(prefs);
+                break;
+            case DeviceSettingsPreferenceConst.PREF_HYDRATION_SWITCH:
+            case DeviceSettingsPreferenceConst.PREF_HYDRATION_PERIOD:
+            case DeviceSettingsPreferenceConst.PREF_HYDRATION_REMINDER_START:
+            case DeviceSettingsPreferenceConst.PREF_HYDRATION_REMINDER_END:
+                command = VeryFitSettings.hydration(prefs);
+                break;
+            case DeviceSettingsPreferenceConst.PREF_AUTOHEARTRATE_SWITCH:
+            case DeviceSettingsPreferenceConst.PREF_AUTOHEARTRATE_START:
+            case DeviceSettingsPreferenceConst.PREF_AUTOHEARTRATE_END:
+                command = VeryFitSettings.heartRate(prefs);
+                break;
+            default:
+                LOG.debug("Unhandled configuration {}", config);
+                return;
+        }
+
+        send("veryfit " + config, command);
+    }
+
+    @Override
+    public void onFindDevice(final boolean start) {
+        // The vendor app only ever sends the start; the alert otherwise ends on the watch itself.
+        final byte selector = start
+                ? VeryFitConstants.APP_FIND_DEVICE_START : VeryFitConstants.APP_FIND_DEVICE_STOP;
+        send("veryfit find device", VeryFitProtocol.command(VeryFitConstants.GROUP_APP,
+                VeryFitConstants.APP_FIND_DEVICE, selector, (byte) 0, (byte) 0, (byte) 0));
+    }
+
+    @Override
+    public void onSetAlarms(final ArrayList<? extends Alarm> alarms) {
+        send("veryfit alarms", protocol.framed(VeryFitConstants.FRAMED_ALARMS,
+                VeryFitProtocol.alarms(alarms)));
+        queryAlarms();
+    }
+
+    /** Reads the list straight back, which is the only way to see whether the watch took it. */
+    private void queryAlarms() {
+        send("veryfit alarm list", protocol.framed(VeryFitConstants.FRAMED_ALARMS_QUERY,
+                new byte[]{0x00}));
+    }
+
+    @Override
+    public void onSetTime() {
+        send("veryfit set time", VeryFitSettings.time(getCapabilities()));
+    }
+
+    @Override
+    public void onNotification(final NotificationSpec notificationSpec) {
+        // The watch shows the source as the notification's header, so it wants the app's own name.
+        final String source = StringUtils.getFirstOf(notificationSpec.getSourceName(),
+                notificationSpec.getType() != null ? notificationSpec.getType().name() : "");
+        final String title = StringUtils.getFirstOf(notificationSpec.getTitle(), notificationSpec.getSender());
+        final String body = StringUtils.ensureNotNull(notificationSpec.getBody());
+
+        send("veryfit notification", protocol.framed(VeryFitConstants.FRAMED_NOTIFICATION,
+                VeryFitProtocol.notification(notificationSpec.getId(), source, title, body)));
+    }
+
+    @Override
+    public void onReboot() {
+        send("veryfit reboot", VeryFitProtocol.command(VeryFitConstants.GROUP_RESTART,
+                VeryFitConstants.RESTART_REBOOT));
+    }
+
+    private VeryFitCapabilities getCapabilities() {
+        if (features != null) {
+            return new VeryFitCapabilities(features, featuresExtra);
+        }
+        return VeryFitCapabilities.fromPreferences(getDevicePrefs());
+    }
+
+    private void send(final String task, final byte[] command) {
+        try {
+            final TransactionBuilder builder = performInitialized(task);
+            write(builder, command);
+            builder.queue();
+        } catch (final IOException e) {
+            LOG.error("Failed to run {}", task, e);
+        }
+    }
+
+    /** A frame too long for one write is split, and every piece carries the marker again. */
+    private void write(final TransactionBuilder builder, final byte[] command) {
+        final int max = Math.max(MIN_CHUNK_LEN, getMTU() - 3);
+        if (command.length <= max) {
+            builder.write(VeryFitConstants.UUID_CHARACTERISTIC_WRITE, command);
+            return;
+        }
+
+        final int chunk = max - 1;
+        for (int offset = 1; offset < command.length; offset += chunk) {
+            final int size = Math.min(chunk, command.length - offset);
+            final byte[] packet = new byte[size + 1];
+            packet[0] = VeryFitConstants.FRAME_MARKER;
+            System.arraycopy(command, offset, packet, 1, size);
+            builder.write(VeryFitConstants.UUID_CHARACTERISTIC_WRITE, packet);
+        }
+    }
+
+    private byte[] getStoredAuth() {
+        final String hex = GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress())
+                .getString(PREF_BIND_AUTH, "");
+        if (StringUtils.isNullOrEmpty(hex)) {
+            return null;
+        }
+        try {
+            return GB.hexStringToByteArray(hex);
+        } catch (final Exception e) {
+            return null;
+        }
+    }
+
+    private void storeAuth(final byte[] auth) {
+        GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit()
+                .putString(PREF_BIND_AUTH, GB.hexdump(auth))
+                .apply();
+    }
+
+    private void clearAuth() {
+        GBApplication.getDeviceSpecificSharedPrefs(gbDevice.getAddress()).edit()
+                .remove(PREF_BIND_AUTH)
+                .apply();
+    }
+}
