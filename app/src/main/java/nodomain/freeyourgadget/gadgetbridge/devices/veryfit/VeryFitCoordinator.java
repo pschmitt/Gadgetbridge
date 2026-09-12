@@ -264,6 +264,12 @@ public abstract class VeryFitCoordinator extends AbstractBLEDeviceCoordinator {
     }
 
     @Override
+    public int getContactsSlotCount(final GBDevice device) {
+        final VeryFitCapabilities capabilities = getCapabilities(device);
+        return capabilities.supports(VeryFitFeature.FRAMED_PROTOCOL) ? capabilities.getContactSlots() : 0;
+    }
+
+    @Override
     public boolean supportsAlarmTitle(@NonNull final GBDevice device) {
         return getAlarmSlotCount(device) > 0;
     }
@@ -310,6 +316,9 @@ public abstract class VeryFitCoordinator extends AbstractBLEDeviceCoordinator {
             notifications.add(R.xml.devicesettings_canned_reply_16);
         }
 
+        if (getContactsSlotCount(device) > 0) {
+            settings.addRootScreen(R.xml.devicesettings_contacts);
+        }
         settings.addRootScreen(R.xml.devicesettings_find_phone);
 
         return settings;
