@@ -32,6 +32,7 @@ import org.json.JSONException
 import org.json.JSONObject
 import org.slf4j.LoggerFactory
 import java.io.File
+import java.net.URI
 import java.security.MessageDigest
 import java.time.Instant
 import java.time.LocalDateTime
@@ -71,6 +72,12 @@ data class EndurainLoginResponse(
     /** The problem type of a refusal from 0.20 on, such as `urn:endurain:error:session-ended`. */
     val type: String? = null
 )
+
+/**
+ * Outcome of a logout: whether the server confirmed it, and from 0.21 where the identity provider
+ * session it signed in through can be ended too (`idp_logout_url`), when it has one.
+ */
+data class EndurainLogout(val confirmed: Boolean, val idpLogoutUrl: String?)
 
 /** A sign-in answer together with its HTTP status, which tells a wrong code from an ended sign-in. */
 data class EndurainAuthReply(
@@ -323,12 +330,13 @@ class EndurainApiClient(
             val headers = signInHeaders()
             headers["Content-Type"] = "application/x-www-form-urlencoded"
 
-            val responseText = InternetUtils.doStringRequest(
+            // Not redirected: the body carries the credentials.
+            val responseText = InternetUtils.doStringRequestNoRedirects(
                 uri = uri,
                 method = "POST",
                 requestHeaders = headers,
                 body = body
-            )
+            ).body
 
             return if (responseText != null) {
                 gson.fromJson(responseText, EndurainLoginResponse::class.java).also { rememberDeviceId(it) }
@@ -355,12 +363,13 @@ class EndurainApiClient(
             val headers = buildHeaders(EndurainAuthType.NONE)
             headers["Content-Type"] = "application/json"
 
-            val responseText = InternetUtils.doStringRequest(
+            // Not redirected: the body carries the credentials.
+            val responseText = InternetUtils.doStringRequestNoRedirects(
                 uri = uri,
                 method = "POST",
                 requestHeaders = headers,
                 body = body
-            )
+            ).body
 
             return if (responseText != null) {
                 gson.fromJson(responseText, EndurainLoginResponse::class.java)
@@ -383,7 +392,7 @@ class EndurainApiClient(
         try {
             val headers = signInHeaders()
             headers["Content-Type"] = "application/json"
-            val response = InternetUtils.doStringRequestWithStatus(
+            val response = InternetUtils.doStringRequestNoRedirects(
                 uri = "$baseUrl/api/v1/auth/mfa/verify".toUri(),
                 method = "POST",
                 requestHeaders = headers,
@@ -426,17 +435,28 @@ class EndurainApiClient(
         try {
             val uri = "$baseUrl/api/v1/auth/refresh".toUri()
 
-            val (headers, body) = refreshTokenRequest() ?: run {
+            fun send(): StringResponse? {
+                val (headers, body) = refreshTokenRequest() ?: return null
+                // Not redirected: from 0.21 the body carries the refresh token.
+                return InternetUtils.doStringRequestNoRedirects(
+                    uri = uri,
+                    method = "POST",
+                    requestHeaders = headers,
+                    body = body
+                )
+            }
+
+            var response = send() ?: run {
                 LOG.error("Token refresh failed: no refresh token stored")
                 return EndurainAuthReply(null, null)
             }
-
-            val response = InternetUtils.doStringRequestWithStatus(
-                uri = uri,
-                method = "POST",
-                requestHeaders = headers,
-                body = body
-            )
+            if (response.statusCode == 422 && !usesSignInSteps() &&
+                fetchVersion()?.let { Companion.usesSignInSteps(it) } == true
+            ) {
+                // Upgraded to 0.21 since its version was read: the token goes in the body now.
+                LOG.info("Endurain {} now signs in the 0.21 way, refreshing again", baseUrl)
+                response = send() ?: return EndurainAuthReply(null, null)
+            }
             if (response.body == null) {
                 LOG.error("Token refresh failed: no answer")
             }
@@ -448,17 +468,18 @@ class EndurainApiClient(
     }
 
     /**
-     * Ends the session on the server, answering whether it confirmed. The session is named by the
-     * refresh token (see [refreshTokenRequest]): the access token answers 401. The stored tokens
-     * are left to the caller.
+     * Ends the session on the server; see [EndurainLogout]. The session is named by the refresh
+     * token (see [refreshTokenRequest]): the access token answers 401. The stored tokens are left
+     * to the caller.
      */
-    fun logout(): Boolean {
+    fun logout(): EndurainLogout {
         return try {
             val (headers, body) = refreshTokenRequest() ?: run {
                 LOG.warn("Logout: no refresh token stored, no session to end")
-                return true
+                return EndurainLogout(true, null)
             }
-            val response = InternetUtils.doStringRequestWithStatus(
+            // Not redirected: from 0.21 the body carries the refresh token.
+            val response = InternetUtils.doStringRequestNoRedirects(
                 uri = "$baseUrl/api/v1/auth/logout".toUri(),
                 method = "POST",
                 requestHeaders = headers,
@@ -468,10 +489,10 @@ class EndurainApiClient(
             if (!confirmed) {
                 LOG.warn("Logout answered {}", response.statusCode)
             }
-            confirmed
+            EndurainLogout(confirmed, if (confirmed) idpLogoutUrlOf(response.body) else null)
         } catch (e: Exception) {
             LOG.error("Logout error", e)
-            false
+            EndurainLogout(false, null)
         }
     }
 
@@ -516,7 +537,7 @@ class EndurainApiClient(
         try {
             val headers = signInHeaders()
             headers["Content-Type"] = "application/json"
-            val response = InternetUtils.doStringRequestWithStatus(
+            val response = InternetUtils.doStringRequestNoRedirects(
                 uri = "$baseUrl/api/v1/auth/password-change".toUri(),
                 method = "POST",
                 requestHeaders = headers,
@@ -548,7 +569,7 @@ class EndurainApiClient(
             val headers = signInHeaders()
             headers["Content-Type"] = "application/json"
 
-            val response = InternetUtils.doStringRequestWithStatus(
+            val response = InternetUtils.doStringRequestNoRedirects(
                 uri = uri,
                 method = "POST",
                 requestHeaders = headers,
@@ -674,27 +695,37 @@ class EndurainApiClient(
         var job: JSONObject? = null
         var failure: String? = null
         var keyRefused = false
+        var jobLocation: String? = null
+        var retryAfter: Long? = null
         fun post(version: String?) {
             val headers = buildHeaders(EndurainAuthType.AUTH_TOKEN)
             headers["Idempotency-Key"] = idempotencyKeyHeaderOf(idempotencyKey, version)
             InternetUtils.uploadBinaryFile(
                 uri = "$baseUrl/api/v1/activities/upload".toUri(),
                 file = file,
-                requestHeaders = headers
+                requestHeaders = headers,
+                onHeaders = { answered ->
+                    jobLocation = headerOf(answered, "Content-Location")
+                    retryAfter = retryAfterMillisOf(headerOf(answered, "Retry-After"))
+                }
             ) { success, statusCode, responseText, reason ->
                 if (success && statusCode != null && statusCode in 200..299) {
                     job = jsonObjectOrNull(responseText)
                 } else {
                     LOG.error("Activity upload failed (status {}): {}", statusCode,
                         detailOf(responseText) ?: reason)
-                    keyRefused = statusCode == 400 &&
-                        jsonObjectOrNull(responseText)?.optString("type") == IDEMPOTENCY_KEY_INVALID_TYPE
+                    val type = jsonObjectOrNull(responseText)?.optString("type")
+                    keyRefused = statusCode == 400 && type == IDEMPOTENCY_KEY_INVALID_TYPE
                     // Too many uploads open, the same one still running (409) or a rate limit
                     // (429) pass on their own, so they fail without a reason: the next run tries
                     // again without telling the user. Anything else, a file too large (413) or of
                     // a type the server does not take (415) among them, says why.
-                    failure = if (isBusy(statusCode)) null
-                    else detailOf(responseText) ?: reason ?: statusCode?.let { "HTTP $it" }
+                    failure = when {
+                        isBusy(statusCode) -> null
+                        type == MFA_ENROLMENT_REQUIRED_TYPE ->
+                            GBApplication.getContext().getString(R.string.endurain_mfa_enrolment_required)
+                        else -> detailOf(responseText) ?: reason ?: statusCode?.let { "HTTP $it" }
+                    }
                 }
             }
         }
@@ -705,6 +736,10 @@ class EndurainApiClient(
             fetchVersion()?.let { post(it) }
         }
         var current = job ?: return EndurainJobOutcome.Failed(failure)
+        // Where the server says the job is read (0.21 on), which stays right when the version
+        // read earlier is out of date; else where this version keeps its jobs.
+        val pollUri = (jobLocationOf(baseUrl, jobLocation) ?: jobPath(current.optString("id"))).toUri()
+        var wait = retryAfter ?: JOB_POLL_MILLIS
         val deadline = System.currentTimeMillis() + JOB_WAIT_MILLIS
         while (true) {
             when (val outcome = jobOutcomeOf(current)) {
@@ -715,15 +750,22 @@ class EndurainApiClient(
                 }
                 EndurainJobOutcome.Running -> Unit
             }
-            if (System.currentTimeMillis() > deadline) {
+            if (System.currentTimeMillis() + wait > deadline) {
                 LOG.warn("Endurain upload job {} still running, leaving it to the next attempt", current.optString("id"))
                 return EndurainJobOutcome.Failed(GBApplication.getContext().getString(R.string.auto_upload_timed_out))
             }
-            Thread.sleep(JOB_POLL_MILLIS)
+            Thread.sleep(wait)
             val response = InternetUtils.doStringRequestWithStatus(
-                uri = jobPath(current.optString("id")).toUri(),
+                uri = pollUri,
                 requestHeaders = buildHeaders(EndurainAuthType.AUTH_TOKEN)
             )
+            wait = retryAfterMillisOf(response.header("Retry-After")) ?: JOB_POLL_MILLIS
+            if (isBusy(response.statusCode)) {
+                // Rate limited: the job runs on regardless, so it is asked about again.
+                LOG.info("Reading Endurain upload job {} was refused for now ({})", current.optString("id"),
+                    response.statusCode)
+                continue
+            }
             current = response.takeIf { it.statusCode in 200..299 }
                 ?.let { jsonObjectOrNull(it.body) }
                 ?: return EndurainJobOutcome.Failed(detailOf(response.body) ?: response.statusCode?.let { "HTTP $it" })
@@ -943,7 +985,7 @@ class EndurainApiClient(
     ): Boolean {
         val fields = JSONObject().apply {
             put("activity_type", activityTypeOf(activityKind))
-            if (name != null) put("name", name)
+            displayNameOf(name)?.let { put("name", it) }
             details.description?.let { put("description", it) }
             details.privateNotes?.let { put("private_notes", it) }
             details.gearId?.let { put("gear_id", jsonIdOf(it)) }
@@ -966,7 +1008,9 @@ class EndurainApiClient(
             val response = if (resourceRoutes()) {
                 val version = when (val read = getActivityDetails(activityId)) {
                     is EndurainActivityLookup.Found -> read.details.version
-                    else -> return false
+                    // Nothing left to set the fields on, and nothing a retry would change.
+                    is EndurainActivityLookup.Gone -> return true
+                    is EndurainActivityLookup.Failed -> return false
                 }
                 sendIfMatch(activityId, version) { headers ->
                     headers["Content-Type"] = "application/json"
@@ -1051,7 +1095,7 @@ class EndurainApiClient(
     fun editActivity(id: String, activityKind: ActivityKind, name: String?): Boolean {
         val fields = JSONObject().apply {
             put("activity_type", activityTypeOf(activityKind))
-            if (name != null) put("name", name)
+            displayNameOf(name)?.let { put("name", it) }
         }
         return writeActivity(id, fields)
     }
@@ -1331,16 +1375,24 @@ class EndurainApiClient(
         /**
          * Whether a refusal of `/auth/refresh` is final, so the refresh token will never be taken
          * again and only signing in again helps. 0.21 answers every refusal 401 with the problem
-         * type `urn:endurain:error:session-ended`; 0.20 answers 401 with a `detail` (a token that
-         * is invalid, expired or reused). A 401 with neither, as a proxy in front of the server may
-         * answer, says nothing about the session.
+         * type `urn:endurain:error:session-ended`; 0.20 answers 401 typed
+         * `urn:endurain:error:unauthorized` (a token that is invalid, expired or reused), and
+         * servers before it 401 with a bare `detail`. A 401 with none of these, as a proxy in
+         * front of the server may answer, says nothing about the session.
          */
         internal fun isSessionEnded(statusCode: Int?, response: EndurainLoginResponse?): Boolean {
             if (statusCode != 401 || response == null) return false
-            return response.type == SESSION_ENDED_TYPE || (response.type == null && response.detail != null)
+            return when (response.type) {
+                SESSION_ENDED_TYPE, UNAUTHORIZED_TYPE -> true
+                null -> response.detail != null
+                else -> false
+            }
         }
 
         private const val SESSION_ENDED_TYPE = "urn:endurain:error:session-ended"
+
+        /** How 0.20 types every refusal of its refresh route, all of which are final. */
+        private const val UNAUTHORIZED_TYPE = "urn:endurain:error:unauthorized"
 
         /** Reads `GET /public/idp`: a bare array up to 0.20, a page (`{items, ...}`) from 0.21. */
         internal fun parseIdentityProviders(body: String, page: Boolean): List<EndurainIdentityProvider>? {
@@ -1429,6 +1481,73 @@ class EndurainApiClient(
          * uploads open or one with the same key still running (409), or a rate limit (429).
          */
         internal fun isBusy(statusCode: Int?): Boolean = statusCode == 409 || statusCode == 429
+
+        /**
+         * [name] as 0.21 takes an activity name (`DisplayName`): without the text direction
+         * controls and other control characters it refuses, trimmed, and at most
+         * [MAX_NAME_CODE_POINTS] characters; null when nothing is left, so no name is sent and the
+         * rest of the edit still goes through.
+         */
+        internal fun displayNameOf(name: String?): String? {
+            val cleaned = name?.filterNot { it in DIRECTION_CONTROLS || it.isISOControl() }?.trim()
+            if (cleaned.isNullOrEmpty()) return null
+            if (cleaned.codePointCount(0, cleaned.length) <= MAX_NAME_CODE_POINTS) return cleaned
+            return cleaned.substring(0, cleaned.offsetByCodePoints(0, MAX_NAME_CODE_POINTS)).trimEnd()
+        }
+
+        /** The characters 0.21 refuses in a name (`core/types.py` `DIRECTION_CONTROLS`). */
+        private val DIRECTION_CONTROLS = setOf(
+            '\u200e', '\u200f', '\u061c', '\u202a', '\u202b', '\u202c', '\u202d', '\u202e',
+            '\u2066', '\u2067', '\u2068', '\u2069', '\u2060', '\ufeff'
+        )
+
+        private const val MAX_NAME_CODE_POINTS = 250
+
+        /**
+         * The `idp_logout_url` of a 0.21 logout answer, when it is an https address: it is opened
+         * in the browser, so nothing else a server might put there is.
+         */
+        internal fun idpLogoutUrlOf(body: String?): String? {
+            val url = jsonObjectOrNull(body)?.optString("idp_logout_url")?.takeIf { it.isNotBlank() }
+                ?: return null
+            return url.takeIf { it.startsWith("https://", ignoreCase = true) }
+        }
+
+        /** 0.21's refusal of an account an administrator requires two-step verification of. */
+        private const val MFA_ENROLMENT_REQUIRED_TYPE = "urn:endurain:error:mfa-enrolment-required"
+
+        /** The header [name] of [headers], looked up regardless of letter case. */
+        private fun headerOf(headers: Map<String, String>, name: String): String? =
+            headers.entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value
+
+        /**
+         * The address of a job named by a 202's `Content-Location` (`/api/v1/jobs/{id}`), on the
+         * server at [baseUrl]. An absolute address is taken only when it is on that same server,
+         * since the request carries the access token; anything else is null.
+         */
+        internal fun jobLocationOf(baseUrl: String, contentLocation: String?): String? {
+            val location = contentLocation?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+            return try {
+                val base = URI(baseUrl)
+                val origin = "${base.scheme}://${base.rawAuthority}"
+                if (location.startsWith("/") && !location.startsWith("//")) return origin + location
+                val target = URI(location)
+                if (target.isAbsolute && target.scheme.equals(base.scheme, ignoreCase = true) &&
+                    target.rawAuthority.equals(base.rawAuthority, ignoreCase = true)
+                ) location else null
+            } catch (_: Exception) {
+                null
+            }
+        }
+
+        /**
+         * A `Retry-After` given in seconds, in milliseconds and kept within a second and
+         * [MAX_RETRY_AFTER_MILLIS]; null when there is none or it is a date.
+         */
+        internal fun retryAfterMillisOf(value: String?): Long? =
+            value?.trim()?.toLongOrNull()?.let { (it * 1000).coerceIn(1000, MAX_RETRY_AFTER_MILLIS) }
+
+        private const val MAX_RETRY_AFTER_MILLIS = 30_000L
 
         /** Whether [id] is an integer id, as Endurain gave them up to 0.20; a UUID never is. */
         internal fun isLegacyId(id: String): Boolean = id.isNotEmpty() && id.all { it in '0'..'9' }

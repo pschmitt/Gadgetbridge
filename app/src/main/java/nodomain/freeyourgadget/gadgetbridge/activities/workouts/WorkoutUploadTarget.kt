@@ -21,6 +21,7 @@ import androidx.annotation.IdRes
 import androidx.annotation.StringRes
 import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.R
+import nodomain.freeyourgadget.gadgetbridge.externalservices.endurain.EndurainApiClient
 import nodomain.freeyourgadget.gadgetbridge.externalservices.endurain.EndurainTokenManager
 import nodomain.freeyourgadget.gadgetbridge.externalservices.wanderer.WandererTokenManager
 import nodomain.freeyourgadget.gadgetbridge.entities.BaseActivitySummary
@@ -44,7 +45,9 @@ data class TrackUpdateResult(
     val newRemoteActivityId: String? = null,
     val newPhotoMediaId: String? = null,
     val refusal: String? = null,
-    val unsupported: Boolean = false
+    val unsupported: Boolean = false,
+    /** False when a re-created activity did not take its name and type, which are set again then. */
+    val metadataApplied: Boolean = true
 )
 
 /** Whether a service still holds an activity it was given. [FAILED] means it could not be asked. */
@@ -211,6 +214,9 @@ object EndurainUploadTarget : WorkoutUploadTarget {
 
     override fun activityUrl(context: Context, remoteActivityId: String): String? {
         val server = serverUrl() ?: return null
+        // An id from before 0.21 names nothing on the upgraded server: no link until the next sync
+        // finds the activity again. Answered from the version already known, without a request.
+        if (EndurainApiClient.isOutdatedIdOnKnownServer(server, remoteActivityId) == true) return null
         return "${server.trimEnd('/')}/activity/$remoteActivityId"
     }
 
@@ -250,7 +256,8 @@ object EndurainUploadTarget : WorkoutUploadTarget {
             return TrackUpdateResult(
                 success = true,
                 newRemoteActivityId = result.remoteActivityId,
-                newPhotoMediaId = result.photoMediaId
+                newPhotoMediaId = result.photoMediaId,
+                metadataApplied = result.metadataApplied
             )
         }
         return TrackUpdateResult(

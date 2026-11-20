@@ -151,12 +151,65 @@ class EndurainApiClientTest : TestBase() {
     }
 
     @Test
+    fun aNameIsSentAs021TakesIt() {
+        assertEquals("Morning run", EndurainApiClient.displayNameOf("  Morning run "))
+        // Direction controls go, the letters of a right-to-left name stay.
+        assertEquals("ריצה", EndurainApiClient.displayNameOf("\u200fריצה\u200e"))
+        assertEquals("ab", EndurainApiClient.displayNameOf("a\u0000b"))
+        assertEquals(null, EndurainApiClient.displayNameOf("   "))
+        assertEquals(null, EndurainApiClient.displayNameOf("\u202e"))
+        assertEquals(null, EndurainApiClient.displayNameOf(null))
+        assertEquals(250, EndurainApiClient.displayNameOf("x".repeat(300))?.length)
+        // Cut by character, never inside a surrogate pair.
+        val emoji = "\uD83C\uDFC3"
+        val cut = EndurainApiClient.displayNameOf(emoji.repeat(300))!!
+        assertEquals(250, cut.codePointCount(0, cut.length))
+        assertTrue(cut.endsWith(emoji))
+    }
+
+    @Test
+    fun onlyAnHttpsProviderLogoutPageIsOpened() {
+        assertEquals(
+            "https://idp.example/logout?id_token_hint=x",
+            EndurainApiClient.idpLogoutUrlOf("""{"idp_logout_url":"https://idp.example/logout?id_token_hint=x"}""")
+        )
+        assertEquals(null, EndurainApiClient.idpLogoutUrlOf("""{"idp_logout_url":null}"""))
+        assertEquals(null, EndurainApiClient.idpLogoutUrlOf("""{"idp_logout_url":"intent://x"}"""))
+        assertEquals(null, EndurainApiClient.idpLogoutUrlOf("""{"idp_logout_url":"http://idp.example/logout"}"""))
+        assertEquals(null, EndurainApiClient.idpLogoutUrlOf("""{"message":"Logout successful"}"""))
+        assertEquals(null, EndurainApiClient.idpLogoutUrlOf(null))
+    }
+
+    @Test
+    fun aJobIsReadWhereTheServerSaysOnlyOnTheSameServer() {
+        val base = "https://endurain.example:8443"
+        assertEquals("$base/api/v1/jobs/$UUID", EndurainApiClient.jobLocationOf(base, "/api/v1/jobs/$UUID"))
+        assertEquals("$base/api/v1/jobs/$UUID", EndurainApiClient.jobLocationOf(base, "$base/api/v1/jobs/$UUID"))
+        assertEquals(null, EndurainApiClient.jobLocationOf(base, "https://elsewhere.example/api/v1/jobs/$UUID"))
+        assertEquals(null, EndurainApiClient.jobLocationOf(base, "http://endurain.example:8443/api/v1/jobs/$UUID"))
+        assertEquals(null, EndurainApiClient.jobLocationOf(base, "//elsewhere.example/api/v1/jobs/$UUID"))
+        assertEquals(null, EndurainApiClient.jobLocationOf(base, "jobs/$UUID"))
+        assertEquals(null, EndurainApiClient.jobLocationOf(base, null))
+    }
+
+    @Test
+    fun aRetryAfterIsKeptWithinBounds() {
+        assertEquals(2_000L, EndurainApiClient.retryAfterMillisOf("2"))
+        assertEquals(1_000L, EndurainApiClient.retryAfterMillisOf("0"))
+        assertEquals(30_000L, EndurainApiClient.retryAfterMillisOf("3600"))
+        assertEquals(null, EndurainApiClient.retryAfterMillisOf("Wed, 21 Oct 2026 07:28:00 GMT"))
+        assertEquals(null, EndurainApiClient.retryAfterMillisOf(null))
+    }
+
+    @Test
     fun aRefreshRefusedForGoodEndsTheSession() {
         fun ended(status: Int?, type: String? = null, detail: String? = null) =
             EndurainApiClient.isSessionEnded(status, EndurainLoginResponse(type = type, detail = detail))
         // v0.21: every refusal of /auth/refresh.
         assertTrue(ended(401, "urn:endurain:error:session-ended", "The session has ended. Sign in again."))
-        // v0.20: an invalid, expired or reused refresh token.
+        // v0.20.2: an invalid, expired or reused refresh token, as its problem document types it.
+        assertTrue(ended(401, "urn:endurain:error:unauthorized", "Invalid refresh token"))
+        // Before 0.20: a bare FastAPI detail.
         assertTrue(ended(401, detail = "Invalid refresh token"))
         // Not about the session: other problems, other statuses, a bare 401 from a proxy.
         assertFalse(ended(401, "urn:endurain:error:invalid-token", "Token expired"))

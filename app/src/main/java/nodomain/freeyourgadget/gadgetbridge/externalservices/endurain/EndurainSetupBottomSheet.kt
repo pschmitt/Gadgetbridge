@@ -47,6 +47,11 @@ import org.slf4j.LoggerFactory
 class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
 
     private val LOG = LoggerFactory.getLogger(EndurainSetupBottomSheet::class.java)
+
+    private companion object {
+        /** How long a return from the browser waits for the SSO callback before saying it failed. */
+        const val SSO_RETURN_GRACE_MILLIS = 1_500L
+    }
     private val prefs get() = GBApplication.getPrefs().preferences
     private val vm: EndurainSetupViewModel by viewModels()
 
@@ -73,13 +78,17 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
 
             if (sessionId != null && success) {
                 handleSsoCallback(sessionId)
-            } else {
+            } else if (vm.isSsoLaunchPending) {
+                // Anything on the phone can open the callback link, so only a sign-in this setup
+                // is waiting for is ended by it, and only a known reason is shown.
+                vm.cancelSso()
                 activity?.runOnUiThread {
                     showProgress(false)
-                    val message = error?.let { getString(R.string.service_sso_login_failed_reason, it) }
-                        ?: getString(R.string.service_sso_login_failed)
-                    Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
+                    loginTypeGroup.clearChecked()
+                    Toast.makeText(requireContext(), ssoErrorMessage(error), Toast.LENGTH_LONG).show()
                 }
+            } else {
+                activity?.runOnUiThread { resetExpiredSso() }
             }
         }
     }
@@ -197,7 +206,8 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
     private fun launchSsoLogin(provider: EndurainIdentityProvider) {
         val ssoUrl = vm.generateSsoUrl(provider.slug)
 
-        LOG.info("Launching secure browser for SSO URL: $ssoUrl")
+        // Not the address itself: it carries the PKCE challenge, which a log should not.
+        LOG.info("Launching secure browser for SSO with provider {}", provider.slug)
 
         // Launch Custom Tab (secure browser)
         val customTabsIntent = CustomTabsIntent.Builder()
@@ -219,9 +229,22 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
         }
     }
 
+    /** What to tell the user about an SSO sign-in that came back with [error] (0.21 on). */
+    private fun ssoErrorMessage(error: String?): String = getString(
+        when (error) {
+            "sso_failed" -> R.string.service_sso_error_failed
+            "sso_email_missing" -> R.string.service_sso_error_email_missing
+            "sso_email_unverified" -> R.string.service_sso_error_email_unverified
+            "sso_auto_create_disabled" -> R.string.service_sso_error_auto_create_disabled
+            "sso_link_by_email_disabled" -> R.string.service_sso_error_link_by_email_disabled
+            "sso_approval_pending" -> R.string.service_sso_error_approval_pending
+            "sso_account_disabled" -> R.string.service_sso_error_account_disabled
+            else -> R.string.service_sso_login_failed
+        }
+    )
+
     private fun handleSsoCallback(sessionId: String) {
-        showProgress(true)
-        vm.exchangeSsoSession(sessionId) { success ->
+        val accepted = vm.exchangeSsoSession(sessionId) { success ->
             activity?.runOnUiThread {
                 showProgress(false)
                 if (success && vm.step == EndurainSetupViewModel.Step.MFA_VERIFY) {
@@ -241,6 +264,7 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
                     )
                     dismiss()
                 } else {
+                    loginTypeGroup.clearChecked()
                     Toast.makeText(
                         requireContext(),
                         getString(R.string.service_sso_login_failed),
@@ -249,6 +273,39 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
                 }
             }
         }
+        if (accepted) {
+            showProgress(true)
+        } else {
+            resetExpiredSso()
+        }
+    }
+
+    /**
+     * Ends the wait for an SSO sign-in whose callback came too late to be taken, so the wizard does
+     * not stay busy. A callback this setup never asked for, at another step, changes nothing.
+     */
+    private fun resetExpiredSso() {
+        if (vm.step != EndurainSetupViewModel.Step.SSO_PROVIDERS || progress.visibility != View.VISIBLE) return
+        vm.cancelSso()
+        showProgress(false)
+        loginTypeGroup.clearChecked()
+        Toast.makeText(requireContext(), getString(R.string.service_sso_login_failed), Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Back from the browser without a callback: the server refused the sign-in on a page of
+        // its own, as it does for one started from another address than its own. A callback that
+        // is on its way still lands, since the sign-in is not dropped.
+        view?.postDelayed({
+            if (isResumed && vm.step == EndurainSetupViewModel.Step.SSO_PROVIDERS && vm.isSsoLaunchPending &&
+                progress.visibility == View.VISIBLE
+            ) {
+                showProgress(false)
+                loginTypeGroup.clearChecked()
+                Toast.makeText(requireContext(), getString(R.string.service_sso_not_completed), Toast.LENGTH_LONG).show()
+            }
+        }, SSO_RETURN_GRACE_MILLIS)
     }
 
     private fun handleServerStep() {
@@ -337,7 +394,8 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun handleMfaStep() {
-        val mfaCode = mfaInput.text.toString()
+        // A backup code (XXXX-XXXX) is taken in capitals only.
+        val mfaCode = mfaInput.text.toString().trim().uppercase()
         if (mfaCode.isBlank()) {
             mfaLayout.error = getString(R.string.required)
             return

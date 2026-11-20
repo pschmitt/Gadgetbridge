@@ -50,7 +50,14 @@ import javax.net.ssl.X509TrustManager
  * Result of an HTTP request whose body is read as text. [statusCode] and [body] are both null
  * when the request never reached the server.
  */
-data class StringResponse(val statusCode: Int?, val body: String?)
+data class StringResponse(
+    val statusCode: Int?,
+    val body: String?,
+    val headers: Map<String, String> = emptyMap()
+) {
+    /** The response header [name], looked up regardless of letter case, or null. */
+    fun header(name: String): String? = headers.entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value
+}
 
 class InternetUtils {
 
@@ -106,10 +113,33 @@ class InternetUtils {
             body: String? = null,
             allowInsecure: Boolean = false,
             onError: (reason: String) -> Unit = {},
+        ): StringResponse = stringRequest(uri, method, requestHeaders, body, allowInsecure, true, onError)
+
+        /**
+         * As [doStringRequestWithStatus], but a redirect is answered as it came rather than
+         * followed, for a request whose body carries a credential that must not be sent anywhere
+         * else. The Internet Helper app makes its requests itself, so this holds only with direct
+         * internet access.
+         */
+        fun doStringRequestNoRedirects(
+            uri: Uri,
+            method: String = "GET",
+            requestHeaders: Map<String, String> = emptyMap(),
+            body: String? = null,
+        ): StringResponse = stringRequest(uri, method, requestHeaders, body, false, false) {}
+
+        private fun stringRequest(
+            uri: Uri,
+            method: String,
+            requestHeaders: Map<String, String>,
+            body: String?,
+            allowInsecure: Boolean,
+            followRedirects: Boolean,
+            onError: (reason: String) -> Unit,
         ): StringResponse {
             val response: WebResourceResponse? = try {
                 if (GBApplication.hasDirectInternetAccess()) {
-                    directRequest(uri, method, requestHeaders, body, allowInsecure)
+                    directRequest(uri, method, requestHeaders, body, allowInsecure, followRedirects)
                 } else {
                     InternetHelperSingleton.send(
                         uri,
@@ -131,7 +161,7 @@ class InternetUtils {
 
             // Convert response InputStream to String
             val text = response.data.bufferedReader().use { it.readText() }
-            return StringResponse(response.statusCode, text)
+            return StringResponse(response.statusCode, text, response.responseHeaders ?: emptyMap())
         }
 
         @JvmOverloads
@@ -228,12 +258,14 @@ class InternetUtils {
             allowInsecure: Boolean = false,
             fileFieldName: String = "file",
             formFields: Map<String, String> = emptyMap(),
+            onHeaders: (headers: Map<String, String>) -> Unit = {},
             onComplete: (success: Boolean, statusCode: Int?, response: String?, reason: String?) -> Unit
         ) {
             var success = false
             var statusCode: Int? = null
             var responseText: String? = null
             var reason: String? = null
+            var responseHeaders: Map<String, String> = emptyMap()
 
             try {
                 if (!file.exists() || !file.canRead()) {
@@ -273,6 +305,7 @@ class InternetUtils {
 
                     statusCode = response?.statusCode
                     responseText = response?.data?.bufferedReader()?.use { it.readText() }
+                    responseHeaders = response?.responseHeaders ?: emptyMap()
                     success = response != null
                     if (!success) {
                         reason = networkFailureReason(null)
@@ -283,6 +316,7 @@ class InternetUtils {
                 reason = networkFailureReason(e)
             }
 
+            onHeaders(responseHeaders)
             onComplete(success, statusCode, responseText, reason)
         }
 
@@ -423,10 +457,13 @@ class InternetUtils {
             method: String,
             requestHeaders: Map<String, String>,
             body: String?,
-            allowInsecure: Boolean
+            allowInsecure: Boolean,
+            followRedirects: Boolean = true
         ): WebResourceResponse {
 
-            val client = if (allowInsecure) createInsecureClient() else defaultClient
+            val base = if (allowInsecure) createInsecureClient() else defaultClient
+            val client = if (followRedirects) base
+            else base.newBuilder().followRedirects(false).followSslRedirects(false).build()
 
             val builder = Request.Builder().url(uri.toString())
 

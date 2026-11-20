@@ -19,6 +19,9 @@ package nodomain.freeyourgadget.gadgetbridge.externalservices.endurain
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.preference.PreferenceFragmentCompat
@@ -89,11 +92,28 @@ object EndurainService : ExternalService {
         EndurainSetupBottomSheet().show(fragment.parentFragmentManager, "endurain_setup")
     }
 
+    /**
+     * Ends the session on the server and drops the tokens. A session that signed in through an
+     * identity provider is ended there too (0.21 on), by opening the provider's logout page.
+     */
     override fun logout(context: Context): Boolean {
         val tokenManager = EndurainTokenManager(context)
-        val confirmed = serverUrl()?.let { EndurainApiClient(it, tokenManager).logout() } ?: true
+        val result = serverUrl()?.let { EndurainApiClient(it, tokenManager).logout() }
         tokenManager.clearTokens()
-        return confirmed
+        result?.idpLogoutUrl?.let { openIdpLogout(context, it) }
+        return result?.confirmed ?: true
+    }
+
+    private fun openIdpLogout(context: Context, url: String) {
+        Handler(Looper.getMainLooper()).post {
+            try {
+                context.startActivity(
+                    Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            } catch (e: Exception) {
+                LOG.warn("Cannot open the identity provider logout page", e)
+            }
+        }
     }
 
     /** The refresh token expires, so it is renewed on a schedule rather than at the next upload. */

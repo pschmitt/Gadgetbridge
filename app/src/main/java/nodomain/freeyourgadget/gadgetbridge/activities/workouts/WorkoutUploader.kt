@@ -59,7 +59,7 @@ object WorkoutUploader {
      * summary carries no user-set name (most devices, e.g. Xiaomi/Mi Band, never set one).
      */
     fun nameFor(context: Context, summary: BaseActivitySummary): String =
-        summary.name ?: ActivityKind.fromCode(summary.activityKind).getLabel(context)
+        summary.name?.takeIf { it.isNotBlank() } ?: ActivityKind.fromCode(summary.activityKind).getLabel(context)
 
     /**
      * Builds a `.fit` file for [summary] in the cache directory and returns it.
@@ -226,11 +226,13 @@ object WorkoutUploader {
         // A photo the service did not take leaves both fingerprints unset, so the next run comes
         // back for it rather than treating the workout as fully in step.
         val photoLanded = summary.headerPhoto == null || result.photoMediaId != null
+        // So does a name and type the service did not take: the re-sync sets them again.
+        val inStep = photoLanded && result.metadataApplied
         WorkoutUploadStore.recordSuccess(
             id, target.service, result.remoteActivityId,
             if (photoLanded) WorkoutUploadStore.photoHashOf(summary.headerPhoto) else null,
             result.photoMediaId,
-            if (photoLanded) sourceHash else null,
+            if (inStep) sourceHash else null,
             WorkoutUploadStore.fileHashOf(payload),
             summaryHasTrack(summary)
         )
@@ -330,6 +332,7 @@ object WorkoutUploader {
         // The track goes first: a service that can only update one by re-creating the activity
         // gives back a new activity id, and the photo and metadata belong on the replacement.
         var recreated = false
+        var recreatedWithMetadata = true
         val payload = buildPayload(context, gbDevice, provider, target, summary, summaryData)
         val newPayloadHash = payload?.let { WorkoutUploadStore.fileHashOf(it) }
         if (payload != null && newPayloadHash != row.payloadHash) {
@@ -341,6 +344,7 @@ object WorkoutUploader {
                     update.newRemoteActivityId?.let {
                         remoteId = it
                         recreated = true
+                        recreatedWithMetadata = update.metadataApplied
                         photoMediaId = update.newPhotoMediaId
                         // The replacement is uploaded from the current workout, so it carries the
                         // current photo, but only once the media id comes back.
@@ -388,9 +392,13 @@ object WorkoutUploader {
             }
         }
 
-        if (!recreated) {
-            // A replacement activity is created with the right name and type already.
-            target.updateMetadata(context, remoteId, summary)
+        if (!recreated || !recreatedWithMetadata) {
+            // A replacement activity is created with the right name and type already, unless
+            // setting them failed. One the service did not take is tried again next time.
+            if (!target.updateMetadata(context, remoteId, summary)) {
+                LOG.warn("Name and type update to service {} failed for summary {}", target.service, id)
+                pending = true
+            }
         }
 
         // A transient failure has already returned by here, so the only reason left is a refusal
@@ -442,7 +450,8 @@ object WorkoutUploader {
         val success: Boolean,
         val remoteActivityId: String?,
         val reason: String?,
-        val photoMediaId: String? = null
+        val photoMediaId: String? = null,
+        val metadataApplied: Boolean = true
     )
 
     /**
@@ -475,23 +484,24 @@ object WorkoutUploader {
                     callback(UploadResult(false, null, reason))
                     return@uploadActivity
                 }
-                try {
+                val metadataApplied = try {
                     apiClient.editActivity(newId, kind, name)
                 } catch (e: Exception) {
                     LOG.warn("Endurain editActivity failed for id {}", newId, e)
+                    false
                 }
                 val photoPath = summary.headerPhoto
                 if (photoPath == null) {
-                    callback(UploadResult(true, newId, null))
+                    callback(UploadResult(true, newId, null, metadataApplied = metadataApplied))
                     return@uploadActivity
                 }
                 try {
                     apiClient.uploadActivityPhoto(newId, File(photoPath)) { mediaId ->
-                        callback(UploadResult(true, newId, null, mediaId))
+                        callback(UploadResult(true, newId, null, mediaId, metadataApplied))
                     }
                 } catch (e: Exception) {
                     LOG.warn("Endurain uploadActivityPhoto failed for id {}", newId, e)
-                    callback(UploadResult(true, newId, null))
+                    callback(UploadResult(true, newId, null, metadataApplied = metadataApplied))
                 }
             }
         }
@@ -793,9 +803,10 @@ object WorkoutUploader {
             return null to RecreateRefusal.FAILED
         }
         if (details != null) {
-            apiClient.restoreActivityDetails(
+            val restored = apiClient.restoreActivityDetails(
                 result.remoteActivityId, ActivityKind.fromCode(summary.activityKind), nameFor(context, summary), details
             )
+            return result.copy(metadataApplied = result.metadataApplied && restored) to null
         }
         return result to null
     }

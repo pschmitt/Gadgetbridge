@@ -18,10 +18,11 @@ package nodomain.freeyourgadget.gadgetbridge.externalservices.endurain
 
 import android.app.Application
 import android.content.Context
+import android.net.Uri
+import android.os.SystemClock
 import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.lifecycle.AndroidViewModel
-import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.externalservices.ExternalServiceOAuthCallbackActivity
 import nodomain.freeyourgadget.gadgetbridge.externalservices.PkceHelper
 import nodomain.freeyourgadget.gadgetbridge.util.InternetUtils
@@ -30,6 +31,14 @@ import org.slf4j.LoggerFactory
 class EndurainSetupViewModel(application: Application) : AndroidViewModel(application) {
 
     private val LOG = LoggerFactory.getLogger(EndurainSetupViewModel::class.java)
+
+    private companion object {
+        /** How long an SSO sign-in opened in the browser waits for its callback. */
+        const val SSO_MAX_AGE_MILLIS = 15 * 60 * 1000L
+
+        /** Where the SSO verifier was kept before it was kept in memory. */
+        const val LEGACY_SSO_PREFS = "endurain_oauth_temp"
+    }
     private lateinit var apiClient: EndurainApiClient
     private val pkceHelper = PkceHelper()
 
@@ -156,21 +165,41 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
     }
 
     /**
+     * The PKCE verifier of the SSO sign-in this wizard opened the browser for, kept in memory only
+     * and for this wizard only, with when that happened ([SystemClock.elapsedRealtime]). A
+     * callback is exchanged only against it; see [exchangeSsoSession].
+     */
+    private var pendingSsoVerifier: String? = null
+    private var ssoLaunchedAt = 0L
+
+    init {
+        // Up to now the verifier was kept in plain preferences, where an abandoned sign-in left it.
+        application.getSharedPreferences(LEGACY_SSO_PREFS, Context.MODE_PRIVATE).edit { clear() }
+    }
+
+    /** Whether the browser was opened for an SSO sign-in that has not come back yet. */
+    val isSsoLaunchPending: Boolean
+        get() = pendingSsoVerifier != null && !isSsoLaunchExpired()
+
+    private fun isSsoLaunchExpired() = SystemClock.elapsedRealtime() - ssoLaunchedAt > SSO_MAX_AGE_MILLIS
+
+    /** Drops the SSO sign-in the browser was opened for, so a late callback is not exchanged. */
+    fun cancelSso() {
+        pendingSsoVerifier = null
+    }
+
+    /**
      * Generate SSO URL with PKCE for Custom Tabs
-     * Returns the URL and also stores the verifier for later
+     * Returns the URL and also keeps the verifier for the callback
      */
     fun generateSsoUrl(idpSlug: String): String {
         val codeVerifier = pkceHelper.generateCodeVerifier()
         val codeChallenge = pkceHelper.generateCodeChallenge(codeVerifier)
-
-        // Store verifier in shared preferences for the callback activity
-        getApplication<GBApplication>().getSharedPreferences("endurain_oauth_temp", Context.MODE_PRIVATE)
-            .edit {
-                putString("code_verifier", codeVerifier)
-            }
+        pendingSsoVerifier = codeVerifier
+        ssoLaunchedAt = SystemClock.elapsedRealtime()
 
         // Build OAuth URL with custom redirect URI for deep linking
-        return "$server/api/v1/public/idp/login/$idpSlug".toUri()
+        return "$server/api/v1/public/idp/login/${Uri.encode(idpSlug)}".toUri()
             .buildUpon()
             .appendQueryParameter("code_challenge", codeChallenge)
             .appendQueryParameter("code_challenge_method", "S256")
@@ -182,24 +211,21 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
     /**
      * Exchange OAuth session for tokens. From 0.21 an SSO account with MFA is answered the MFA
      * step instead: [callback] then gets true with [step] set to [Step.MFA_VERIFY].
+     *
+     * The callback link can be opened by anything on the phone, so a session is exchanged only
+     * while this wizard waits for the SSO sign-in it opened the browser for, within
+     * [SSO_MAX_AGE_MILLIS], and only once. Answers false, with [callback] never called, for a
+     * session it does not take.
      */
-    fun exchangeSsoSession(sessionId: String, callback: (Boolean) -> Unit) {
+    fun exchangeSsoSession(sessionId: String, callback: (Boolean) -> Unit): Boolean {
+        val verifier = pendingSsoVerifier
+        if (verifier == null || step != Step.SSO_PROVIDERS || isSsoLaunchExpired()) {
+            LOG.warn("Ignoring an SSO callback this setup is not waiting for")
+            return false
+        }
+        pendingSsoVerifier = null
         Thread {
             try {
-                // Retrieve the stored code verifier
-                val prefs = getApplication<GBApplication>()
-                    .getSharedPreferences("endurain_oauth_temp", Context.MODE_PRIVATE)
-
-                val verifier = prefs.getString("code_verifier", null)
-                if (verifier == null) {
-                    LOG.error("No pending code verifier")
-                    callback(false)
-                    return@Thread
-                }
-
-                // Clear the verifier
-                prefs.edit { remove("code_verifier") }
-
                 if (!::apiClient.isInitialized) {
                     apiClient = EndurainApiClient(server, endurainTokenManager)
                 }
@@ -232,6 +258,7 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
                 callback(false)
             }
         }.start()
+        return true
     }
 
     /**

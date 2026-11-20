@@ -6327,7 +6327,15 @@ The result is the average of all the measurements.</string>
     <string name="sinilink_prompt_tone">Prompt tone</string>
     <string name="required">Required</string>
     <string name="service_sso_login_failed">SSO login failed</string>
-    <string name="service_sso_login_failed_reason">SSO login failed: %1$s</string>
+    <string name="service_sso_error_failed">The identity provider could not sign you in</string>
+    <string name="service_sso_error_email_missing">The identity provider did not share an email address</string>
+    <string name="service_sso_error_email_unverified">The identity provider has not verified your email address</string>
+    <string name="service_sso_error_auto_create_disabled">No account matches, and the server does not create accounts through single sign-on</string>
+    <string name="service_sso_error_link_by_email_disabled">An account with this email exists, but the server does not link it through single sign-on</string>
+    <string name="service_sso_error_approval_pending">Your account is waiting for an administrator to approve it</string>
+    <string name="service_sso_error_account_disabled">Your account is disabled</string>
+    <string name="service_sso_not_completed">Single sign-on did not finish. It has to be started from the server\'s own address, over HTTPS.</string>
+    <string name="endurain_mfa_enrolment_required">Your Endurain account has to set up two-step verification in the web app first</string>
     <string name="service_sso_redirect_not_allowed_title">Single sign-on not allowed</string>
     <string name="service_sso_redirect_not_allowed">The server does not let single sign-on return to Gadgetbridge. Ask its administrator to add %1$s to ALLOWED_REDIRECT_URIS.</string>
     <string name="service_password_change_required">Choose a new password to finish signing in</string>
