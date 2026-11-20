@@ -28,7 +28,9 @@ class EndurainTokenManager(context: Context) : OAuthTokenStore(context, "endurai
 
     /**
      * Renews the token pair against [serverUrl], answering through [callback] whether it worked.
-     * Runs on a thread of its own.
+     * A refresh token the server refused for good (see [EndurainApiClient.isSessionEnded]) is
+     * dropped with the access token, which logs the service out: retrying it would only be
+     * refused again. Runs on a thread of its own.
      */
     fun performTokenRefresh(
         serverUrl: String,
@@ -37,18 +39,15 @@ class EndurainTokenManager(context: Context) : OAuthTokenStore(context, "endurai
         Thread {
             try {
                 val apiClient = EndurainApiClient(serverUrl, this)
-                val response = apiClient.refreshToken()
+                val reply = apiClient.refreshToken()
+                val response = reply.response
+                val accessToken = response?.access_token
 
                 when {
-                    response == null -> {
-                        LOG.error("Token refresh failed: null response")
-                        callback(false)
-                    }
-
-                    response.access_token != null -> {
+                    response != null && accessToken != null -> {
                         LOG.info("Token refresh successful")
                         saveTokens(
-                            response.access_token,
+                            accessToken,
                             response.refresh_token!!,
                             response.expires_in!!,
                             response.refresh_token_expires_in!!
@@ -56,8 +55,14 @@ class EndurainTokenManager(context: Context) : OAuthTokenStore(context, "endurai
                         callback(true)
                     }
 
+                    EndurainApiClient.isSessionEnded(reply.statusCode, response) -> {
+                        LOG.warn("Endurain ended the session ({}); signing in again is needed", response?.detail)
+                        clearTokens()
+                        callback(false)
+                    }
+
                     else -> {
-                        LOG.error("Token refresh failed: {}", response.detail)
+                        LOG.error("Token refresh failed (status {}): {}", reply.statusCode, response?.detail)
                         callback(false)
                     }
                 }

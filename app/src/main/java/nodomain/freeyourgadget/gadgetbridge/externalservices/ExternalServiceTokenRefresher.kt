@@ -48,7 +48,12 @@ class ExternalServiceTokenRefreshWorker(
             return Result.success()
         }
         LOG.info("Refreshing the credentials of {}", id)
-        return if (service.refreshCredentials(applicationContext)) Result.success() else Result.retry()
+        if (service.refreshCredentials(applicationContext)) {
+            return Result.success()
+        }
+        // A service that dropped credentials it can no longer renew is logged out, and a retry
+        // would not change that; it is asked again once the user has logged in anew.
+        return if (service.isLoggedIn(applicationContext)) Result.retry() else Result.success()
     }
 
     companion object {

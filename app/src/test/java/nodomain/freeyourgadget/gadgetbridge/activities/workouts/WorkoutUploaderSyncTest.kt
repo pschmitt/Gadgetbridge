@@ -22,6 +22,9 @@ class WorkoutUploaderSyncTest : TestBase() {
     private class FakeTarget(private val lookup: RemoteLookup?) : WorkoutUploadTarget {
         val lookedUp = mutableListOf<String>()
         var uploads = 0
+        /** Ids that name nothing on the service any more. */
+        var outdatedIds = emptySet<String>()
+        var relocation: RemoteRelocation = RemoteRelocation.Gone
 
         override val service = 99
         override val nameRes = R.string.pref_category_endurain
@@ -63,6 +66,11 @@ class WorkoutUploaderSyncTest : TestBase() {
             lookedUp.add(remoteActivityId)
             return lookup
         }
+
+        override fun isRemoteIdOutdated(context: Context, remoteActivityId: String) =
+            remoteActivityId in outdatedIds
+
+        override fun relocate(context: Context, summary: BaseActivitySummary, row: WorkoutUpload) = relocation
     }
 
     private val summary = BaseActivitySummary().apply {
@@ -118,6 +126,79 @@ class WorkoutUploaderSyncTest : TestBase() {
         assertEquals(1, target.uploads)
         assertEquals("new-1", row(target)?.remoteActivityId)
         assertEquals(WorkoutUploadStore.STATUS_SUCCESS, row(target)?.status)
+    }
+
+    @Test
+    fun anIdThatNamesNothingAnyMoreIsUploadedAgainWithoutAsking() {
+        val target = FakeTarget(RemoteLookup.PRESENT).apply { outdatedIds = setOf("old") }
+        recordInStep(target)
+
+        assertEquals(WorkoutUploader.SyncOutcome.Uploaded, sync(target, verifyRemote = false))
+        assertTrue(target.lookedUp.isEmpty())
+        assertEquals(1, target.uploads)
+        assertEquals("new-1", row(target)?.remoteActivityId)
+    }
+
+    /** The background worker re-syncs a changed workout directly, without [WorkoutUploader.syncWorkout]. */
+    @Test
+    fun aChangedWorkoutWhoseIdNamesNothingIsUploadedAgainOnResync() {
+        val target = FakeTarget(RemoteLookup.PRESENT).apply { outdatedIds = setOf("old") }
+        WorkoutUploadStore.recordSuccess(1L, target.service, "old", null, sourceHash = "changed since")
+        val recorded = row(target)!!
+
+        assertEquals(
+            WorkoutUploader.SyncOutcome.Uploaded,
+            WorkoutUploader.resyncWorkout(
+                getContext(), device, null, target, summary, recorded, WorkoutUploadStore.sourceHashOf(summary)
+            )
+        )
+        assertEquals(1, target.uploads)
+        assertEquals("new-1", row(target)?.remoteActivityId)
+    }
+
+    @Test
+    fun anActivityFoundAgainUnderItsNewIdIsNotUploadedAgain() {
+        val target = FakeTarget(RemoteLookup.PRESENT).apply {
+            outdatedIds = setOf("old")
+            relocation = RemoteRelocation.Moved("moved", null)
+        }
+        recordInStep(target)
+
+        assertEquals(WorkoutUploader.SyncOutcome.AlreadyInStep, sync(target, verifyRemote = false))
+        assertEquals(0, target.uploads)
+        assertEquals("moved", row(target)?.remoteActivityId)
+        assertEquals(WorkoutUploadStore.sourceHashOf(summary), row(target)?.sourceHash)
+    }
+
+    @Test
+    fun aChangedWorkoutFoundAgainIsResyncedOntoItsNewId() {
+        val target = FakeTarget(RemoteLookup.PRESENT).apply {
+            outdatedIds = setOf("old")
+            relocation = RemoteRelocation.Moved("moved", null)
+        }
+        WorkoutUploadStore.recordSuccess(1L, target.service, "old", null, sourceHash = "changed since")
+
+        assertEquals(
+            WorkoutUploader.SyncOutcome.Resynced(null),
+            WorkoutUploader.resyncWorkout(
+                getContext(), device, null, target, summary, row(target)!!, WorkoutUploadStore.sourceHashOf(summary)
+            )
+        )
+        assertEquals(0, target.uploads)
+        assertEquals("moved", row(target)?.remoteActivityId)
+    }
+
+    @Test
+    fun anOutdatedIdThatCannotBeLookedUpSendsNothing() {
+        val target = FakeTarget(RemoteLookup.PRESENT).apply {
+            outdatedIds = setOf("old")
+            relocation = RemoteRelocation.Failed
+        }
+        recordInStep(target)
+
+        assertEquals(WorkoutUploader.SyncOutcome.Failed(null), sync(target, verifyRemote = false))
+        assertEquals(0, target.uploads)
+        assertEquals("old", row(target)?.remoteActivityId)
     }
 
     @Test

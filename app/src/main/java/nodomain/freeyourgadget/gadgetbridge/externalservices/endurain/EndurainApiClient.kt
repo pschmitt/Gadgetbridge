@@ -33,6 +33,12 @@ import org.json.JSONObject
 import org.slf4j.LoggerFactory
 import java.io.File
 import java.security.MessageDigest
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.OffsetDateTime
+import java.time.ZoneOffset
+import java.time.format.DateTimeParseException
+import kotlin.math.abs
 import java.util.concurrent.ConcurrentHashMap
 
 enum class EndurainAuthType {
@@ -61,7 +67,9 @@ data class EndurainLoginResponse(
     val device_id: String? = null,
     val mfa_required: Boolean? = null,
     val username: String? = null,
-    val detail: String? = null
+    val detail: String? = null,
+    /** The problem type of a refusal from 0.20 on, such as `urn:endurain:error:session-ended`. */
+    val type: String? = null
 )
 
 /** A sign-in answer together with its HTTP status, which tells a wrong code from an ended sign-in. */
@@ -131,6 +139,16 @@ sealed interface EndurainActivityLookup {
     object Failed : EndurainActivityLookup
 }
 
+/**
+ * Result of looking for the activity that starts at a given instant; see
+ * [EndurainApiClient.findActivityStartingAt]. [Found.mediaIds] are the ids of its media.
+ */
+sealed interface EndurainActivitySearch {
+    data class Found(val activityId: String, val mediaIds: List<String>) : EndurainActivitySearch
+    object NotFound : EndurainActivitySearch
+    object Failed : EndurainActivitySearch
+}
+
 /** What an upload job (0.20 on) says so far, read from its `status`, `activity_ids` and `error_code`. */
 internal sealed interface EndurainJobOutcome {
     data class Created(val activityId: String) : EndurainJobOutcome
@@ -190,6 +208,13 @@ class EndurainApiClient(
      * activity types sent by name. Blocking.
      */
     private fun usesV021Api(): Boolean = serverVersion()?.let { isAtLeast(it, 21) } ?: false
+
+    /**
+     * Whether [id] is an integer id from Endurain up to 0.20 on a server that is now 0.21 or
+     * later, whose upgrade converted every id to a UUID without keeping a mapping: it names
+     * nothing there any more, and asking about it is answered 422. Blocking.
+     */
+    fun isOutdatedId(id: String): Boolean = isLegacyId(id) && usesV021Api()
 
     /** Ids are integers up to 0.20 and UUIDs from 0.21; either is kept as the string the server sent. */
     private fun activityPath(activityId: String) = "$baseUrl/api/v1/activities/${Uri.encode(activityId)}"
@@ -353,33 +378,31 @@ class EndurainApiClient(
     }
 
     /**
-     * Token Refresh
+     * Token Refresh. The status tells a refresh token the server refused for good apart from a
+     * request that failed; see [isSessionEnded].
      */
-    fun refreshToken(): EndurainLoginResponse? {
+    fun refreshToken(): EndurainAuthReply {
         try {
             val uri = "$baseUrl/api/v1/auth/refresh".toUri()
 
             val (headers, body) = refreshTokenRequest() ?: run {
                 LOG.error("Token refresh failed: no refresh token stored")
-                return null
+                return EndurainAuthReply(null, null)
             }
 
-            val responseText = InternetUtils.doStringRequest(
+            val response = InternetUtils.doStringRequestWithStatus(
                 uri = uri,
                 method = "POST",
                 requestHeaders = headers,
                 body = body
             )
-
-            return if (responseText != null) {
-                gson.fromJson(responseText, EndurainLoginResponse::class.java)
-            } else {
-                LOG.error("Token refresh failed: empty response")
-                null
+            if (response.body == null) {
+                LOG.error("Token refresh failed: no answer")
             }
+            return EndurainAuthReply(response.statusCode, parseLoginResponse(response.body))
         } catch (e: Exception) {
             LOG.error("Token refresh error", e)
-            return null
+            return EndurainAuthReply(null, null)
         }
     }
 
@@ -695,9 +718,43 @@ class EndurainApiClient(
         }
     }
 
-    /** Reads back the user-owned parts of [activityId]. */
+    /**
+     * Looks among the caller's own activities (0.21 on) for the one that starts at [startMillis],
+     * which is how an activity is found again once its id changed: the 0.21 upgrade gave every
+     * activity a UUID and kept no mapping from the old ids. The list is filtered by local day, so
+     * the days either side of the UTC one are asked for too. The closest start within
+     * [START_MATCH_MILLIS] wins. Blocking.
+     */
+    fun findActivityStartingAt(startMillis: Long): EndurainActivitySearch {
+        try {
+            val day = Instant.ofEpochMilli(startMillis).atOffset(ZoneOffset.UTC).toLocalDate()
+            val uri = "$baseUrl/api/v1/activities".toUri().buildUpon()
+                .appendQueryParameter("start_date", day.minusDays(1).toString())
+                .appendQueryParameter("end_date", day.plusDays(1).toString())
+                .appendQueryParameter("num_records", MAX_PAGE_RECORDS.toString())
+                .build()
+            val response = InternetUtils.doStringRequestWithStatus(
+                uri = uri,
+                requestHeaders = buildHeaders(EndurainAuthType.AUTH_TOKEN)
+            )
+            if (response.statusCode !in 200..299 || response.body == null) {
+                LOG.error("Listing activities around {} failed (status {})", day, response.statusCode)
+                return EndurainActivitySearch.Failed
+            }
+            return activityStartingAt(response.body, startMillis)
+        } catch (e: Exception) {
+            LOG.error("Error looking for the activity starting at {}", startMillis, e)
+            return EndurainActivitySearch.Failed
+        }
+    }
+
+    /** Reads back the user-owned parts of [activityId]. An [isOutdatedId] is [EndurainActivityLookup.Gone]. */
     fun getActivityDetails(activityId: String): EndurainActivityLookup {
         try {
+            if (isOutdatedId(activityId)) {
+                LOG.info("Endurain activity {} is an id from before 0.21, which names nothing now", activityId)
+                return EndurainActivityLookup.Gone
+            }
             val response = InternetUtils.doStringRequestWithStatus(
                 uri = activityPath(activityId).toUri(),
                 requestHeaders = buildHeaders(EndurainAuthType.AUTH_TOKEN)
@@ -1167,6 +1224,77 @@ class EndurainApiClient(
          * strict integers, and the string itself for a 0.21 UUID, which is never all digits.
          */
         internal fun jsonIdOf(id: String): Any = id.toLongOrNull() ?: id
+
+        /**
+         * [EndurainApiClient.isOutdatedId] for the server at [baseUrl], answered from the version
+         * it last reported, or null when that is not known yet.
+         */
+        fun isOutdatedIdOnKnownServer(baseUrl: String, id: String): Boolean? =
+            VERSION_BY_SERVER[baseUrl]?.let { isLegacyId(id) && isAtLeast(it, 21) }
+
+        /**
+         * Whether a refusal of `/auth/refresh` is final, so the refresh token will never be taken
+         * again and only signing in again helps. 0.21 answers every refusal 401 with the problem
+         * type `urn:endurain:error:session-ended`; 0.20 answers 401 with a `detail` (a token that
+         * is invalid, expired or reused). A 401 with neither, as a proxy in front of the server may
+         * answer, says nothing about the session.
+         */
+        internal fun isSessionEnded(statusCode: Int?, response: EndurainLoginResponse?): Boolean {
+            if (statusCode != 401 || response == null) return false
+            return response.type == SESSION_ENDED_TYPE || (response.type == null && response.detail != null)
+        }
+
+        private const val SESSION_ENDED_TYPE = "urn:endurain:error:session-ended"
+
+        /** How far an activity's start may lie from a workout's for the two to be taken as one. */
+        private const val START_MATCH_MILLIS = 60_000L
+
+        /** The largest page a 0.21 list answers. */
+        private const val MAX_PAGE_RECORDS = 200
+
+        /**
+         * Picks from a 0.21 page of activities (`{items, ...}`, each with a UTC `start_time` and
+         * its `media`) the one whose start is closest to [startMillis], within
+         * [START_MATCH_MILLIS].
+         */
+        internal fun activityStartingAt(body: String, startMillis: Long): EndurainActivitySearch {
+            val items = JSONObject(body).getJSONArray("items")
+            var best: JSONObject? = null
+            var bestDistance = Long.MAX_VALUE
+            for (i in 0 until items.length()) {
+                val item = items.getJSONObject(i)
+                val start = instantOf(item.opt("start_time")) ?: continue
+                val distance = abs(start - startMillis)
+                if (distance <= START_MATCH_MILLIS && distance < bestDistance) {
+                    best = item
+                    bestDistance = distance
+                }
+            }
+            val match = best ?: return EndurainActivitySearch.NotFound
+            val activityId = idOf(match.opt("id")) ?: return EndurainActivitySearch.NotFound
+            val media = match.optJSONArray("media")
+            val mediaIds = (0 until (media?.length() ?: 0)).mapNotNull { i ->
+                media?.optJSONObject(i)?.let { idOf(it.opt("id")) }
+            }
+            return EndurainActivitySearch.Found(activityId, mediaIds)
+        }
+
+        /** An ISO 8601 instant in epoch milliseconds; one without an offset is taken as UTC. */
+        private fun instantOf(value: Any?): Long? {
+            val text = (value as? String)?.takeIf { it.isNotBlank() } ?: return null
+            return try {
+                OffsetDateTime.parse(text).toInstant().toEpochMilli()
+            } catch (_: DateTimeParseException) {
+                try {
+                    LocalDateTime.parse(text).toInstant(ZoneOffset.UTC).toEpochMilli()
+                } catch (_: DateTimeParseException) {
+                    null
+                }
+            }
+        }
+
+        /** Whether [id] is an integer id, as Endurain gave them up to 0.20; a UUID never is. */
+        internal fun isLegacyId(id: String): Boolean = id.isNotEmpty() && id.all { it in '0'..'9' }
 
         /** A scalar field as text: an integer enum up to 0.20 or a name from 0.21, null when absent. */
         private fun scalarOf(value: Any?): String? = when (value) {

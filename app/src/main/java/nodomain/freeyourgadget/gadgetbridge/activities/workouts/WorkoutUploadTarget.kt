@@ -51,6 +51,17 @@ data class TrackUpdateResult(
 enum class RemoteLookup { PRESENT, GONE, FAILED }
 
 /**
+ * Where the activity an outdated remote id named went (see [WorkoutUploadTarget.relocate]):
+ * [Moved] to [Moved.remoteActivityId], with the header photo now [Moved.photoMediaId] (null when
+ * that cannot be told), or [Gone]. [Failed] means the service could not be asked.
+ */
+sealed interface RemoteRelocation {
+    data class Moved(val remoteActivityId: String, val photoMediaId: String?) : RemoteRelocation
+    object Gone : RemoteRelocation
+    object Failed : RemoteRelocation
+}
+
+/**
  * One online fitness tracker, described by what it accepts and by what it can still change on an
  * activity after the initial upload. [WorkoutUploadWorker] drives every service through this, so
  * supporting another one means adding an implementation rather than another branch.
@@ -146,6 +157,19 @@ interface WorkoutUploadTarget {
      * user deleted it there. Null when the service offers no way to tell. Blocking.
      */
     fun lookupRemote(context: Context, remoteActivityId: String): RemoteLookup?
+
+    /**
+     * Whether [remoteActivityId] can no longer name anything on the service, which is known
+     * without asking about the activity itself; such a workout is uploaded again. Blocking.
+     */
+    fun isRemoteIdOutdated(context: Context, remoteActivityId: String): Boolean = false
+
+    /**
+     * Finds the activity [row] recorded for [summary] under an id that [isRemoteIdOutdated], so
+     * the workout is carried over to it rather than uploaded as a second copy. Blocking.
+     */
+    fun relocate(context: Context, summary: BaseActivitySummary, row: WorkoutUpload): RemoteRelocation =
+        RemoteRelocation.Gone
 }
 
 /** Every supported upload target. */
@@ -249,6 +273,12 @@ object EndurainUploadTarget : WorkoutUploadTarget {
 
     override fun lookupRemote(context: Context, remoteActivityId: String) =
         WorkoutUploader.lookupEndurainActivityBlocking(context, remoteActivityId)
+
+    override fun isRemoteIdOutdated(context: Context, remoteActivityId: String) =
+        WorkoutUploader.isEndurainIdOutdatedBlocking(context, remoteActivityId)
+
+    override fun relocate(context: Context, summary: BaseActivitySummary, row: WorkoutUpload) =
+        WorkoutUploader.relocateEndurainActivityBlocking(context, summary, row)
 }
 
 object WandererUploadTarget : WorkoutUploadTarget {

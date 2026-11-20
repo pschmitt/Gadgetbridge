@@ -57,6 +57,65 @@ class EndurainApiClientTest : TestBase() {
     }
 
     @Test
+    fun onlyAnIntegerIdIsOneFromBefore021() {
+        assertTrue(EndurainApiClient.isLegacyId("7"))
+        assertTrue(EndurainApiClient.isLegacyId("12345"))
+        assertFalse(EndurainApiClient.isLegacyId(UUID))
+        assertFalse(EndurainApiClient.isLegacyId(""))
+        assertFalse(EndurainApiClient.isLegacyId("-1"))
+        // Nothing is known of a server that has not been asked for its version.
+        assertEquals(null, EndurainApiClient.isOutdatedIdOnKnownServer("https://never-asked.invalid", "7"))
+    }
+
+    /** A page of `GET /api/v1/activities` on v0.21, searched for the activity a workout became. */
+    @Test
+    fun anActivityIsFoundAgainByItsStart() {
+        // 2026-03-01T08:00:00Z
+        val start = 1_772_352_000_000L
+        val page = """{"items":[""" +
+            """{"id":"$UUID","start_time":"2026-03-01T07:30:00Z","media":[]},""" +
+            """{"id":"$ACTIVITY_UUID","start_time":"2026-03-01T08:00:01+00:00",""" +
+            """"media":[{"id":"m-1","activity_id":"$ACTIVITY_UUID","media_type":"photo","url":"/x"}]}""" +
+            """],"total":2,"page":1,"num_records":200,"next":null}"""
+        assertEquals(
+            EndurainActivitySearch.Found(ACTIVITY_UUID, listOf("m-1")),
+            EndurainApiClient.activityStartingAt(page, start)
+        )
+        // A start without an offset is UTC.
+        assertEquals(
+            EndurainActivitySearch.Found(UUID, emptyList()),
+            EndurainApiClient.activityStartingAt(
+                """{"items":[{"id":"$UUID","start_time":"2026-03-01T08:00:00","media":[]}]}""", start
+            )
+        )
+        // Further away than a minute is another workout.
+        assertEquals(
+            EndurainActivitySearch.NotFound,
+            EndurainApiClient.activityStartingAt(
+                """{"items":[{"id":"$UUID","start_time":"2026-03-01T08:02:00Z","media":[]}]}""", start
+            )
+        )
+        assertEquals(EndurainActivitySearch.NotFound, EndurainApiClient.activityStartingAt("""{"items":[]}""", start))
+    }
+
+    @Test
+    fun aRefreshRefusedForGoodEndsTheSession() {
+        fun ended(status: Int?, type: String? = null, detail: String? = null) =
+            EndurainApiClient.isSessionEnded(status, EndurainLoginResponse(type = type, detail = detail))
+        // v0.21: every refusal of /auth/refresh.
+        assertTrue(ended(401, "urn:endurain:error:session-ended", "The session has ended. Sign in again."))
+        // v0.20: an invalid, expired or reused refresh token.
+        assertTrue(ended(401, detail = "Invalid refresh token"))
+        // Not about the session: other problems, other statuses, a bare 401 from a proxy.
+        assertFalse(ended(401, "urn:endurain:error:invalid-token", "Token expired"))
+        assertFalse(ended(429, "urn:endurain:error:too-many-requests", "Slow down"))
+        assertFalse(ended(500, detail = "Internal Server Error"))
+        assertFalse(ended(401))
+        assertFalse(EndurainApiClient.isSessionEnded(401, null))
+        assertFalse(EndurainApiClient.isSessionEnded(null, null))
+    }
+
+    @Test
     fun anUploadJobNamesTheActivityOnceItCompletes() {
         fun outcome(json: String) = EndurainApiClient.jobOutcomeOf(JSONObject(json))
         assertEquals(EndurainJobOutcome.Running, outcome("""{"status":"pending","activity_ids":[]}"""))

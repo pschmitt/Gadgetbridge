@@ -20,6 +20,7 @@ import android.content.Context
 import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.externalservices.endurain.EndurainActivityLookup
+import nodomain.freeyourgadget.gadgetbridge.externalservices.endurain.EndurainActivitySearch
 import nodomain.freeyourgadget.gadgetbridge.externalservices.endurain.EndurainApiClient
 import nodomain.freeyourgadget.gadgetbridge.externalservices.endurain.EndurainTokenManager
 import nodomain.freeyourgadget.gadgetbridge.externalservices.wanderer.WandererApiClient
@@ -176,6 +177,11 @@ object WorkoutUploader {
             return uploadNew(context, gbDevice, provider, target, summary, sourceHash, summaryData)
         }
         val remoteId = row.remoteActivityId
+        if (remoteId != null && target.isRemoteIdOutdated(context, remoteId)) {
+            // A row that moved now names a current id, so the second pass goes on as usual.
+            return resolveOutdated(context, gbDevice, provider, target, summary, row, sourceHash, summaryData)
+                ?: syncWorkout(context, gbDevice, provider, target, summary, summaryData, verifyRemote)
+        }
         if (verifyRemote && remoteId != null) {
             when (target.lookupRemote(context, remoteId)) {
                 RemoteLookup.GONE -> {
@@ -232,6 +238,60 @@ object WorkoutUploader {
     }
 
     /**
+     * Deals with a [row] whose remote id names nothing on [target] any more (see
+     * [WorkoutUploadTarget.isRemoteIdOutdated]). An activity found again under its new id is
+     * recorded there with everything else the row knew, and null is answered so the caller goes
+     * on with the moved row. One that cannot be found is uploaded again, the row dropped first so
+     * a failed upload leaves a failed first attempt for the background worker to pick up again,
+     * rather than a row naming an activity that does not exist.
+     */
+    private fun resolveOutdated(
+        context: Context,
+        gbDevice: GBDevice,
+        provider: ActivityTrackProvider?,
+        target: WorkoutUploadTarget,
+        summary: BaseActivitySummary,
+        row: WorkoutUpload,
+        sourceHash: String,
+        summaryData: ActivitySummaryData?
+    ): SyncOutcome? {
+        val id = summary.id ?: return SyncOutcome.NotApplicable
+        return when (val relocation = target.relocate(context, summary, row)) {
+            is RemoteRelocation.Moved -> {
+                if (target.isRemoteIdOutdated(context, relocation.remoteActivityId)) {
+                    // Carrying on would ask the same question again, without end.
+                    LOG.error("Service {} relocated summary {} to outdated id {}", target.service, id,
+                        relocation.remoteActivityId)
+                    return SyncOutcome.Failed(null)
+                }
+                LOG.info("Activity {} of summary {} on service {} is now {}",
+                    row.remoteActivityId, id, target.service, relocation.remoteActivityId)
+                WorkoutUploadStore.recordSuccess(
+                    id, target.service, relocation.remoteActivityId, row.photoHash, relocation.photoMediaId,
+                    row.sourceHash, row.payloadHash, row.hadTrack, row.lastError
+                )
+                // The callers go on from the stored row, so one the write did not reach would send
+                // them round again without end.
+                val stored = WorkoutUploadStore.rowsForSummaries(listOf(id))[id]?.get(target.service)
+                if (stored?.remoteActivityId != relocation.remoteActivityId) {
+                    LOG.error("Could not record summary {} under its new id {}", id, relocation.remoteActivityId)
+                    return SyncOutcome.Failed(null)
+                }
+                null
+            }
+
+            RemoteRelocation.Gone -> {
+                LOG.info("Activity {} of summary {} names nothing on service {} any more, uploading it again",
+                    row.remoteActivityId, id, target.service)
+                WorkoutUploadStore.delete(id, target.service)
+                uploadNew(context, gbDevice, provider, target, summary, sourceHash, summaryData)
+            }
+
+            RemoteRelocation.Failed -> SyncOutcome.Failed(null)
+        }
+    }
+
+    /**
      * Pushes to [target] whatever changed about [summary] since its last upload: the header photo,
      * the name and type, and the track. Each of those is skipped when the service cannot express
      * it, which is why the fingerprints are still stored on a partial sync: they record what the
@@ -251,6 +311,13 @@ object WorkoutUploader {
     ): SyncOutcome {
         val id = summary.id ?: return SyncOutcome.NotApplicable
         var remoteId = row.remoteActivityId ?: return SyncOutcome.NotApplicable
+        if (target.isRemoteIdOutdated(context, remoteId)) {
+            val outcome = resolveOutdated(context, gbDevice, provider, target, summary, row, sourceHash, summaryData)
+            if (outcome != null) return outcome
+            val moved = WorkoutUploadStore.rowsForSummaries(listOf(id))[id]?.get(target.service)
+                ?: return SyncOutcome.Failed(null)
+            return resyncWorkout(context, gbDevice, provider, target, summary, moved, sourceHash, summaryData)
+        }
         var photoHash = row.photoHash
         var photoMediaId = row.remotePhotoMediaId
         var payloadHash = row.payloadHash
@@ -536,6 +603,57 @@ object WorkoutUploader {
             }.start()
         }
         return if (latch.await(DEFAULT_UPLOAD_TIMEOUT_SECONDS, TimeUnit.SECONDS)) lookup else RemoteLookup.FAILED
+    }
+
+    /**
+     * Whether [remoteActivityId] is an integer id recorded against Endurain up to 0.20 while the
+     * server is now 0.21 or later. The upgrade converted every id to a UUID and kept no mapping,
+     * so the id names nothing there any more; the activity is looked for again by its start (see
+     * [relocateEndurainActivityBlocking]). Blocking; call off the main thread.
+     */
+    fun isEndurainIdOutdatedBlocking(context: Context, remoteActivityId: String): Boolean {
+        if (!EndurainApiClient.isLegacyId(remoteActivityId)) return false
+        val serverUrl = GBApplication.getPrefs().preferences.getString(PREF_ENDURAIN_SERVER, null)
+            ?: return false
+        // Answered from the version already known when there is one: this runs for every workout
+        // that is synced, and a token manager is costly to build.
+        return EndurainApiClient.isOutdatedIdOnKnownServer(serverUrl, remoteActivityId)
+            ?: EndurainApiClient(serverUrl, EndurainTokenManager(context)).isOutdatedId(remoteActivityId)
+    }
+
+    /**
+     * Finds the activity [row] recorded for [summary] under an id from before Endurain 0.21, by the
+     * workout's start time, since the upgrade kept no mapping from the old ids. The header photo
+     * Gadgetbridge attached carries over when it is the activity's only media; with more, which
+     * one it was cannot be told, so it is left to the user. Blocking; call off the main thread.
+     */
+    fun relocateEndurainActivityBlocking(
+        context: Context,
+        summary: BaseActivitySummary,
+        row: WorkoutUpload
+    ): RemoteRelocation {
+        val start = summary.startTime?.time ?: return RemoteRelocation.Gone
+        val serverUrl = GBApplication.getPrefs().preferences.getString(PREF_ENDURAIN_SERVER, null)
+            ?: return RemoteRelocation.Failed
+        val tokenManager = EndurainTokenManager(context)
+        val apiClient = EndurainApiClient(serverUrl, tokenManager)
+
+        val latch = CountDownLatch(1)
+        var relocation: RemoteRelocation = RemoteRelocation.Failed
+        tokenManager.performTokenRefresh(serverUrl) {
+            Thread {
+                relocation = when (val search = apiClient.findActivityStartingAt(start)) {
+                    is EndurainActivitySearch.Found -> RemoteRelocation.Moved(
+                        search.activityId,
+                        search.mediaIds.singleOrNull()?.takeIf { row.remotePhotoMediaId != null }
+                    )
+                    EndurainActivitySearch.NotFound -> RemoteRelocation.Gone
+                    EndurainActivitySearch.Failed -> RemoteRelocation.Failed
+                }
+                latch.countDown()
+            }.start()
+        }
+        return if (latch.await(DEFAULT_UPLOAD_TIMEOUT_SECONDS, TimeUnit.SECONDS)) relocation else RemoteRelocation.Failed
     }
 
     /** Whether the Wanderer trail [trailId] still exists. Blocking; call off the main thread. */
