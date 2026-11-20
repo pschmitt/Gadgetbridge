@@ -68,7 +68,7 @@ public class WorkoutUploadStoreTest extends TestBase {
     @Test
     public void testRoundTripKeyedOnSummaryAndService() {
         WorkoutUploadStore.INSTANCE.recordSuccess(
-                42L, WorkoutUploadStore.SERVICE_ENDURAIN, "100", "photohash", 7, "src", "payload", true, null);
+                42L, WorkoutUploadStore.SERVICE_ENDURAIN, "100", "photohash", "7", "src", "payload", true, null);
         WorkoutUploadStore.INSTANCE.recordSuccess(
                 42L, WorkoutUploadStore.SERVICE_WANDERER, "trail1", null, null, "src", "payload", true, null);
 
@@ -85,7 +85,7 @@ public class WorkoutUploadStoreTest extends TestBase {
         assertNotNull(row);
         assertEquals("100", row.getRemoteActivityId());
         assertEquals("photohash", row.getPhotoHash());
-        assertEquals(Integer.valueOf(7), row.getPhotoMediaId());
+        assertEquals("7", row.getRemotePhotoMediaId());
         assertEquals("src", row.getSourceHash());
         assertEquals("payload", row.getPayloadHash());
         assertEquals(Boolean.TRUE, row.getHadTrack());
@@ -125,7 +125,7 @@ public class WorkoutUploadStoreTest extends TestBase {
     @Test
     public void testRecordFailureKeepsWhatAnEarlierSuccessEstablished() {
         WorkoutUploadStore.INSTANCE.recordSuccess(
-                42L, WorkoutUploadStore.SERVICE_ENDURAIN, "100", "photohash", 7, "src", "payload", true, null);
+                42L, WorkoutUploadStore.SERVICE_ENDURAIN, "100", "photohash", "7", "src", "payload", true, null);
 
         WorkoutUploadStore.INSTANCE.recordFailure(
                 42L, WorkoutUploadStore.SERVICE_ENDURAIN, "server unreachable");

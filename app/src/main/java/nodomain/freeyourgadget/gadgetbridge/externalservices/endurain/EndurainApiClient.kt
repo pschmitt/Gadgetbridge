@@ -27,6 +27,7 @@ import nodomain.freeyourgadget.gadgetbridge.model.ActivityKind
 import nodomain.freeyourgadget.gadgetbridge.util.InternetUtils
 import nodomain.freeyourgadget.gadgetbridge.util.gson.GsonSerialized
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 import org.slf4j.LoggerFactory
 import java.io.File
@@ -105,7 +106,7 @@ data class EndurainActivityDetails(
     val activityType: Int?,
     val description: String?,
     val privateNotes: String?,
-    val gearId: Int?,
+    val gearId: String?,
     val visibility: Int?,
     val hideFlags: Map<String, Boolean>
 ) {
@@ -124,17 +125,20 @@ sealed interface EndurainActivityLookup {
     object Failed : EndurainActivityLookup
 }
 
-/** What an 0.20 upload job says so far, read from its `status`, `activity_ids` and `error_code`. */
+/** What an upload job (0.20 on) says so far, read from its `status`, `activity_ids` and `error_code`. */
 internal sealed interface EndurainJobOutcome {
-    data class Created(val activityId: Int) : EndurainJobOutcome
+    data class Created(val activityId: String) : EndurainJobOutcome
     data class Failed(val reason: String?) : EndurainJobOutcome
     object Running : EndurainJobOutcome
 }
 
-/** A photo or video attached to an Endurain activity. */
+/**
+ * A photo or video attached to an Endurain activity. Ids are integers up to 0.20 and UUIDs from
+ * 0.21, so both are kept as the string the server sent.
+ */
 data class EndurainActivityMedia(
-    val id: Int,
-    val activityId: Int
+    val id: String,
+    val activityId: String
 )
 
 @GsonSerialized
@@ -175,7 +179,18 @@ class EndurainApiClient(
      */
     fun usesSignInSteps(): Boolean = serverVersion()?.let { Companion.usesSignInSteps(it) } ?: false
 
-    private fun activityPath(activityId: Int) = "$baseUrl/api/v1/activities/$activityId"
+    /** Ids are integers up to 0.20 and UUIDs from 0.21; either is kept as the string the server sent. */
+    private fun activityPath(activityId: String) = "$baseUrl/api/v1/activities/${Uri.encode(activityId)}"
+
+    /**
+     * Where an upload job is read: `/activities/ingestion-jobs/{id}` on 0.20, `/jobs/{id}` from
+     * 0.21. Blocking.
+     */
+    private fun jobPath(jobId: String): String {
+        val jobsRoute = serverVersion()?.let { isAtLeast(it, 21) } == true
+        return if (jobsRoute) "$baseUrl/api/v1/jobs/${Uri.encode(jobId)}"
+        else "$baseUrl/api/v1/activities/ingestion-jobs/${Uri.encode(jobId)}"
+    }
 
     /**
      * Build headers with authentication tokens
@@ -488,7 +503,7 @@ class EndurainApiClient(
      * FIT (built from the workout). [callback] receives the new activity id on success, or a
      * null id plus a human-readable [reason] on failure.
      */
-    fun uploadActivity(file: File, callback: (id: Int?, reason: String?) -> Unit) {
+    fun uploadActivity(file: File, callback: (id: String?, reason: String?) -> Unit) {
         Thread {
             try {
                 if (resourceRoutes()) {
@@ -507,8 +522,7 @@ class EndurainApiClient(
                         LOG.debug("Response $statusCode from Endurain: $responseText")
                         val jsonArray = JSONArray(responseText)
                         val firstObject = jsonArray.getJSONObject(0)
-                        val id = firstObject.getInt("id")
-                        callback(id, null)
+                        callback(idOf(firstObject.opt("id")), null)
                     } else {
                         LOG.error("Activity upload failed (status {}, reason {})", statusCode, reason)
                         callback(null, reason ?: statusCode?.let { "HTTP $it" })
@@ -533,9 +547,9 @@ class EndurainApiClient(
      * gone is therefore uploaded again under a key that also names that activity (see
      * [idempotencyKeyFor]).
      */
-    private fun uploadThroughJob(file: File, callback: (id: Int?, reason: String?) -> Unit) {
+    private fun uploadThroughJob(file: File, callback: (id: String?, reason: String?) -> Unit) {
         val fingerprint = sha256Hex(file)
-        var replaced: Int? = null
+        var replaced: String? = null
         repeat(MAX_REPLAYED_JOBS) {
             val outcome = runUploadJob(file, idempotencyKeyFor(fingerprint, replaced))
             if (outcome !is EndurainJobOutcome.Created) {
@@ -588,7 +602,7 @@ class EndurainApiClient(
             }
             Thread.sleep(JOB_POLL_MILLIS)
             val response = InternetUtils.doStringRequestWithStatus(
-                uri = "$baseUrl/api/v1/activities/ingestion-jobs/${Uri.encode(current.optString("id"))}".toUri(),
+                uri = jobPath(current.optString("id")).toUri(),
                 requestHeaders = buildHeaders(EndurainAuthType.AUTH_TOKEN)
             )
             current = response.takeIf { it.statusCode in 200..299 }
@@ -602,7 +616,7 @@ class EndurainApiClient(
      * entry, or null on failure, so callers off the main thread (the auto-upload worker's photo
      * sync) can wait for the result and remember which entry to replace later.
      */
-    fun uploadActivityPhoto(activityId: Int, file: File, callback: ((mediaId: Int?) -> Unit)? = null) {
+    fun uploadActivityPhoto(activityId: String, file: File, callback: ((mediaId: String?) -> Unit)? = null) {
         Thread {
             var converted: File? = null
             try {
@@ -617,7 +631,7 @@ class EndurainApiClient(
                     converted
                 }
                 val uri = (if (resourceRoutes()) "${activityPath(activityId)}/media"
-                else "$baseUrl/api/v1/activities_media/upload/activity_id/$activityId").toUri()
+                else "$baseUrl/api/v1/activities_media/upload/activity_id/${Uri.encode(activityId)}").toUri()
                 val headers = buildHeaders(EndurainAuthType.AUTH_TOKEN)
 
                 InternetUtils.uploadBinaryFile(
@@ -625,10 +639,10 @@ class EndurainApiClient(
                     file = uploadFile,
                     requestHeaders = headers
                 ) { success, statusCode, responseText, reason ->
-                    if (success && responseText != null) {
+                    if (success && statusCode in 200..299 && responseText != null) {
                         LOG.debug("Response ($statusCode) from Endurain: $responseText")
                         val mediaId = try {
-                            JSONObject(responseText).optInt("id").takeIf { it > 0 }
+                            idOf(JSONObject(responseText).opt("id"))
                         } catch (e: Exception) {
                             LOG.warn("Could not read media id from Endurain response", e)
                             null
@@ -671,7 +685,7 @@ class EndurainApiClient(
     }
 
     /** Reads back the user-owned parts of [activityId]. */
-    fun getActivityDetails(activityId: Int): EndurainActivityLookup {
+    fun getActivityDetails(activityId: String): EndurainActivityLookup {
         try {
             val response = InternetUtils.doStringRequestWithStatus(
                 uri = activityPath(activityId).toUri(),
@@ -695,7 +709,7 @@ class EndurainApiClient(
      * Deletes an activity and everything derived from it; one that is already gone counts as
      * deleted. Up to 0.19 the endpoint answers 200 with a message body, from 0.20 204.
      */
-    fun deleteActivity(activityId: Int): Boolean {
+    fun deleteActivity(activityId: String): Boolean {
         try {
             val uri = (if (resourceRoutes()) activityPath(activityId)
             else "${activityPath(activityId)}/delete").toUri()
@@ -725,7 +739,7 @@ class EndurainApiClient(
      * workout and win over what [details] carried.
      */
     fun restoreActivityDetails(
-        activityId: Int,
+        activityId: String,
         activityKind: ActivityKind,
         name: String?,
         details: EndurainActivityDetails
@@ -735,7 +749,7 @@ class EndurainApiClient(
             if (name != null) put("name", name)
             details.description?.let { put("description", it) }
             details.privateNotes?.let { put("private_notes", it) }
-            details.gearId?.let { put("gear_id", it) }
+            details.gearId?.let { put("gear_id", jsonIdOf(it)) }
             details.visibility?.let { put("visibility", it) }
             for ((flag, value) in details.hideFlags) {
                 put(flag, value)
@@ -749,10 +763,10 @@ class EndurainApiClient(
      * `PUT /activities/edit` with the id in the body; from 0.20 a `PATCH` on the activity, which
      * refuses an `id` (or any other unknown key) in the body with a 422.
      */
-    private fun writeActivity(activityId: Int, fields: JSONObject): Boolean {
+    private fun writeActivity(activityId: String, fields: JSONObject): Boolean {
         try {
             val resourceRoutes = resourceRoutes()
-            if (!resourceRoutes) fields.put("id", activityId)
+            if (!resourceRoutes) fields.put("id", jsonIdOf(activityId))
             val headers = buildHeaders(EndurainAuthType.AUTH_TOKEN)
             headers["Content-Type"] = "application/json"
             val response = InternetUtils.doStringRequestWithStatus(
@@ -777,11 +791,11 @@ class EndurainApiClient(
      * Media currently attached to [activityId], or null when the request failed. An activity
      * with no media returns an empty list.
      */
-    fun listActivityMedia(activityId: Int): List<EndurainActivityMedia>? {
+    fun listActivityMedia(activityId: String): List<EndurainActivityMedia>? {
         try {
             val resourceRoutes = resourceRoutes()
             val uri = (if (resourceRoutes) "${activityPath(activityId)}/media"
-            else "$baseUrl/api/v1/activities_media/activity_id/$activityId").toUri()
+            else "$baseUrl/api/v1/activities_media/activity_id/${Uri.encode(activityId)}").toUri()
             val response = InternetUtils.doStringRequestWithStatus(
                 uri = uri,
                 requestHeaders = buildHeaders(EndurainAuthType.AUTH_TOKEN)
@@ -800,10 +814,10 @@ class EndurainApiClient(
     /**
      * Deletes the media entry [mediaId] of [activityId]. The endpoint answers 204 with no body.
      */
-    fun deleteActivityMedia(activityId: Int, mediaId: Int): Boolean {
+    fun deleteActivityMedia(activityId: String, mediaId: String): Boolean {
         try {
-            val uri = (if (resourceRoutes()) "${activityPath(activityId)}/media/$mediaId"
-            else "$baseUrl/api/v1/activities_media/$mediaId").toUri()
+            val uri = (if (resourceRoutes()) "${activityPath(activityId)}/media/${Uri.encode(mediaId)}"
+            else "$baseUrl/api/v1/activities_media/${Uri.encode(mediaId)}").toUri()
             val response = InternetUtils.doStringRequestWithStatus(
                 uri = uri,
                 method = "DELETE",
@@ -821,7 +835,7 @@ class EndurainApiClient(
     }
 
     /** Sets the activity type and, when [name] is not null, the name of [id]. */
-    fun editActivity(id: Int, activityKind: ActivityKind, name: String?): Boolean {
+    fun editActivity(id: String, activityKind: ActivityKind, name: String?): Boolean {
         val fields = JSONObject().apply {
             put("activity_type", activityLookup[activityKind.ordinal] ?: GENERIC_ACTIVITY_TYPE)
             if (name != null) put("name", name)
@@ -1003,7 +1017,7 @@ class EndurainApiClient(
                     activityType = json.optIntOrNull("activity_type"),
                     description = json.optStringOrNull("description"),
                     privateNotes = json.optStringOrNull("private_notes"),
-                    gearId = json.optIntOrNull("gear_id"),
+                    gearId = idOf(json.opt("gear_id")),
                     visibility = json.optIntOrNull("visibility"),
                     hideFlags = hideFlags
                 )
@@ -1039,18 +1053,39 @@ class EndurainApiClient(
          * even after the activity it created was deleted, so an upload following the deletion of
          * activity [replaced] needs a key of its own.
          */
-        internal fun idempotencyKeyFor(fingerprint: String, replaced: Int?): String =
+        internal fun idempotencyKeyFor(fingerprint: String, replaced: String?): String =
             "gadgetbridge-$fingerprint" + (replaced?.let { "-after-$it" } ?: "")
 
+        /**
+         * Reads an upload job. A finished one is `completed` on 0.20 and `succeeded` from 0.21,
+         * whose `activity_ids` are UUIDs rather than integers; any other status but `failed`
+         * (`pending`/`processing` on 0.20, `queued`/`running` from 0.21) is still running.
+         */
         internal fun jobOutcomeOf(job: JSONObject): EndurainJobOutcome = when (job.optString("status")) {
-            "completed" -> job.optJSONArray("activity_ids")?.takeIf { it.length() > 0 }?.optInt(0)
-                ?.takeIf { it > 0 }
+            "completed", "succeeded" -> job.optJSONArray("activity_ids")?.takeIf { it.length() > 0 }
+                ?.let { idOf(it.opt(0)) }
                 ?.let { EndurainJobOutcome.Created(it) }
                 ?: EndurainJobOutcome.Failed("no_activities_found")
 
             "failed" -> EndurainJobOutcome.Failed(job.optString("error_code").ifEmpty { "failed" })
             else -> EndurainJobOutcome.Running
         }
+
+        /**
+         * An id as the server sent it, a number up to 0.20 or a UUID string from 0.21, or null
+         * when there is none. A number that is not a positive whole one names nothing.
+         */
+        internal fun idOf(value: Any?): String? = when (value) {
+            null, JSONObject.NULL -> null
+            is Number -> value.toLong().takeIf { it > 0 && it.toDouble() == value.toDouble() }?.toString()
+            else -> value.toString().trim().takeIf { it.isNotEmpty() }
+        }
+
+        /**
+         * [id] as it goes back into a request body: a number for an id up to 0.20, whose fields are
+         * strict integers, and the string itself for a 0.21 UUID, which is never all digits.
+         */
+        internal fun jsonIdOf(id: String): Any = id.toLongOrNull() ?: id
 
         /**
          * Reads a media list. Up to 0.19 it is an array, or `null` when the activity has none; from
@@ -1063,7 +1098,10 @@ class EndurainApiClient(
             val array = if (resourceRoutes) JSONObject(body).getJSONArray("items") else JSONArray(body)
             return (0 until array.length()).map { i ->
                 val entry = array.getJSONObject(i)
-                EndurainActivityMedia(entry.getInt("id"), entry.getInt("activity_id"))
+                EndurainActivityMedia(
+                    idOf(entry.opt("id")) ?: throw JSONException("media entry without an id"),
+                    idOf(entry.opt("activity_id")) ?: throw JSONException("media entry without an activity id")
+                )
             }
         }
 

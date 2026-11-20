@@ -25,6 +25,11 @@ import org.junit.Test
 
 /** Bodies are the ones Endurain v0.19.3 and v0.20.0 answer. */
 class EndurainApiClientTest : TestBase() {
+    private companion object {
+        const val UUID = "3b241101-e2bb-4255-8caf-4136c566a962"
+        const val ACTIVITY_UUID = "0191e6a4-8f3a-7c2e-9d41-5b6c7d8e9f01"
+    }
+
     @Test
     fun theRoutesFollowTheVersionTheServerReports() {
         assertFalse(EndurainApiClient.usesResourceRoutes("v0.19.3"))
@@ -57,7 +62,7 @@ class EndurainApiClientTest : TestBase() {
         assertEquals(EndurainJobOutcome.Running, outcome("""{"status":"pending","activity_ids":[]}"""))
         assertEquals(EndurainJobOutcome.Running, outcome("""{"status":"processing","activity_ids":[]}"""))
         assertEquals(
-            EndurainJobOutcome.Created(12),
+            EndurainJobOutcome.Created("12"),
             outcome("""{"status":"completed","error_code":null,"activity_ids":[12]}""")
         )
         assertEquals(
@@ -70,23 +75,78 @@ class EndurainApiClientTest : TestBase() {
         )
     }
 
+    /** Bodies of `GET /api/v1/jobs/{id}` on v0.21. */
+    @Test
+    fun anUploadJobFrom021NamesItsActivityByUuid() {
+        fun outcome(json: String) = EndurainApiClient.jobOutcomeOf(JSONObject(json))
+        assertEquals(EndurainJobOutcome.Running, outcome("""{"status":"queued","activity_ids":[]}"""))
+        assertEquals(EndurainJobOutcome.Running, outcome("""{"status":"running","activity_ids":[]}"""))
+        assertEquals(
+            EndurainJobOutcome.Created(UUID),
+            outcome("""{"id":"0f8fad5b-d9cb-469f-a165-70867728950e","kind":"activity_upload","status":"succeeded","error_code":null,"activity_ids":["$UUID"]}""")
+        )
+        assertEquals(
+            EndurainJobOutcome.Failed("no_activities_found"),
+            outcome("""{"status":"failed","error_code":"no_activities_found","activity_ids":[]}""")
+        )
+        assertEquals(
+            EndurainJobOutcome.Failed("no_activities_found"),
+            outcome("""{"status":"succeeded","activity_ids":[null]}""")
+        )
+    }
+
+    @Test
+    fun anIdIsKeptAsTheServerSentIt() {
+        assertEquals("12", EndurainApiClient.idOf(12))
+        assertEquals("12", EndurainApiClient.idOf(12L))
+        assertEquals(UUID, EndurainApiClient.idOf(UUID))
+        assertEquals(null, EndurainApiClient.idOf(null))
+        assertEquals(null, EndurainApiClient.idOf(JSONObject.NULL))
+        assertEquals(null, EndurainApiClient.idOf(""))
+        assertEquals(null, EndurainApiClient.idOf(0))
+        assertEquals(null, EndurainApiClient.idOf(1.5))
+    }
+
+    @Test
+    fun anIdGoesBackAsANumberUpTo020AndAsAStringFrom021() {
+        assertEquals(12L, EndurainApiClient.jsonIdOf("12"))
+        assertEquals(UUID, EndurainApiClient.jsonIdOf(UUID))
+    }
+
     @Test
     fun anUploadAfterADeletedActivityGetsAKeyOfItsOwn() {
         val fingerprint = "ab".repeat(32)
         assertEquals("gadgetbridge-$fingerprint", EndurainApiClient.idempotencyKeyFor(fingerprint, null))
-        assertEquals("gadgetbridge-$fingerprint-after-2", EndurainApiClient.idempotencyKeyFor(fingerprint, 2))
-        assertTrue(EndurainApiClient.idempotencyKeyFor(fingerprint, Int.MAX_VALUE).length <= 255)
+        assertEquals("gadgetbridge-$fingerprint-after-2", EndurainApiClient.idempotencyKeyFor(fingerprint, "2"))
+        assertEquals("gadgetbridge-$fingerprint-after-$UUID", EndurainApiClient.idempotencyKeyFor(fingerprint, UUID))
+        assertTrue(EndurainApiClient.idempotencyKeyFor(fingerprint, UUID).length <= 255)
     }
 
     @Test
     fun theMediaListIsAPageFrom020() {
         val page = """{"items":[{"id":1,"activity_id":7,"media_type":1,"url":"/api/v1/activities/7/media/1/file?t=x"}],""" +
             """"total":1,"page":1,"num_records":200,"next":null}"""
-        assertEquals(listOf(EndurainActivityMedia(1, 7)), EndurainApiClient.parseMediaList(page, true))
+        assertEquals(listOf(EndurainActivityMedia("1", "7")), EndurainApiClient.parseMediaList(page, true))
         assertEquals(
             emptyList<EndurainActivityMedia>(),
             EndurainApiClient.parseMediaList("""{"items":[],"total":0,"page":1,"num_records":200,"next":null}""", true)
         )
+    }
+
+    @Test
+    fun theMediaListNamesItsEntriesByUuidFrom021() {
+        val page = """{"items":[{"id":"$UUID","activity_id":"$ACTIVITY_UUID","media_type":"photo","url":"/x"}],""" +
+            """"total":1,"page":1,"num_records":200,"next":null}"""
+        assertEquals(listOf(EndurainActivityMedia(UUID, ACTIVITY_UUID)), EndurainApiClient.parseMediaList(page, true))
+    }
+
+    @Test
+    fun theGearOfAnActivityIsKeptAsAString() {
+        val v020 = EndurainApiClient.activityLookupOf(200, """{"id":7,"gear_id":3}""")
+        assertEquals("3", (v020 as EndurainActivityLookup.Found).details.gearId)
+        assertTrue(v020.details.hasUserContent)
+        val none = EndurainApiClient.activityLookupOf(200, """{"id":7,"gear_id":null}""")
+        assertEquals(null, (none as EndurainActivityLookup.Found).details.gearId)
     }
 
     @Test
@@ -134,7 +194,7 @@ class EndurainApiClientTest : TestBase() {
     @Test
     fun theMediaListIsAnArrayOrNullUpTo019() {
         val array = """[{"id":3,"activity_id":7,"media_path":"/app/backend/data/activity_media/7_1.png"}]"""
-        assertEquals(listOf(EndurainActivityMedia(3, 7)), EndurainApiClient.parseMediaList(array, false))
+        assertEquals(listOf(EndurainActivityMedia("3", "7")), EndurainApiClient.parseMediaList(array, false))
         assertEquals(emptyList<EndurainActivityMedia>(), EndurainApiClient.parseMediaList("null", false))
     }
 }

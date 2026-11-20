@@ -146,7 +146,7 @@ object WorkoutUploadStore {
         service: Int,
         remoteActivityId: String?,
         photoHash: String?,
-        photoMediaId: Int? = null,
+        photoMediaId: String? = null,
         sourceHash: String? = null,
         payloadHash: String? = null,
         hadTrack: Boolean? = null,

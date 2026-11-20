@@ -252,7 +252,7 @@ object WorkoutUploader {
         val id = summary.id ?: return SyncOutcome.NotApplicable
         var remoteId = row.remoteActivityId ?: return SyncOutcome.NotApplicable
         var photoHash = row.photoHash
-        var photoMediaId = row.photoMediaId
+        var photoMediaId = row.remotePhotoMediaId
         var payloadHash = row.payloadHash
         var hadTrack = row.hadTrack
         var refusal: String? = null
@@ -305,7 +305,7 @@ object WorkoutUploader {
         val newPhotoHash = WorkoutUploadStore.photoHashOf(summary.headerPhoto)
         if (!recreated && newPhotoHash != row.photoHash) {
             val sync = target.syncPhoto(
-                context, remoteId, summary.headerPhoto?.let { File(it) }, row.photoMediaId
+                context, remoteId, summary.headerPhoto?.let { File(it) }, row.remotePhotoMediaId
             )
             when {
                 sync == null -> photoHash = newPhotoHash  // service has no media API
@@ -375,7 +375,7 @@ object WorkoutUploader {
         val success: Boolean,
         val remoteActivityId: String?,
         val reason: String?,
-        val photoMediaId: Int? = null
+        val photoMediaId: String? = null
     )
 
     /**
@@ -415,16 +415,16 @@ object WorkoutUploader {
                 }
                 val photoPath = summary.headerPhoto
                 if (photoPath == null) {
-                    callback(UploadResult(true, newId.toString(), null))
+                    callback(UploadResult(true, newId, null))
                     return@uploadActivity
                 }
                 try {
                     apiClient.uploadActivityPhoto(newId, File(photoPath)) { mediaId ->
-                        callback(UploadResult(true, newId.toString(), null, mediaId))
+                        callback(UploadResult(true, newId, null, mediaId))
                     }
                 } catch (e: Exception) {
                     LOG.warn("Endurain uploadActivityPhoto failed for id {}", newId, e)
-                    callback(UploadResult(true, newId.toString(), null))
+                    callback(UploadResult(true, newId, null))
                 }
             }
         }
@@ -488,7 +488,7 @@ object WorkoutUploader {
         remoteActivityId: String,
         summary: BaseActivitySummary
     ): Boolean {
-        val activityId = remoteActivityId.toIntOrNull() ?: return false
+        val activityId = remoteActivityId.takeIf { it.isNotBlank() } ?: return false
         val serverUrl = GBApplication.getPrefs().preferences.getString(PREF_ENDURAIN_SERVER, null)
             ?: return false
         val tokenManager = EndurainTokenManager(context)
@@ -517,7 +517,7 @@ object WorkoutUploader {
      * first, since a lookup with an expired one fails. Blocking; call off the main thread.
      */
     fun lookupEndurainActivityBlocking(context: Context, remoteActivityId: String): RemoteLookup {
-        val activityId = remoteActivityId.toIntOrNull() ?: return RemoteLookup.FAILED
+        val activityId = remoteActivityId.takeIf { it.isNotBlank() } ?: return RemoteLookup.FAILED
         val serverUrl = GBApplication.getPrefs().preferences.getString(PREF_ENDURAIN_SERVER, null)
             ?: return RemoteLookup.FAILED
         val tokenManager = EndurainTokenManager(context)
@@ -634,7 +634,7 @@ object WorkoutUploader {
         remoteActivityId: String,
         fitFile: File
     ): Pair<UploadResult?, RecreateRefusal?> {
-        val activityId = remoteActivityId.toIntOrNull()
+        val activityId = remoteActivityId.takeIf { it.isNotBlank() }
             ?: return null to RecreateRefusal.FAILED
         val serverUrl = GBApplication.getPrefs().preferences.getString(PREF_ENDURAIN_SERVER, null)
             ?: return null to RecreateRefusal.FAILED
@@ -674,11 +674,9 @@ object WorkoutUploader {
             return null to RecreateRefusal.FAILED
         }
         if (details != null) {
-            result.remoteActivityId.toIntOrNull()?.let {
-                apiClient.restoreActivityDetails(
-                    it, ActivityKind.fromCode(summary.activityKind), nameFor(context, summary), details
-                )
-            }
+            apiClient.restoreActivityDetails(
+                result.remoteActivityId, ActivityKind.fromCode(summary.activityKind), nameFor(context, summary), details
+            )
         }
         return result to null
     }
@@ -687,7 +685,7 @@ object WorkoutUploader {
      * Outcome of a header photo sync. [mediaId] is the media entry now holding the photo, null
      * when the photo was removed or the upload failed.
      */
-    data class PhotoSyncResult(val success: Boolean, val mediaId: Int?)
+    data class PhotoSyncResult(val success: Boolean, val mediaId: String?)
 
     /**
      * Brings the header photo of an already-uploaded Endurain activity in line with the local
@@ -701,12 +699,12 @@ object WorkoutUploader {
         context: Context,
         remoteActivityId: String,
         photoFile: File?,
-        previousMediaId: Int?,
+        previousMediaId: String?,
         timeoutSeconds: Long = DEFAULT_UPLOAD_TIMEOUT_SECONDS
     ): PhotoSyncResult {
-        val activityId = remoteActivityId.toIntOrNull()
+        val activityId = remoteActivityId.takeIf { it.isNotBlank() }
         if (activityId == null) {
-            LOG.warn("Cannot sync photo: non-numeric Endurain activity id '{}'", remoteActivityId)
+            LOG.warn("Cannot sync photo: empty Endurain activity id")
             return PhotoSyncResult(false, previousMediaId)
         }
         val serverUrl = GBApplication.getPrefs().preferences.getString(PREF_ENDURAIN_SERVER, null)

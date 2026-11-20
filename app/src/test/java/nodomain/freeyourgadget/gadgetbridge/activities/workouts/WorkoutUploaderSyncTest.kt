@@ -56,7 +56,7 @@ class WorkoutUploaderSyncTest : TestBase() {
             context: Context,
             remoteActivityId: String,
             photoFile: File?,
-            previousMediaId: Int?
+            previousMediaId: String?
         ): WorkoutUploader.PhotoSyncResult? = null
 
         override fun lookupRemote(context: Context, remoteActivityId: String): RemoteLookup? {

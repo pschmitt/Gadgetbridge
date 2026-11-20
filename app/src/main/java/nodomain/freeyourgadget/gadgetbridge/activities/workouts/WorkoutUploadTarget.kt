@@ -42,7 +42,7 @@ enum class WorkoutPayloadFormat { FIT, GPX }
 data class TrackUpdateResult(
     val success: Boolean,
     val newRemoteActivityId: String? = null,
-    val newPhotoMediaId: Int? = null,
+    val newPhotoMediaId: String? = null,
     val refusal: String? = null,
     val unsupported: Boolean = false
 )
@@ -138,7 +138,7 @@ interface WorkoutUploadTarget {
         context: Context,
         remoteActivityId: String,
         photoFile: File?,
-        previousMediaId: Int?
+        previousMediaId: String?
     ): WorkoutUploader.PhotoSyncResult?
 
     /**
@@ -244,7 +244,7 @@ object EndurainUploadTarget : WorkoutUploadTarget {
         context: Context,
         remoteActivityId: String,
         photoFile: File?,
-        previousMediaId: Int?
+        previousMediaId: String?
     ) = WorkoutUploader.syncEndurainPhotoBlocking(context, remoteActivityId, photoFile, previousMediaId)
 
     override fun lookupRemote(context: Context, remoteActivityId: String) =
@@ -314,7 +314,7 @@ object WandererUploadTarget : WorkoutUploadTarget {
         context: Context,
         remoteActivityId: String,
         photoFile: File?,
-        previousMediaId: Int?
+        previousMediaId: String?
     ): WorkoutUploader.PhotoSyncResult? = null
 
     override fun lookupRemote(context: Context, remoteActivityId: String) =
