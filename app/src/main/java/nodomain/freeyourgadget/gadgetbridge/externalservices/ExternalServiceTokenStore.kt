@@ -61,7 +61,7 @@ abstract class ExternalServiceTokenStore(context: Context, private val fileName:
         EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
     )
 
-    fun clearTokens() {
+    open fun clearTokens() {
         preferences.edit { clear() }
     }
 

@@ -23,7 +23,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Bodies are the ones Endurain v0.19.3 and v0.20.0 answer. */
+/** Bodies are the ones Endurain v0.19.3, v0.20.0 and v0.21 answer; each test names the version it covers. */
 class EndurainApiClientTest : TestBase() {
     private companion object {
         const val UUID = "3b241101-e2bb-4255-8caf-4136c566a962"
@@ -128,6 +128,26 @@ class EndurainApiClientTest : TestBase() {
         assertFalse(EndurainApiClient.isRedirectAllowed(listOf("com.endurain.endurain:/auth/sso/callback"),
             "nodomain-gadgetbridge://endurain/oauth/callback"))
         assertFalse(EndurainApiClient.isRedirectAllowed(emptyList(), "nodomain-gadgetbridge://endurain/oauth/callback"))
+    }
+
+    @Test
+    fun theIdempotencyKeyIsQuotedFrom022() {
+        val key = "gadgetbridge-" + "ab".repeat(32)
+        assertEquals(key, EndurainApiClient.idempotencyKeyHeaderOf(key, "v0.20.2"))
+        assertEquals(key, EndurainApiClient.idempotencyKeyHeaderOf(key, "v0.21.0"))
+        assertEquals(key, EndurainApiClient.idempotencyKeyHeaderOf(key, null))
+        assertEquals("\"$key\"", EndurainApiClient.idempotencyKeyHeaderOf(key, "v0.22.0-beta1"))
+        assertEquals("\"$key\"", EndurainApiClient.idempotencyKeyHeaderOf(key, "v1.0.0"))
+    }
+
+    @Test
+    fun anUploadRefusedWhileTheServerIsBusyIsRetriedQuietly() {
+        assertTrue(EndurainApiClient.isBusy(409))
+        assertTrue(EndurainApiClient.isBusy(429))
+        assertFalse(EndurainApiClient.isBusy(413))
+        assertFalse(EndurainApiClient.isBusy(415))
+        assertFalse(EndurainApiClient.isBusy(500))
+        assertFalse(EndurainApiClient.isBusy(null))
     }
 
     @Test

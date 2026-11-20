@@ -163,8 +163,6 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
         val codeVerifier = pkceHelper.generateCodeVerifier()
         val codeChallenge = pkceHelper.generateCodeChallenge(codeVerifier)
 
-        LOG.debug("Initiating PKCE with verifier=$codeVerifier and challenge=$codeChallenge")
-
         // Store verifier in shared preferences for the callback activity
         getApplication<GBApplication>().getSharedPreferences("endurain_oauth_temp", Context.MODE_PRIVATE)
             .edit {

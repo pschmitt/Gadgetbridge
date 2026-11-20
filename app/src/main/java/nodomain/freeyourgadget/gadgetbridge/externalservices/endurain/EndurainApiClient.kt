@@ -198,10 +198,22 @@ class EndurainApiClient(
     private val LOG = LoggerFactory.getLogger(EndurainApiClient::class.java)
 
     /**
-     * The version this server reports. Asked once per server and process, and again whenever
-     * [fetchVersion] runs; a version that cannot be read is asked again next time. Blocking.
+     * The version this server reports. Asked again once the one known is [VERSION_MAX_AGE_MILLIS]
+     * old, so a server upgraded while the app runs is followed, and whenever [fetchVersion] runs.
+     * When asking fails, the version known last is kept. Blocking.
      */
-    private fun serverVersion(): String? = VERSION_BY_SERVER[baseUrl] ?: fetchVersion()
+    private fun serverVersion(): String? {
+        val known = VERSION_BY_SERVER[baseUrl]
+        val now = System.currentTimeMillis()
+        if (known != null && now - known.readAt < VERSION_MAX_AGE_MILLIS) {
+            return known.version
+        }
+        fetchVersion()?.let { return it }
+        if (known == null) return null
+        // Kept for a while longer, so a server that cannot be reached is not asked on every call.
+        VERSION_BY_SERVER[baseUrl] = known.copy(readAt = now - VERSION_MAX_AGE_MILLIS + VERSION_RETRY_MILLIS)
+        return known.version
+    }
 
     /**
      * Whether this server takes the 0.20 routes. A server whose version cannot be read is given
@@ -280,6 +292,21 @@ class EndurainApiClient(
     }
 
     /**
+     * Headers for a 0.21 sign-in step: the device id this server gave on an earlier sign-in, so
+     * signing in again from this phone is not reported to the user as a new device.
+     */
+    private fun signInHeaders(): MutableMap<String, String> = buildHeaders(EndurainAuthType.NONE).apply {
+        if (usesSignInSteps()) {
+            tokenManager.getDeviceId(baseUrl)?.let { put("X-Device-Id", it) }
+        }
+    }
+
+    /** Keeps the device id a sign-in answer carries, for [signInHeaders]. */
+    private fun rememberDeviceId(response: EndurainLoginResponse?) {
+        response?.device_id?.takeIf { it.isNotBlank() }?.let { tokenManager.saveDeviceId(baseUrl, it) }
+    }
+
+    /**
      * Username/Password Login. From 0.21 a mobile client must send [codeChallenge] (S256) with
      * the credentials, and the sign-in ends in a session to exchange with its verifier.
      */
@@ -293,7 +320,7 @@ class EndurainApiClient(
                 body += "&code_challenge=${Uri.encode(codeChallenge)}&code_challenge_method=S256"
             }
 
-            val headers = buildHeaders(EndurainAuthType.NONE)
+            val headers = signInHeaders()
             headers["Content-Type"] = "application/x-www-form-urlencoded"
 
             val responseText = InternetUtils.doStringRequest(
@@ -304,7 +331,7 @@ class EndurainApiClient(
             )
 
             return if (responseText != null) {
-                gson.fromJson(responseText, EndurainLoginResponse::class.java)
+                gson.fromJson(responseText, EndurainLoginResponse::class.java).also { rememberDeviceId(it) }
             } else {
                 LOG.error("Login failed: empty response")
                 null
@@ -354,7 +381,7 @@ class EndurainApiClient(
      */
     fun verifyMfaChallenge(mfaChallenge: String, mfaCode: String): EndurainAuthReply {
         try {
-            val headers = buildHeaders(EndurainAuthType.NONE)
+            val headers = signInHeaders()
             headers["Content-Type"] = "application/json"
             val response = InternetUtils.doStringRequestWithStatus(
                 uri = "$baseUrl/api/v1/auth/mfa/verify".toUri(),
@@ -362,7 +389,8 @@ class EndurainApiClient(
                 requestHeaders = headers,
                 body = gson.toJson(EndurainMfaChallengeRequest(mfaChallenge, mfaCode))
             )
-            return EndurainAuthReply(response.statusCode, parseLoginResponse(response.body))
+            val answer = parseLoginResponse(response.body).also { rememberDeviceId(it) }
+            return EndurainAuthReply(response.statusCode, answer)
         } catch (e: Exception) {
             LOG.error("MFA verification error", e)
             return EndurainAuthReply(null, null)
@@ -486,7 +514,7 @@ class EndurainApiClient(
      */
     fun completePasswordChange(challenge: String, password: String): EndurainAuthReply {
         try {
-            val headers = buildHeaders(EndurainAuthType.NONE)
+            val headers = signInHeaders()
             headers["Content-Type"] = "application/json"
             val response = InternetUtils.doStringRequestWithStatus(
                 uri = "$baseUrl/api/v1/auth/password-change".toUri(),
@@ -494,7 +522,8 @@ class EndurainApiClient(
                 requestHeaders = headers,
                 body = gson.toJson(EndurainPasswordChangeRequest(challenge, password))
             )
-            return EndurainAuthReply(response.statusCode, parseLoginResponse(response.body))
+            val answer = parseLoginResponse(response.body).also { rememberDeviceId(it) }
+            return EndurainAuthReply(response.statusCode, answer)
         } catch (e: Exception) {
             LOG.error("Password change error", e)
             return EndurainAuthReply(null, null)
@@ -516,7 +545,7 @@ class EndurainApiClient(
             val request = EndurainTokenExchangeRequest(codeVerifier)
             val body = gson.toJson(request)
 
-            val headers = buildHeaders(EndurainAuthType.NONE)
+            val headers = signInHeaders()
             headers["Content-Type"] = "application/json"
 
             val response = InternetUtils.doStringRequestWithStatus(
@@ -529,7 +558,7 @@ class EndurainApiClient(
             if (response.statusCode !in 200..299) {
                 LOG.error("Session token exchange failed (status {}): {}", response.statusCode, detailOf(response.body))
             }
-            return parseLoginResponse(response.body)
+            return parseLoginResponse(response.body).also { rememberDeviceId(it) }
         } catch (e: Exception) {
             LOG.error("Session token exchange error", e)
             return null
@@ -642,21 +671,38 @@ class EndurainApiClient(
      * outlives [JOB_WAIT_MILLIS]. Blocking. Never answers [EndurainJobOutcome.Running].
      */
     private fun runUploadJob(file: File, idempotencyKey: String): EndurainJobOutcome {
-        val headers = buildHeaders(EndurainAuthType.AUTH_TOKEN)
-        headers["Idempotency-Key"] = idempotencyKey
         var job: JSONObject? = null
         var failure: String? = null
-        InternetUtils.uploadBinaryFile(
-            uri = "$baseUrl/api/v1/activities/upload".toUri(),
-            file = file,
-            requestHeaders = headers
-        ) { success, statusCode, responseText, reason ->
-            if (success && statusCode != null && statusCode in 200..299) {
-                job = jsonObjectOrNull(responseText)
-            } else {
-                failure = detailOf(responseText) ?: reason ?: statusCode?.let { "HTTP $it" }
-                LOG.error("Activity upload failed (status {}): {}", statusCode, failure)
+        var keyRefused = false
+        fun post(version: String?) {
+            val headers = buildHeaders(EndurainAuthType.AUTH_TOKEN)
+            headers["Idempotency-Key"] = idempotencyKeyHeaderOf(idempotencyKey, version)
+            InternetUtils.uploadBinaryFile(
+                uri = "$baseUrl/api/v1/activities/upload".toUri(),
+                file = file,
+                requestHeaders = headers
+            ) { success, statusCode, responseText, reason ->
+                if (success && statusCode != null && statusCode in 200..299) {
+                    job = jsonObjectOrNull(responseText)
+                } else {
+                    LOG.error("Activity upload failed (status {}): {}", statusCode,
+                        detailOf(responseText) ?: reason)
+                    keyRefused = statusCode == 400 &&
+                        jsonObjectOrNull(responseText)?.optString("type") == IDEMPOTENCY_KEY_INVALID_TYPE
+                    // Too many uploads open, the same one still running (409) or a rate limit
+                    // (429) pass on their own, so they fail without a reason: the next run tries
+                    // again without telling the user. Anything else, a file too large (413) or of
+                    // a type the server does not take (415) among them, says why.
+                    failure = if (isBusy(statusCode)) null
+                    else detailOf(responseText) ?: reason ?: statusCode?.let { "HTTP $it" }
+                }
             }
+        }
+        post(serverVersion())
+        if (keyRefused) {
+            // A server upgraded to 0.22 since its version was read takes only a quoted key.
+            LOG.info("Endurain refused the idempotency key, reading its version again")
+            fetchVersion()?.let { post(it) }
         }
         var current = job ?: return EndurainJobOutcome.Failed(failure)
         val deadline = System.currentTimeMillis() + JOB_WAIT_MILLIS
@@ -1025,7 +1071,7 @@ class EndurainApiClient(
                 requestHeaders = headers,
             )
             return result?.getString("version")?.also {
-                if (VERSION_BY_SERVER.put(baseUrl, it) != it) {
+                if (VERSION_BY_SERVER.put(baseUrl, KnownVersion(it, System.currentTimeMillis()))?.version != it) {
                     LOG.debug(
                         "Endurain {} reports {}, 0.20 routes: {}, 0.21 sign-in: {}",
                         baseUrl, it, usesResourceRoutes(it), Companion.usesSignInSteps(it)
@@ -1147,7 +1193,18 @@ class EndurainApiClient(
         private const val MAX_REPLAYED_JOBS = 3
 
         /** The version each server reported last, by base URL. */
-        private val VERSION_BY_SERVER = ConcurrentHashMap<String, String>()
+        private val VERSION_BY_SERVER = ConcurrentHashMap<String, KnownVersion>()
+
+        private data class KnownVersion(val version: String, val readAt: Long)
+
+        /** How long a version a server reported is trusted before it is asked again. */
+        private const val VERSION_MAX_AGE_MILLIS = 60 * 60 * 1000L
+
+        /** How long a version is kept once asking for it again failed, before trying again. */
+        private const val VERSION_RETRY_MILLIS = 5 * 60 * 1000L
+
+        /** 0.22's answer to an `Idempotency-Key` that is not a quoted string. */
+        private const val IDEMPOTENCY_KEY_INVALID_TYPE = "urn:endurain:error:idempotency-key-invalid"
 
         /**
          * Per-activity display toggles the user can set. Listed so they survive an activity being
@@ -1269,7 +1326,7 @@ class EndurainApiClient(
          * it last reported, or null when that is not known yet.
          */
         fun isOutdatedIdOnKnownServer(baseUrl: String, id: String): Boolean? =
-            VERSION_BY_SERVER[baseUrl]?.let { isLegacyId(id) && isAtLeast(it, 21) }
+            VERSION_BY_SERVER[baseUrl]?.let { isLegacyId(id) && isAtLeast(it.version, 21) }
 
         /**
          * Whether a refusal of `/auth/refresh` is final, so the refresh token will never be taken
@@ -1357,6 +1414,21 @@ class EndurainApiClient(
                 }
             }
         }
+
+        /**
+         * The `Idempotency-Key` header value for [key] on a server reporting [version]: the key
+         * itself up to 0.21, and from 0.22, which refuses a bare one with a 400, quoted as a
+         * Structured Field String. 0.22 reads the quoted key as the bare one, so jobs started
+         * before the server was upgraded are still replayed.
+         */
+        internal fun idempotencyKeyHeaderOf(key: String, version: String?): String =
+            if (version != null && isAtLeast(version, 22)) "\"$key\"" else key
+
+        /**
+         * Whether an upload refused with [statusCode] will go through on its own later: too many
+         * uploads open or one with the same key still running (409), or a rate limit (429).
+         */
+        internal fun isBusy(statusCode: Int?): Boolean = statusCode == 409 || statusCode == 429
 
         /** Whether [id] is an integer id, as Endurain gave them up to 0.20; a UUID never is. */
         internal fun isLegacyId(id: String): Boolean = id.isNotEmpty() && id.all { it in '0'..'9' }
