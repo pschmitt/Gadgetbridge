@@ -39,28 +39,58 @@ enum class EndurainAuthType {
     REFRESH_TOKEN
 }
 
+/**
+ * Any answer of Endurain's sign-in routes. Up to 0.20 a login answers tokens or `mfa_required`;
+ * from 0.21 every answer names its [next_step] (`mfa`, `password_change`, `exchange` or `tokens`)
+ * and carries the members of that step.
+ */
 @GsonSerialized
 data class EndurainLoginResponse(
+    val next_step: String? = null,
     val session_id: String? = null,
     val access_token: String? = null,
     val refresh_token: String? = null,
     val expires_in: Int? = null,
     val refresh_token_expires_in: Int? = null,
     val token_type: String? = null,
+    val mfa_challenge: String? = null,
+    val methods: List<String>? = null,
+    val password_change_challenge: String? = null,
+    val device_id: String? = null,
     val mfa_required: Boolean? = null,
     val username: String? = null,
     val detail: String? = null
 )
 
+/** A sign-in answer together with its HTTP status, which tells a wrong code from an ended sign-in. */
+data class EndurainAuthReply(
+    val statusCode: Int?,
+    val response: EndurainLoginResponse?
+)
+
+/** The MFA step up to 0.20, which names the account. */
 @GsonSerialized
 data class EndurainMfaVerifyRequest(
     val username: String,
     val mfa_code: String
 )
 
+/** The MFA step from 0.21, which names the challenge the previous step handed out. */
+@GsonSerialized
+data class EndurainMfaChallengeRequest(
+    val mfa_challenge: String,
+    val mfa_code: String
+)
+
 @GsonSerialized
 data class EndurainTokenExchangeRequest(
     val code_verifier: String
+)
+
+/** How a mobile client names its session to `/auth/refresh` and `/auth/logout` from 0.21. */
+@GsonSerialized
+data class EndurainRefreshTokenRequest(
+    val refresh_token: String
 )
 
 /**
@@ -127,17 +157,23 @@ class EndurainApiClient(
     private val LOG = LoggerFactory.getLogger(EndurainApiClient::class.java)
 
     /**
-     * Whether this server takes the 0.20 routes. Asked once per server and process; a server whose
-     * version cannot be read is given the older routes and asked again next time. Blocking.
+     * The version this server reports. Asked once per server and process, and again whenever
+     * [fetchVersion] runs; a version that cannot be read is asked again next time. Blocking.
      */
-    private fun resourceRoutes(): Boolean {
-        ROUTES_BY_SERVER[baseUrl]?.let { return it }
-        val version = fetchVersion() ?: return false
-        return usesResourceRoutes(version).also {
-            LOG.debug("Endurain {} reports {}, 0.20 routes: {}", baseUrl, version, it)
-            ROUTES_BY_SERVER[baseUrl] = it
-        }
-    }
+    private fun serverVersion(): String? = VERSION_BY_SERVER[baseUrl] ?: fetchVersion()
+
+    /**
+     * Whether this server takes the 0.20 routes. A server whose version cannot be read is given
+     * the older routes. Blocking.
+     */
+    private fun resourceRoutes(): Boolean = serverVersion()?.let { usesResourceRoutes(it) } ?: false
+
+    /**
+     * Whether this server signs in the 0.21 way: PKCE on the password login, every answer naming
+     * its `next_step`, and the refresh token sent in the body. A server whose version cannot be
+     * read is given the older sign-in. Blocking.
+     */
+    fun usesSignInSteps(): Boolean = serverVersion()?.let { Companion.usesSignInSteps(it) } ?: false
 
     private fun activityPath(activityId: Int) = "$baseUrl/api/v1/activities/$activityId"
 
@@ -165,14 +201,33 @@ class EndurainApiClient(
     }
 
     /**
-     * Username/Password Login
+     * The settings the server shows before signing in (which sign-in methods it offers), or null
+     * when they cannot be read. [onError] receives the network reason of a request that failed.
+     * The route is `/public/server_settings` up to 0.20 and `/public/server-settings` from 0.21.
+     * Blocking.
      */
-    fun login(username: String, password: String): EndurainLoginResponse? {
+    fun getPublicServerSettings(onError: (reason: String) -> Unit = {}): JSONObject? {
+        val path = if (usesSignInSteps()) "public/server-settings" else "public/server_settings"
+        return InternetUtils.doJsonRequest(
+            uri = "$baseUrl/api/v1/$path".toUri(),
+            requestHeaders = buildHeaders(EndurainAuthType.NONE),
+            onError = onError
+        )
+    }
+
+    /**
+     * Username/Password Login. From 0.21 a mobile client must send [codeChallenge] (S256) with
+     * the credentials, and the sign-in ends in a session to exchange with its verifier.
+     */
+    fun login(username: String, password: String, codeChallenge: String? = null): EndurainLoginResponse? {
         try {
             val uri = "$baseUrl/api/v1/auth/login".toUri()
 
             // Form-encoded body
-            val body = "username=${Uri.encode(username)}&password=${Uri.encode(password)}"
+            var body = "username=${Uri.encode(username)}&password=${Uri.encode(password)}"
+            if (codeChallenge != null) {
+                body += "&code_challenge=${Uri.encode(codeChallenge)}&code_challenge_method=S256"
+            }
 
             val headers = buildHeaders(EndurainAuthType.NONE)
             headers["Content-Type"] = "application/x-www-form-urlencoded"
@@ -229,20 +284,65 @@ class EndurainApiClient(
     }
 
     /**
+     * The MFA step of a 0.21 sign-in: [mfaChallenge] comes from the step before. A wrong code is
+     * answered 400 and keeps the challenge; a sign-in that ended (third wrong code, or expired)
+     * is answered 401 and has to start over.
+     */
+    fun verifyMfaChallenge(mfaChallenge: String, mfaCode: String): EndurainAuthReply {
+        try {
+            val headers = buildHeaders(EndurainAuthType.NONE)
+            headers["Content-Type"] = "application/json"
+            val response = InternetUtils.doStringRequestWithStatus(
+                uri = "$baseUrl/api/v1/auth/mfa/verify".toUri(),
+                method = "POST",
+                requestHeaders = headers,
+                body = gson.toJson(EndurainMfaChallengeRequest(mfaChallenge, mfaCode))
+            )
+            return EndurainAuthReply(response.statusCode, parseLoginResponse(response.body))
+        } catch (e: Exception) {
+            LOG.error("MFA verification error", e)
+            return EndurainAuthReply(null, null)
+        }
+    }
+
+    /**
+     * The body that names the session to `/auth/refresh` and `/auth/logout`: empty up to 0.20,
+     * where the refresh token goes in the `Authorization` header, and the refresh token itself
+     * from 0.21, where that header carries access tokens only. Null when there is no refresh
+     * token to send to a 0.21 server.
+     */
+    private fun refreshTokenRequest(): Pair<MutableMap<String, String>, String>? {
+        val headers: MutableMap<String, String>
+        val body: String
+        if (usesSignInSteps()) {
+            val token = tokenManager.getRefreshToken() ?: return null
+            headers = buildHeaders(EndurainAuthType.NONE)
+            body = gson.toJson(EndurainRefreshTokenRequest(token))
+        } else {
+            headers = buildHeaders(EndurainAuthType.REFRESH_TOKEN)
+            body = "{}"
+        }
+        headers["Content-Type"] = "application/json"
+        return headers to body
+    }
+
+    /**
      * Token Refresh
      */
     fun refreshToken(): EndurainLoginResponse? {
         try {
             val uri = "$baseUrl/api/v1/auth/refresh".toUri()
 
-            val headers = buildHeaders(EndurainAuthType.REFRESH_TOKEN)
-            headers["Content-Type"] = "application/json"
+            val (headers, body) = refreshTokenRequest() ?: run {
+                LOG.error("Token refresh failed: no refresh token stored")
+                return null
+            }
 
             val responseText = InternetUtils.doStringRequest(
                 uri = uri,
                 method = "POST",
                 requestHeaders = headers,
-                body = "{}"
+                body = body
             )
 
             return if (responseText != null) {
@@ -259,17 +359,20 @@ class EndurainApiClient(
 
     /**
      * Ends the session on the server, answering whether it confirmed. The session is named by the
-     * refresh token: the access token answers 401. The stored tokens are left to the caller.
+     * refresh token (see [refreshTokenRequest]): the access token answers 401. The stored tokens
+     * are left to the caller.
      */
     fun logout(): Boolean {
         return try {
-            val headers = buildHeaders(EndurainAuthType.REFRESH_TOKEN)
-            headers["Content-Type"] = "application/json"
+            val (headers, body) = refreshTokenRequest() ?: run {
+                LOG.warn("Logout: no refresh token stored, no session to end")
+                return true
+            }
             val response = InternetUtils.doStringRequestWithStatus(
                 uri = "$baseUrl/api/v1/auth/logout".toUri(),
                 method = "POST",
                 requestHeaders = headers,
-                body = "{}"
+                body = body
             )
             val confirmed = response.statusCode?.let { it in 200..299 } == true
             if (!confirmed) {
@@ -311,11 +414,16 @@ class EndurainApiClient(
     }
 
     /**
-     * Exchange OAuth session for tokens (PKCE flow)
+     * Exchanges a sign-in session for tokens with the PKCE [codeVerifier]. Up to 0.20 only SSO
+     * sign-ins have one, at `/public/idp/session/{id}/tokens`; from 0.21 password and SSO sign-ins
+     * alike, at `/auth/sessions/{id}/tokens`, and an SSO account with MFA is answered the `mfa`
+     * step instead of tokens.
      */
-    fun exchangeOAuthSession(sessionId: String, codeVerifier: String): EndurainLoginResponse? {
+    fun exchangeSession(sessionId: String, codeVerifier: String): EndurainLoginResponse? {
         try {
-            val uri = "$baseUrl/api/v1/public/idp/session/$sessionId/tokens".toUri()
+            val path = if (usesSignInSteps()) "auth/sessions/${Uri.encode(sessionId)}/tokens"
+            else "public/idp/session/${Uri.encode(sessionId)}/tokens"
+            val uri = "$baseUrl/api/v1/$path".toUri()
 
             val request = EndurainTokenExchangeRequest(codeVerifier)
             val body = gson.toJson(request)
@@ -323,26 +431,31 @@ class EndurainApiClient(
             val headers = buildHeaders(EndurainAuthType.NONE)
             headers["Content-Type"] = "application/json"
 
-            val responseText = InternetUtils.doStringRequest(
+            val response = InternetUtils.doStringRequestWithStatus(
                 uri = uri,
                 method = "POST",
                 requestHeaders = headers,
                 body = body
             )
 
-            LOG.debug("OAuth token result: $responseText")
-
-            return if (responseText != null) {
-                gson.fromJson(responseText, EndurainLoginResponse::class.java)
-            } else {
-                LOG.error("OAuth token exchange failed: empty response")
-                null
+            if (response.statusCode !in 200..299) {
+                LOG.error("Session token exchange failed (status {}): {}", response.statusCode, detailOf(response.body))
             }
+            return parseLoginResponse(response.body)
         } catch (e: Exception) {
-            LOG.error("OAuth token exchange error", e)
+            LOG.error("Session token exchange error", e)
             return null
         }
     }
+
+    /** Reads a sign-in answer, or null when there is none or it is not JSON. */
+    private fun parseLoginResponse(text: String?): EndurainLoginResponse? =
+        try {
+            text?.let { gson.fromJson(it, EndurainLoginResponse::class.java) }
+        } catch (e: Exception) {
+            LOG.error("Cannot read the sign-in answer", e)
+            null
+        }
 
     /**
      * Generic authenticated API request
@@ -717,7 +830,8 @@ class EndurainApiClient(
     }
 
     /**
-     * Fetch server version string
+     * Fetch server version string, and remember it as the version that decides which routes and
+     * which sign-in this server is given, so a server upgraded since it was last asked is followed.
      */
     fun fetchVersion(): String? {
         try {
@@ -729,7 +843,14 @@ class EndurainApiClient(
                 uri = uri,
                 requestHeaders = headers,
             )
-            return result?.getString("version")
+            return result?.getString("version")?.also {
+                if (VERSION_BY_SERVER.put(baseUrl, it) != it) {
+                    LOG.debug(
+                        "Endurain {} reports {}, 0.20 routes: {}, 0.21 sign-in: {}",
+                        baseUrl, it, usesResourceRoutes(it), Companion.usesSignInSteps(it)
+                    )
+                }
+            }
         } catch (e: Exception) {
             LOG.error("Fetching server version error", e)
             return null
@@ -835,7 +956,8 @@ class EndurainApiClient(
         /** How many replayed jobs of deleted activities one upload works through before failing. */
         private const val MAX_REPLAYED_JOBS = 3
 
-        private val ROUTES_BY_SERVER = ConcurrentHashMap<String, Boolean>()
+        /** The version each server reported last, by base URL. */
+        private val VERSION_BY_SERVER = ConcurrentHashMap<String, String>()
 
         /**
          * Per-activity display toggles the user can set. Listed so they survive an activity being
@@ -898,11 +1020,18 @@ class EndurainApiClient(
          * Whether [version], as `GET /api/v1/about` reports it ("v0.19.3", "v0.20.0-beta1"), is
          * 0.20 or later, which moved every activity route.
          */
-        internal fun usesResourceRoutes(version: String): Boolean {
+        internal fun usesResourceRoutes(version: String): Boolean = isAtLeast(version, 20)
+
+        /**
+         * Whether [version], as `GET /api/v1/about` reports it, is 0.21 or later, which changed the
+         * sign-in: see [EndurainApiClient.usesSignInSteps].
+         */
+        internal fun usesSignInSteps(version: String): Boolean = isAtLeast(version, 21)
+
+        /** Whether [version] is 0.[minor] or later; an unreadable version is not. */
+        private fun isAtLeast(version: String, minor: Int): Boolean {
             val match = Regex("""^v?(\d+)\.(\d+)""").find(version.trim()) ?: return false
-            val major = match.groupValues[1].toInt()
-            val minor = match.groupValues[2].toInt()
-            return major > 0 || minor >= 20
+            return match.groupValues[1].toInt() > 0 || match.groupValues[2].toInt() >= minor
         }
 
         /**

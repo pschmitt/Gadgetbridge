@@ -47,6 +47,15 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
     var localLoginEnabled = false
     var ssoEnabled = false
     var pendingMfaUsername: String? = null
+
+    /** The MFA challenge of a 0.21 sign-in waiting for its code. */
+    private var pendingMfaChallenge: String? = null
+
+    /**
+     * The PKCE verifier of a 0.21 password sign-in waiting for its MFA code, for the exchange
+     * that follows it. Null for an SSO sign-in, whose MFA step answers tokens directly.
+     */
+    private var pendingCodeVerifier: String? = null
     var availableProviders: List<EndurainIdentityProvider> = emptyList()
 
     /**
@@ -55,15 +64,11 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
     fun fetchServerCapabilities(serverUrl: String, callback: (Boolean, String?) -> Unit) {
         Thread {
             try {
-                // Fetch server settings from the public endpoint
-                val settingsUri = "$serverUrl/api/v1/public/server_settings".toUri()
-                val headers = mutableMapOf("X-Client-Type" to "mobile")
+                val client = EndurainApiClient(serverUrl, endurainTokenManager)
+                // Asked afresh, so a server upgraded since it was last asked is given its own sign-in.
+                client.fetchVersion()
                 var networkReason: String? = null
-                val settingsResponse = InternetUtils.doJsonRequest(
-                    uri = settingsUri,
-                    requestHeaders = headers,
-                    onError = { reason -> networkReason = reason }
-                )
+                val settingsResponse = client.getPublicServerSettings { reason -> networkReason = reason }
 
                 if (settingsResponse != null) {
                     // Parse server settings to determine available authentication methods
@@ -146,7 +151,8 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
     }
 
     /**
-     * Exchange OAuth session for tokens
+     * Exchange OAuth session for tokens. From 0.21 an SSO account with MFA is answered the MFA
+     * step instead: [callback] then gets true with [step] set to [Step.MFA_VERIFY].
      */
     fun exchangeSsoSession(sessionId: String, callback: (Boolean) -> Unit) {
         Thread {
@@ -169,7 +175,15 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
                     apiClient = EndurainApiClient(server, endurainTokenManager)
                 }
 
-                val response = apiClient.exchangeOAuthSession(sessionId, verifier)
+                if (apiClient.usesSignInSteps()) {
+                    clearPendingSignIn()
+                    // The session is the exchange; an MFA step after it answers tokens directly.
+                    val progress = followSignInStep(apiClient.exchangeSession(sessionId, verifier), null)
+                    callback(progress != SignInProgress.FAILED)
+                    return@Thread
+                }
+
+                val response = apiClient.exchangeSession(sessionId, verifier)
 
                 if (response?.access_token != null) {
                     LOG.info("SSO login successful")
@@ -192,7 +206,8 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
     }
 
     /**
-     * Perform local username/password login
+     * Perform local username/password login. When the account asks for a second factor,
+     * [callback] gets true with [step] set to [Step.MFA_VERIFY].
      */
     fun performLocalLogin(
         serverUrl: String,
@@ -203,6 +218,15 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
         Thread {
             try {
                 apiClient = EndurainApiClient(serverUrl, endurainTokenManager)
+
+                if (apiClient.usesSignInSteps()) {
+                    clearPendingSignIn()
+                    val verifier = pkceHelper.generateCodeVerifier()
+                    val response = apiClient.login(username, password, pkceHelper.generateCodeChallenge(verifier))
+                    callback(followSignInStep(response, verifier) != SignInProgress.FAILED)
+                    return@Thread
+                }
+
                 val response = apiClient.login(username, password)
 
                 when {
@@ -239,11 +263,18 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
     }
 
     /**
-     * Verify MFA code
+     * Verify MFA code. From 0.21 a wrong code keeps the challenge for another try, while a
+     * sign-in that ended (third wrong code, or expired) moves [step] back to where it started:
+     * [Step.LOCAL_LOGIN] for a password sign-in, [Step.LOGIN_TYPE] for SSO.
      */
     fun verifyMfa(mfaCode: String, callback: (Boolean) -> Unit) {
         Thread {
             try {
+                if (apiClient.usesSignInSteps()) {
+                    verifyMfaChallenge(mfaCode, callback)
+                    return@Thread
+                }
+
                 val username = pendingMfaUsername
                 if (username == null) {
                     LOG.error("No pending MFA username")
@@ -252,8 +283,6 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
                 }
 
                 val response = apiClient.verifyMfa(username, mfaCode)
-
-                LOG.debug("MFA verification response: {}", response)
 
                 if (response?.access_token != null) {
                     LOG.info("MFA verification successful")
@@ -274,5 +303,110 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
                 callback(false)
             }
         }.start()
+    }
+
+    /** The MFA step of a 0.21 sign-in. Blocking. */
+    private fun verifyMfaChallenge(mfaCode: String, callback: (Boolean) -> Unit) {
+        val challenge = pendingMfaChallenge
+        if (challenge == null) {
+            LOG.error("No pending MFA challenge")
+            endSignIn()
+            callback(false)
+            return
+        }
+        val verifier = pendingCodeVerifier
+        val reply = apiClient.verifyMfaChallenge(challenge, mfaCode)
+        if (reply.statusCode == 401) {
+            LOG.error("The sign-in ended before the MFA code was accepted; starting over")
+            endSignIn()
+            callback(false)
+            return
+        }
+        if (reply.response?.next_step == null) {
+            // A wrong code (400), a malformed one (422) or no answer: the challenge still holds.
+            LOG.error("MFA verification failed (status {})", reply.statusCode)
+            callback(false)
+            return
+        }
+        clearPendingSignIn()
+        // The MFA step never answers another MFA step; one that did would not be signed in.
+        val progress = followSignInStep(reply.response, verifier)
+        if (progress == SignInProgress.FAILED) {
+            endSignIn(verifier != null)
+        }
+        callback(progress == SignInProgress.SIGNED_IN)
+    }
+
+    private enum class SignInProgress { SIGNED_IN, MFA_REQUIRED, FAILED }
+
+    /**
+     * Follows a 0.21 sign-in answer by its `next_step` until it is signed in, needs the MFA code
+     * (kept in [pendingMfaChallenge], with [codeVerifier] for the exchange that follows a password
+     * sign-in), or failed. A step this client does not know, or a password change the server asks
+     * for, fails the sign-in and keeps nothing of it. Blocking.
+     */
+    private fun followSignInStep(response: EndurainLoginResponse?, codeVerifier: String?): SignInProgress {
+        if (response == null) {
+            LOG.error("Sign-in failed: no answer")
+            return SignInProgress.FAILED
+        }
+        return when (response.next_step) {
+            "tokens" -> if (saveTokens(response)) SignInProgress.SIGNED_IN else SignInProgress.FAILED
+            "mfa" -> {
+                val challenge = response.mfa_challenge ?: return SignInProgress.FAILED
+                LOG.info("MFA required, methods: {}", response.methods)
+                pendingMfaChallenge = challenge
+                pendingCodeVerifier = codeVerifier
+                step = Step.MFA_VERIFY
+                SignInProgress.MFA_REQUIRED
+            }
+            "exchange" -> {
+                val sessionId = response.session_id
+                if (sessionId == null || codeVerifier == null) {
+                    LOG.error("Sign-in answered a session to exchange without a session id or a verifier")
+                    return SignInProgress.FAILED
+                }
+                // An exchange after a password sign-in answers tokens: MFA has already passed.
+                followSignInStep(apiClient.exchangeSession(sessionId, codeVerifier), null)
+            }
+            "password_change" -> {
+                LOG.error("Endurain asks for a new password before signing in, which this client cannot set yet")
+                SignInProgress.FAILED
+            }
+            null -> {
+                LOG.error("Sign-in failed: {}", response.detail)
+                SignInProgress.FAILED
+            }
+            else -> {
+                LOG.error("Sign-in answered unknown step {}; this client needs an update", response.next_step)
+                SignInProgress.FAILED
+            }
+        }
+    }
+
+    /** Saves the tokens of a `tokens` answer, answering whether it carried all of them. */
+    private fun saveTokens(response: EndurainLoginResponse): Boolean {
+        val accessToken = response.access_token
+        val refreshToken = response.refresh_token
+        val expiresIn = response.expires_in
+        val refreshExpiresIn = response.refresh_token_expires_in
+        if (accessToken == null || refreshToken == null || expiresIn == null || refreshExpiresIn == null) {
+            LOG.error("Sign-in answered tokens without all of them")
+            return false
+        }
+        endurainTokenManager.saveTokens(accessToken, refreshToken, expiresIn, refreshExpiresIn)
+        LOG.info("Login successful")
+        return true
+    }
+
+    private fun clearPendingSignIn() {
+        pendingMfaChallenge = null
+        pendingCodeVerifier = null
+    }
+
+    /** Drops a 0.21 sign-in that cannot go on, and moves [step] back to where it started. */
+    private fun endSignIn(passwordSignIn: Boolean = pendingCodeVerifier != null) {
+        clearPendingSignIn()
+        step = if (passwordSignIn) Step.LOCAL_LOGIN else Step.LOGIN_TYPE
     }
 }

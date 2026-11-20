@@ -209,7 +209,10 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
         vm.exchangeSsoSession(sessionId) { success ->
             activity?.runOnUiThread {
                 showProgress(false)
-                if (success) {
+                if (success && vm.step == EndurainSetupViewModel.Step.MFA_VERIFY) {
+                    // Endurain 0.21 asks an SSO account with MFA for its own second factor.
+                    showMfaInput()
+                } else if (success) {
                     Toast.makeText(
                         requireContext(),
                         getString(R.string.service_sso_login_successful),
@@ -297,14 +300,7 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
             activity?.runOnUiThread {
                 showProgress(false)
                 when {
-                    vm.step == EndurainSetupViewModel.Step.MFA_VERIFY -> {
-                        // MFA required - show MFA input
-                        userLayout.visibility = View.GONE
-                        passLayout.visibility = View.GONE
-                        mfaLayout.visibility = View.VISIBLE
-                        next.text = getString(R.string.service_verify_mfa)
-                        GB.toast(getString(R.string.service_enter_your_mfa_code), Toast.LENGTH_SHORT, GB.INFO)
-                    }
+                    vm.step == EndurainSetupViewModel.Step.MFA_VERIFY -> showMfaInput()
                     success -> {
                         GB.toast(getString(R.string.service_login_successful), Toast.LENGTH_SHORT, GB.INFO)
                         // Send result to parent fragment
@@ -342,11 +338,43 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
                         Bundle().apply { putBoolean("success", true) }
                     )
                     dismiss()
+                } else if (vm.step != EndurainSetupViewModel.Step.MFA_VERIFY) {
+                    // The sign-in ended (Endurain 0.21: third wrong code, or expired): start over.
+                    showSignInStart()
+                    GB.toast(getString(R.string.service_mfa_verification_failed), Toast.LENGTH_SHORT, GB.INFO)
                 } else {
                     mfaLayout.error = getString(R.string.service_invalid_mfa_code)
                     GB.toast(getString(R.string.service_mfa_verification_failed), Toast.LENGTH_SHORT, GB.INFO)
                 }
             }
+        }
+    }
+
+    /** Swaps the credentials for the MFA code input. */
+    private fun showMfaInput() {
+        userLayout.visibility = View.GONE
+        passLayout.visibility = View.GONE
+        mfaInput.text = null
+        mfaLayout.error = null
+        mfaLayout.visibility = View.VISIBLE
+        next.text = getString(R.string.service_verify_mfa)
+        GB.toast(getString(R.string.service_enter_your_mfa_code), Toast.LENGTH_SHORT, GB.INFO)
+    }
+
+    /**
+     * Goes back from the MFA code input to where the sign-in started: the credentials for a
+     * password sign-in, the choice of sign-in method for SSO.
+     */
+    private fun showSignInStart() {
+        mfaLayout.error = null
+        mfaLayout.visibility = View.GONE
+        next.text = getString(R.string.service_setup_next)
+        if (vm.step == EndurainSetupViewModel.Step.LOCAL_LOGIN) {
+            userLayout.visibility = View.VISIBLE
+            passLayout.visibility = View.VISIBLE
+        } else {
+            // Unchecked, so picking SSO again starts a new sign-in.
+            loginTypeGroup.clearChecked()
         }
     }
 

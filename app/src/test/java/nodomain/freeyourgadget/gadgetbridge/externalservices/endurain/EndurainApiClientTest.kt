@@ -39,6 +39,19 @@ class EndurainApiClientTest : TestBase() {
     }
 
     @Test
+    fun theSignInFollowsTheVersionTheServerReports() {
+        assertFalse(EndurainApiClient.usesSignInSteps("v0.19.3"))
+        assertFalse(EndurainApiClient.usesSignInSteps("v0.20.2"))
+        assertFalse(EndurainApiClient.usesSignInSteps("0.20.0"))
+        assertTrue(EndurainApiClient.usesSignInSteps("v0.21.0-beta1"))
+        assertTrue(EndurainApiClient.usesSignInSteps("v0.21.0"))
+        assertTrue(EndurainApiClient.usesSignInSteps("v0.22.0-beta1"))
+        assertTrue(EndurainApiClient.usesSignInSteps("v1.0.0"))
+        assertFalse(EndurainApiClient.usesSignInSteps("unknown"))
+        assertFalse(EndurainApiClient.usesSignInSteps(""))
+    }
+
+    @Test
     fun anUploadJobNamesTheActivityOnceItCompletes() {
         fun outcome(json: String) = EndurainApiClient.jobOutcomeOf(JSONObject(json))
         assertEquals(EndurainJobOutcome.Running, outcome("""{"status":"pending","activity_ids":[]}"""))
