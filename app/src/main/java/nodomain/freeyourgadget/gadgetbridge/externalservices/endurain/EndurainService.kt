@@ -117,12 +117,15 @@ object EndurainService : ExternalService {
      */
     override fun onLoginCallback(context: Context, uri: Uri) {
         val sessionId = uri.getQueryParameter("session_id")
+        // From 0.21 a sign-in that failed comes back with why, such as sso_auto_create_disabled.
+        val error = uri.getQueryParameter("error")
         val result = Intent(SSO_CALLBACK_ACTION).apply {
             putExtra("session_id", sessionId)
+            putExtra("error", error)
             putExtra("success", sessionId != null)
         }
         if (sessionId == null) {
-            LOG.error("SSO callback carried no session id")
+            LOG.error("SSO callback carried no session id, error: {}", error)
         }
         LocalBroadcastManager.getInstance(context).sendBroadcast(result)
     }

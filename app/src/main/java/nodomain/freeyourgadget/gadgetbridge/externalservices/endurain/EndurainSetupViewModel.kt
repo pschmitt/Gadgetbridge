@@ -38,6 +38,7 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
         LOGIN_TYPE,
         LOCAL_LOGIN,
         MFA_VERIFY,
+        PASSWORD_CHANGE,
         SSO_PROVIDERS
     }
 
@@ -51,12 +52,39 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
     /** The MFA challenge of a 0.21 sign-in waiting for its code. */
     private var pendingMfaChallenge: String? = null
 
+    /** The password-change challenge of a 0.21 sign-in waiting for the account's new password. */
+    private var pendingPasswordChangeChallenge: String? = null
+
     /**
-     * The PKCE verifier of a 0.21 password sign-in waiting for its MFA code, for the exchange
-     * that follows it. Null for an SSO sign-in, whose MFA step answers tokens directly.
+     * The PKCE verifier of a 0.21 password sign-in waiting for its MFA code or new password, for
+     * the exchange that follows it. Null for an SSO sign-in, whose MFA step answers tokens directly.
      */
     private var pendingCodeVerifier: String? = null
     var availableProviders: List<EndurainIdentityProvider> = emptyList()
+
+    /**
+     * Why the server refused the last new password (its password policy), to show the user, or
+     * null. Set when [changePassword] answers false and [step] is still [Step.PASSWORD_CHANGE].
+     */
+    var passwordChangeRefusal: String? = null
+        private set
+
+    /**
+     * The exact redirect addresses the server lets an SSO sign-in return to (0.21 on), or null
+     * when it does not say, as servers before 0.21 do not.
+     */
+    private var allowedRedirectUris: List<String>? = null
+
+    /** Where an SSO sign-in comes back to: the address the server has to allow. */
+    val ssoRedirectUri: String
+        get() = ExternalServiceOAuthCallbackActivity.redirectUri(EndurainService)
+
+    /**
+     * Whether the server lets an SSO sign-in come back to [ssoRedirectUri]. A server that does
+     * not list its allowed addresses is not second-guessed.
+     */
+    fun isSsoRedirectAllowed(): Boolean =
+        allowedRedirectUris?.let { EndurainApiClient.isRedirectAllowed(it, ssoRedirectUri) } ?: true
 
     /**
      * Fetch server capabilities to determine available login methods
@@ -74,6 +102,9 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
                     // Parse server settings to determine available authentication methods
                     localLoginEnabled = settingsResponse.optBoolean("local_login_enabled", true)
                     ssoEnabled = settingsResponse.optBoolean("sso_enabled", false)
+                    allowedRedirectUris = settingsResponse.optJSONArray("allowed_redirect_uris")?.let { uris ->
+                        (0 until uris.length()).mapNotNull { uris.optString(it).takeIf(String::isNotEmpty) }
+                    }
 
                     LOG.info("Server capabilities - Local login: $localLoginEnabled, SSO: $ssoEnabled")
 
@@ -329,21 +360,74 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
             return
         }
         clearPendingSignIn()
-        // The MFA step never answers another MFA step; one that did would not be signed in.
+        // The MFA step never answers another MFA step; one that did would not be signed in. It
+        // can ask for a new password, which [step] tells the caller.
         val progress = followSignInStep(reply.response, verifier)
         if (progress == SignInProgress.FAILED) {
             endSignIn(verifier != null)
         }
-        callback(progress == SignInProgress.SIGNED_IN)
+        callback(progress == SignInProgress.SIGNED_IN || progress == SignInProgress.PASSWORD_CHANGE_REQUIRED)
     }
 
-    private enum class SignInProgress { SIGNED_IN, MFA_REQUIRED, FAILED }
+    /**
+     * Sets the new password a 0.21 sign-in asks for when an administrator set the account's
+     * password, and finishes signing in. A password the server's policy refuses keeps the
+     * challenge for another try, with the reason in [passwordChangeRefusal]; a sign-in that ended
+     * (challenge expired or used) moves [step] back to where it started.
+     */
+    fun changePassword(newPassword: String, callback: (Boolean) -> Unit) {
+        Thread {
+            try {
+                passwordChangeRefusal = null
+                val challenge = pendingPasswordChangeChallenge
+                if (challenge == null) {
+                    LOG.error("No pending password change")
+                    endSignIn()
+                    callback(false)
+                    return@Thread
+                }
+                val verifier = pendingCodeVerifier
+                val reply = apiClient.completePasswordChange(challenge, newPassword)
+                when {
+                    reply.statusCode == 422 -> {
+                        LOG.warn("Endurain refused the new password: {}", reply.response?.detail)
+                        passwordChangeRefusal = reply.response?.detail
+                        callback(false)
+                    }
+
+                    reply.response?.next_step == null -> {
+                        // 401 (challenge gone) or 403 (account disabled) starts over; anything else
+                        // (no answer, a rate limit) may leave the challenge usable, so it is kept.
+                        LOG.error("Password change at sign-in failed (status {})", reply.statusCode)
+                        if (reply.statusCode == 401 || reply.statusCode == 403) {
+                            endSignIn()
+                        }
+                        callback(false)
+                    }
+
+                    else -> {
+                        clearPendingSignIn()
+                        val progress = followSignInStep(reply.response, verifier)
+                        if (progress == SignInProgress.FAILED) {
+                            endSignIn(verifier != null)
+                        }
+                        callback(progress == SignInProgress.SIGNED_IN)
+                    }
+                }
+            } catch (e: Exception) {
+                LOG.error("Password change error", e)
+                callback(false)
+            }
+        }.start()
+    }
+
+    private enum class SignInProgress { SIGNED_IN, MFA_REQUIRED, PASSWORD_CHANGE_REQUIRED, FAILED }
 
     /**
      * Follows a 0.21 sign-in answer by its `next_step` until it is signed in, needs the MFA code
-     * (kept in [pendingMfaChallenge], with [codeVerifier] for the exchange that follows a password
-     * sign-in), or failed. A step this client does not know, or a password change the server asks
-     * for, fails the sign-in and keeps nothing of it. Blocking.
+     * (kept in [pendingMfaChallenge]) or a new password (kept in [pendingPasswordChangeChallenge]),
+     * with [codeVerifier] kept for the exchange that follows a password sign-in, or failed. A step
+     * this client does not know fails the sign-in and keeps nothing of it. Blocking.
      */
     private fun followSignInStep(response: EndurainLoginResponse?, codeVerifier: String?): SignInProgress {
         if (response == null) {
@@ -370,8 +454,12 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
                 followSignInStep(apiClient.exchangeSession(sessionId, codeVerifier), null)
             }
             "password_change" -> {
-                LOG.error("Endurain asks for a new password before signing in, which this client cannot set yet")
-                SignInProgress.FAILED
+                val challenge = response.password_change_challenge ?: return SignInProgress.FAILED
+                LOG.info("Endurain asks for a new password before signing in")
+                pendingPasswordChangeChallenge = challenge
+                pendingCodeVerifier = codeVerifier
+                step = Step.PASSWORD_CHANGE
+                SignInProgress.PASSWORD_CHANGE_REQUIRED
             }
             null -> {
                 LOG.error("Sign-in failed: {}", response.detail)
@@ -401,6 +489,7 @@ class EndurainSetupViewModel(application: Application) : AndroidViewModel(applic
 
     private fun clearPendingSignIn() {
         pendingMfaChallenge = null
+        pendingPasswordChangeChallenge = null
         pendingCodeVerifier = null
     }
 

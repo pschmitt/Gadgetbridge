@@ -33,6 +33,7 @@ import androidx.fragment.app.viewModels
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
@@ -67,6 +68,7 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
     private val ssoCallbackReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             val sessionId = intent?.getStringExtra("session_id")
+            val error = intent?.getStringExtra("error")
             val success = intent?.getBooleanExtra("success", true) ?: true
 
             if (sessionId != null && success) {
@@ -74,8 +76,9 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
             } else {
                 activity?.runOnUiThread {
                     showProgress(false)
-                    Toast.makeText(requireContext(),
-                        getString(R.string.service_sso_login_failed), Toast.LENGTH_SHORT).show()
+                    val message = error?.let { getString(R.string.service_sso_login_failed_reason, it) }
+                        ?: getString(R.string.service_sso_login_failed)
+                    Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -123,6 +126,7 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
                 EndurainSetupViewModel.Step.SERVER -> handleServerStep()
                 EndurainSetupViewModel.Step.LOCAL_LOGIN -> handleLocalLoginStep()
                 EndurainSetupViewModel.Step.MFA_VERIFY -> handleMfaStep()
+                EndurainSetupViewModel.Step.PASSWORD_CHANGE -> handlePasswordChangeStep()
                 else -> {}
             }
         }
@@ -154,6 +158,17 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun startSsoFlow() {
+        if (!vm.isSsoRedirectAllowed()) {
+            // The server would refuse the sign-in with a bare error page in the browser.
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.service_sso_redirect_not_allowed_title)
+                .setMessage(getString(R.string.service_sso_redirect_not_allowed, vm.ssoRedirectUri))
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+            // Unchecked, so picking SSO again once the server allows it starts the sign-in.
+            loginTypeGroup.clearChecked()
+            return
+        }
         showProgress(true)
         vm.fetchSsoProviders { success ->
             activity?.runOnUiThread {
@@ -212,6 +227,8 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
                 if (success && vm.step == EndurainSetupViewModel.Step.MFA_VERIFY) {
                     // Endurain 0.21 asks an SSO account with MFA for its own second factor.
                     showMfaInput()
+                } else if (success && vm.step == EndurainSetupViewModel.Step.PASSWORD_CHANGE) {
+                    showPasswordChangeInput()
                 } else if (success) {
                     Toast.makeText(
                         requireContext(),
@@ -301,6 +318,7 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
                 showProgress(false)
                 when {
                     vm.step == EndurainSetupViewModel.Step.MFA_VERIFY -> showMfaInput()
+                    vm.step == EndurainSetupViewModel.Step.PASSWORD_CHANGE -> showPasswordChangeInput()
                     success -> {
                         GB.toast(getString(R.string.service_login_successful), Toast.LENGTH_SHORT, GB.INFO)
                         // Send result to parent fragment
@@ -330,7 +348,10 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
         vm.verifyMfa(mfaCode) { success ->
             activity?.runOnUiThread {
                 showProgress(false)
-                if (success) {
+                if (success && vm.step == EndurainSetupViewModel.Step.PASSWORD_CHANGE) {
+                    // An account whose password an administrator set chooses its own first.
+                    showPasswordChangeInput()
+                } else if (success) {
                     GB.toast(getString(R.string.service_mfa_verification_successful), Toast.LENGTH_SHORT, GB.INFO)
                     // Send result to parent fragment
                     parentFragmentManager.setFragmentResult(
@@ -348,6 +369,56 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
                 }
             }
         }
+    }
+
+    private fun handlePasswordChangeStep() {
+        val newPassword = passInput.text.toString()
+        if (newPassword.isBlank()) {
+            passLayout.error = getString(R.string.required)
+            return
+        }
+        passLayout.error = null
+
+        showProgress(true)
+        vm.changePassword(newPassword) { success ->
+            activity?.runOnUiThread {
+                showProgress(false)
+                when {
+                    success -> {
+                        GB.toast(getString(R.string.service_login_successful), Toast.LENGTH_SHORT, GB.INFO)
+                        parentFragmentManager.setFragmentResult(
+                            externalServiceLoginResultKey(EndurainService.id),
+                            Bundle().apply { putBoolean("success", true) }
+                        )
+                        dismiss()
+                    }
+
+                    vm.step != EndurainSetupViewModel.Step.PASSWORD_CHANGE -> {
+                        // The sign-in ended (challenge expired or used): start over.
+                        showSignInStart()
+                        GB.toast(getString(R.string.service_password_change_failed), Toast.LENGTH_SHORT, GB.INFO)
+                    }
+
+                    else -> {
+                        passLayout.error = vm.passwordChangeRefusal
+                            ?.let { getString(R.string.service_password_change_refused, it) }
+                            ?: getString(R.string.service_password_change_failed)
+                    }
+                }
+            }
+        }
+    }
+
+    /** Swaps the other inputs for the new password an administrator-set password requires. */
+    private fun showPasswordChangeInput() {
+        userLayout.visibility = View.GONE
+        mfaLayout.visibility = View.GONE
+        passInput.text = null
+        passLayout.error = null
+        passLayout.hint = getString(R.string.service_new_password)
+        passLayout.visibility = View.VISIBLE
+        next.text = getString(R.string.service_change_password)
+        GB.toast(getString(R.string.service_password_change_required), Toast.LENGTH_LONG, GB.INFO)
     }
 
     /** Swaps the credentials for the MFA code input. */
@@ -368,11 +439,15 @@ class EndurainSetupBottomSheet : BottomSheetDialogFragment() {
     private fun showSignInStart() {
         mfaLayout.error = null
         mfaLayout.visibility = View.GONE
+        passLayout.error = null
+        passLayout.hint = getString(R.string.prefs_password)
         next.text = getString(R.string.service_setup_next)
         if (vm.step == EndurainSetupViewModel.Step.LOCAL_LOGIN) {
             userLayout.visibility = View.VISIBLE
             passLayout.visibility = View.VISIBLE
         } else {
+            userLayout.visibility = View.GONE
+            passLayout.visibility = View.GONE
             // Unchecked, so picking SSO again starts a new sign-in.
             loginTypeGroup.clearChecked()
         }

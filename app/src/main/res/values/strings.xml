@@ -6327,6 +6327,14 @@ The result is the average of all the measurements.</string>
     <string name="sinilink_prompt_tone">Prompt tone</string>
     <string name="required">Required</string>
     <string name="service_sso_login_failed">SSO login failed</string>
+    <string name="service_sso_login_failed_reason">SSO login failed: %1$s</string>
+    <string name="service_sso_redirect_not_allowed_title">Single sign-on not allowed</string>
+    <string name="service_sso_redirect_not_allowed">The server does not let single sign-on return to Gadgetbridge. Ask its administrator to add %1$s to ALLOWED_REDIRECT_URIS.</string>
+    <string name="service_password_change_required">Choose a new password to finish signing in</string>
+    <string name="service_new_password">New password</string>
+    <string name="service_change_password">Change password</string>
+    <string name="service_password_change_refused">The new password was not accepted: %1$s</string>
+    <string name="service_password_change_failed">Changing the password failed</string>
     <string name="service_no_sso_providers_available">No SSO providers available</string>
     <string name="service_failed_to_open_browser">Failed to open browser: %1$s</string>
     <string name="service_sso_login_successful">SSO login successful</string>

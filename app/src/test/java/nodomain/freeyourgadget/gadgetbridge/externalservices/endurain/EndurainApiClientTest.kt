@@ -99,6 +99,38 @@ class EndurainApiClientTest : TestBase() {
     }
 
     @Test
+    fun theIdentityProvidersAreAnArrayUpTo020AndAPageFrom021() {
+        val provider = EndurainIdentityProvider(UUID, "Authentik", "authentik")
+        assertEquals(
+            listOf(EndurainIdentityProvider("1", "Authentik", "authentik")),
+            EndurainApiClient.parseIdentityProviders("""[{"id":1,"name":"Authentik","slug":"authentik"}]""", false)
+        )
+        assertEquals(
+            listOf(provider),
+            EndurainApiClient.parseIdentityProviders(
+                """{"items":[{"id":"$UUID","name":"Authentik","slug":"authentik","icon":"authentik",""" +
+                    """"icon_uploaded":false}],"total":1,"page":1,"num_records":200,"next":null}""",
+                true
+            )
+        )
+        assertEquals(
+            emptyList<EndurainIdentityProvider>(),
+            EndurainApiClient.parseIdentityProviders("""{"items":[],"total":0,"page":1,"num_records":200,"next":null}""", true)
+        )
+    }
+
+    @Test
+    fun aRedirectIsAllowedOnlyAsListedWithTheSchemeInAnyCase() {
+        val allowed = listOf("com.endurain.endurain:/auth/sso/callback", "Nodomain-Gadgetbridge://endurain/oauth/callback")
+        assertTrue(EndurainApiClient.isRedirectAllowed(allowed, "nodomain-gadgetbridge://endurain/oauth/callback"))
+        assertFalse(EndurainApiClient.isRedirectAllowed(allowed, "nodomain-gadgetbridge://ENDURAIN/oauth/callback"))
+        assertFalse(EndurainApiClient.isRedirectAllowed(allowed, "nodomain-gadgetbridge://endurain/oauth/callback?x=1"))
+        assertFalse(EndurainApiClient.isRedirectAllowed(listOf("com.endurain.endurain:/auth/sso/callback"),
+            "nodomain-gadgetbridge://endurain/oauth/callback"))
+        assertFalse(EndurainApiClient.isRedirectAllowed(emptyList(), "nodomain-gadgetbridge://endurain/oauth/callback"))
+    }
+
+    @Test
     fun aRefreshRefusedForGoodEndsTheSession() {
         fun ended(status: Int?, type: String? = null, detail: String? = null) =
             EndurainApiClient.isSessionEnded(status, EndurainLoginResponse(type = type, detail = detail))

@@ -97,6 +97,19 @@ data class EndurainTokenExchangeRequest(
     val code_verifier: String
 )
 
+/** The password-change step of a 0.21 sign-in. */
+@GsonSerialized
+data class EndurainPasswordChangeRequest(
+    val password_change_challenge: String,
+    val password: String
+)
+
+/** A page of identity providers, as `GET /public/idp` answers from 0.21. */
+@GsonSerialized
+data class EndurainIdentityProviderPage(
+    val items: List<EndurainIdentityProvider>? = null
+)
+
 /** How a mobile client names its session to `/auth/refresh` and `/auth/logout` from 0.21. */
 @GsonSerialized
 data class EndurainRefreshTokenRequest(
@@ -439,7 +452,12 @@ class EndurainApiClient(
      */
     fun getIdentityProviders(): List<EndurainIdentityProvider>? {
         try {
-            val uri = "$baseUrl/api/v1/public/idp".toUri()
+            // A bare array up to 0.20; from 0.21 a page, asked for in full.
+            val page = usesSignInSteps()
+            val uri = if (page) "$baseUrl/api/v1/public/idp".toUri().buildUpon()
+                .appendQueryParameter("num_records", MAX_PAGE_RECORDS.toString())
+                .build()
+            else "$baseUrl/api/v1/public/idp".toUri()
 
             val headers = buildHeaders(EndurainAuthType.NONE)
             headers["Content-Type"] = "application/json"
@@ -450,8 +468,7 @@ class EndurainApiClient(
             )
 
             return if (responseText != null) {
-                val type = object : com.google.gson.reflect.TypeToken<List<EndurainIdentityProvider>>() {}.type
-                gson.fromJson(responseText, type)
+                parseIdentityProviders(responseText, page)
             } else {
                 LOG.error("Failed to fetch identity providers")
                 null
@@ -459,6 +476,28 @@ class EndurainApiClient(
         } catch (e: Exception) {
             LOG.error("Error fetching identity providers", e)
             return null
+        }
+    }
+
+    /**
+     * The password-change step of a 0.21 sign-in, for an account whose password an administrator
+     * set: [challenge] comes from the step before. A password the account's policy refuses is
+     * answered 422 and keeps the challenge; an expired or used challenge is answered 401.
+     */
+    fun completePasswordChange(challenge: String, password: String): EndurainAuthReply {
+        try {
+            val headers = buildHeaders(EndurainAuthType.NONE)
+            headers["Content-Type"] = "application/json"
+            val response = InternetUtils.doStringRequestWithStatus(
+                uri = "$baseUrl/api/v1/auth/password-change".toUri(),
+                method = "POST",
+                requestHeaders = headers,
+                body = gson.toJson(EndurainPasswordChangeRequest(challenge, password))
+            )
+            return EndurainAuthReply(response.statusCode, parseLoginResponse(response.body))
+        } catch (e: Exception) {
+            LOG.error("Password change error", e)
+            return EndurainAuthReply(null, null)
         }
     }
 
@@ -1245,6 +1284,32 @@ class EndurainApiClient(
         }
 
         private const val SESSION_ENDED_TYPE = "urn:endurain:error:session-ended"
+
+        /** Reads `GET /public/idp`: a bare array up to 0.20, a page (`{items, ...}`) from 0.21. */
+        internal fun parseIdentityProviders(body: String, page: Boolean): List<EndurainIdentityProvider>? {
+            val gson = Gson()
+            if (page) {
+                return gson.fromJson(body, EndurainIdentityProviderPage::class.java)?.items
+            }
+            val type = object : com.google.gson.reflect.TypeToken<List<EndurainIdentityProvider>>() {}.type
+            return gson.fromJson(body, type)
+        }
+
+        /**
+         * Whether [redirect] is one of [allowed], compared as the server does
+         * (`validate_redirect_url`): the scheme in any letter case, the rest exactly.
+         */
+        internal fun isRedirectAllowed(allowed: List<String>, redirect: String): Boolean {
+            val wanted = normaliseRedirect(redirect)
+            return allowed.any { normaliseRedirect(it) == wanted }
+        }
+
+        /** [uri] with its scheme, up to the first `:`, in lower case. */
+        private fun normaliseRedirect(uri: String): String {
+            val value = uri.trim()
+            val colon = value.indexOf(':')
+            return if (colon <= 0) value else value.substring(0, colon).lowercase() + value.substring(colon)
+        }
 
         /** How far an activity's start may lie from a workout's for the two to be taken as one. */
         private const val START_MATCH_MILLIS = 60_000L
