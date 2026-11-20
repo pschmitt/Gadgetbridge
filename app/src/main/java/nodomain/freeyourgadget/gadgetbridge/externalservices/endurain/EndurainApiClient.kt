@@ -25,6 +25,7 @@ import nodomain.freeyourgadget.gadgetbridge.GBApplication
 import nodomain.freeyourgadget.gadgetbridge.R
 import nodomain.freeyourgadget.gadgetbridge.model.ActivityKind
 import nodomain.freeyourgadget.gadgetbridge.util.InternetUtils
+import nodomain.freeyourgadget.gadgetbridge.util.StringResponse
 import nodomain.freeyourgadget.gadgetbridge.util.gson.GsonSerialized
 import org.json.JSONArray
 import org.json.JSONException
@@ -98,17 +99,22 @@ data class EndurainRefreshTokenRequest(
  * The parts of an Endurain activity that the user owns rather than the uploaded file: everything
  * that has to be carried over by hand when an activity is re-created from a new track.
  *
+ * [activityType] and [visibility] are integers up to 0.20 and names from 0.21, kept as the string
+ * the server sent. [version] is the row version an edit or delete is made against (`If-Match`),
+ * which servers before 0.20 do not have.
+ *
  * [hasUserContent] reports whether the user has written anything of their own on the activity,
  * which is the signal for refusing to destroy it.
  */
 data class EndurainActivityDetails(
     val name: String?,
-    val activityType: Int?,
+    val activityType: String?,
     val description: String?,
     val privateNotes: String?,
     val gearId: String?,
-    val visibility: Int?,
-    val hideFlags: Map<String, Boolean>
+    val visibility: String?,
+    val hideFlags: Map<String, Boolean>,
+    val version: Int? = null
 ) {
     val hasUserContent: Boolean
         get() = !description.isNullOrBlank() || !privateNotes.isNullOrBlank() || gearId != null
@@ -179,6 +185,12 @@ class EndurainApiClient(
      */
     fun usesSignInSteps(): Boolean = serverVersion()?.let { Companion.usesSignInSteps(it) } ?: false
 
+    /**
+     * Whether this server takes the 0.21 shapes beyond the sign-in: the `/jobs` route and
+     * activity types sent by name. Blocking.
+     */
+    private fun usesV021Api(): Boolean = serverVersion()?.let { isAtLeast(it, 21) } ?: false
+
     /** Ids are integers up to 0.20 and UUIDs from 0.21; either is kept as the string the server sent. */
     private fun activityPath(activityId: String) = "$baseUrl/api/v1/activities/${Uri.encode(activityId)}"
 
@@ -187,8 +199,7 @@ class EndurainApiClient(
      * 0.21. Blocking.
      */
     private fun jobPath(jobId: String): String {
-        val jobsRoute = serverVersion()?.let { isAtLeast(it, 21) } == true
-        return if (jobsRoute) "$baseUrl/api/v1/jobs/${Uri.encode(jobId)}"
+        return if (usesV021Api()) "$baseUrl/api/v1/jobs/${Uri.encode(jobId)}"
         else "$baseUrl/api/v1/activities/ingestion-jobs/${Uri.encode(jobId)}"
     }
 
@@ -708,30 +719,74 @@ class EndurainApiClient(
     /**
      * Deletes an activity and everything derived from it; one that is already gone counts as
      * deleted. Up to 0.19 the endpoint answers 200 with a message body, from 0.20 204.
+     *
+     * From 0.21 the delete names the version it was decided on (`If-Match`): that of [details]
+     * when the caller has just read them, else the one read here. An activity changed since (412)
+     * is not deleted, so the caller's decision is taken again on what it holds now.
      */
-    fun deleteActivity(activityId: String): Boolean {
+    fun deleteActivity(activityId: String, details: EndurainActivityDetails? = null): Boolean {
         try {
-            val uri = (if (resourceRoutes()) activityPath(activityId)
-            else "${activityPath(activityId)}/delete").toUri()
+            if (!resourceRoutes()) {
+                val response = InternetUtils.doStringRequestWithStatus(
+                    uri = "${activityPath(activityId)}/delete".toUri(),
+                    method = "DELETE",
+                    requestHeaders = buildHeaders(EndurainAuthType.AUTH_TOKEN)
+                )
+                return deleteSucceeded(activityId, response)
+            }
+            val version = details?.version ?: when (val read = getActivityDetails(activityId)) {
+                is EndurainActivityLookup.Found -> read.details.version
+                is EndurainActivityLookup.Gone -> return true
+                is EndurainActivityLookup.Failed -> return false
+            }
             val response = InternetUtils.doStringRequestWithStatus(
-                uri = uri,
+                uri = activityPath(activityId).toUri(),
                 method = "DELETE",
-                requestHeaders = buildHeaders(EndurainAuthType.AUTH_TOKEN)
+                requestHeaders = ifMatchHeaders(version)
             )
-            if (isActivityNotFound(response.statusCode, response.body)) {
-                LOG.info("Endurain activity {} was already deleted", activityId)
-                return true
-            }
-            if (response.statusCode !in 200..299) {
-                LOG.error("Deleting activity {} failed (status {}): {}", activityId, response.statusCode, response.body)
-                return false
-            }
-            return true
+            return deleteSucceeded(activityId, response)
         } catch (e: Exception) {
             LOG.error("Error deleting activity {}", activityId, e)
             return false
         }
     }
+
+    private fun deleteSucceeded(activityId: String, response: StringResponse): Boolean {
+        if (isActivityNotFound(response.statusCode, response.body)) {
+            LOG.info("Endurain activity {} was already deleted", activityId)
+            return true
+        }
+        if (response.statusCode !in 200..299) {
+            LOG.error("Deleting activity {} failed (status {}): {}", activityId, response.statusCode, response.body)
+            return false
+        }
+        return true
+    }
+
+    /**
+     * Sends a write of [activityId] made against [version], naming it in `If-Match`; no header
+     * when the server gave the row no version. A 412 means the activity changed since it was
+     * read, so the write is sent once more against the version read afresh: fit only for a write
+     * that should win over that change, as setting the name and type from the workout does.
+     * Blocking.
+     */
+    private fun sendIfMatch(
+        activityId: String,
+        version: Int?,
+        send: (headers: MutableMap<String, String>) -> StringResponse
+    ): StringResponse {
+        val response = send(ifMatchHeaders(version))
+        if (response.statusCode != 412) return response
+        val fresh = getActivityDetails(activityId) as? EndurainActivityLookup.Found ?: return response
+        LOG.info("Endurain activity {} changed since it was read, writing against version {}",
+            activityId, fresh.details.version)
+        return send(ifMatchHeaders(fresh.details.version))
+    }
+
+    private fun ifMatchHeaders(version: Int?): MutableMap<String, String> =
+        buildHeaders(EndurainAuthType.AUTH_TOKEN).apply {
+            version?.let { put("If-Match", ifMatchOf(it)) }
+        }
 
     /**
      * Restores the user-owned fields of [details] onto [activityId], for an activity that has
@@ -745,12 +800,12 @@ class EndurainApiClient(
         details: EndurainActivityDetails
     ): Boolean {
         val fields = JSONObject().apply {
-            put("activity_type", activityLookup[activityKind.ordinal] ?: GENERIC_ACTIVITY_TYPE)
+            put("activity_type", activityTypeOf(activityKind))
             if (name != null) put("name", name)
             details.description?.let { put("description", it) }
             details.privateNotes?.let { put("private_notes", it) }
             details.gearId?.let { put("gear_id", jsonIdOf(it)) }
-            details.visibility?.let { put("visibility", it) }
+            details.visibility?.let { put("visibility", jsonEnumOf(it)) }
             for ((flag, value) in details.hideFlags) {
                 put(flag, value)
             }
@@ -761,20 +816,36 @@ class EndurainApiClient(
     /**
      * Writes [fields] onto [activityId], leaving the others alone. Up to 0.19 that is
      * `PUT /activities/edit` with the id in the body; from 0.20 a `PATCH` on the activity, which
-     * refuses an `id` (or any other unknown key) in the body with a 422.
+     * refuses an `id` (or any other unknown key) in the body with a 422, and which from 0.21 has
+     * to name the version it was made against (`If-Match`, else 428), read here first.
      */
     private fun writeActivity(activityId: String, fields: JSONObject): Boolean {
         try {
-            val resourceRoutes = resourceRoutes()
-            if (!resourceRoutes) fields.put("id", jsonIdOf(activityId))
-            val headers = buildHeaders(EndurainAuthType.AUTH_TOKEN)
-            headers["Content-Type"] = "application/json"
-            val response = InternetUtils.doStringRequestWithStatus(
-                uri = (if (resourceRoutes) activityPath(activityId) else "$baseUrl/api/v1/activities/edit").toUri(),
-                method = if (resourceRoutes) "PATCH" else "PUT",
-                requestHeaders = headers,
-                body = fields.toString()
-            )
+            val response = if (resourceRoutes()) {
+                val version = when (val read = getActivityDetails(activityId)) {
+                    is EndurainActivityLookup.Found -> read.details.version
+                    else -> return false
+                }
+                sendIfMatch(activityId, version) { headers ->
+                    headers["Content-Type"] = "application/json"
+                    InternetUtils.doStringRequestWithStatus(
+                        uri = activityPath(activityId).toUri(),
+                        method = "PATCH",
+                        requestHeaders = headers,
+                        body = fields.toString()
+                    )
+                }
+            } else {
+                fields.put("id", jsonIdOf(activityId))
+                val headers = buildHeaders(EndurainAuthType.AUTH_TOKEN)
+                headers["Content-Type"] = "application/json"
+                InternetUtils.doStringRequestWithStatus(
+                    uri = "$baseUrl/api/v1/activities/edit".toUri(),
+                    method = "PUT",
+                    requestHeaders = headers,
+                    body = fields.toString()
+                )
+            }
             if (response.statusCode !in 200..299) {
                 LOG.error("Editing activity {} failed (status {}): {}", activityId, response.statusCode,
                     detailOf(response.body))
@@ -837,7 +908,7 @@ class EndurainApiClient(
     /** Sets the activity type and, when [name] is not null, the name of [id]. */
     fun editActivity(id: String, activityKind: ActivityKind, name: String?): Boolean {
         val fields = JSONObject().apply {
-            put("activity_type", activityLookup[activityKind.ordinal] ?: GENERIC_ACTIVITY_TYPE)
+            put("activity_type", activityTypeOf(activityKind))
             if (name != null) put("name", name)
         }
         return writeActivity(id, fields)
@@ -873,6 +944,15 @@ class EndurainApiClient(
 
     /** Endurain's activity type for a workout whose kind it has no code for. */
     private val GENERIC_ACTIVITY_TYPE = 10
+
+    /**
+     * The activity type [kind] is sent as: the integer code of [activityLookup] up to 0.20, and
+     * its name from 0.21, which refuses the integer with a 422. Blocking.
+     */
+    private fun activityTypeOf(kind: ActivityKind): Any {
+        val code = activityLookup[kind.ordinal] ?: GENERIC_ACTIVITY_TYPE
+        return if (usesV021Api()) activityTypeNameOf(code) else code
+    }
 
     /** The only photo extensions Endurain accepts; anything else is answered 400 EXTENSION_NOT_ALLOWED. */
     private val ALLOWED_PHOTO_EXTENSIONS = setOf("jpg", "jpeg", "png")
@@ -1014,12 +1094,13 @@ class EndurainApiClient(
             return EndurainActivityLookup.Found(
                 EndurainActivityDetails(
                     name = json.optStringOrNull("name"),
-                    activityType = json.optIntOrNull("activity_type"),
+                    activityType = scalarOf(json.opt("activity_type")),
                     description = json.optStringOrNull("description"),
                     privateNotes = json.optStringOrNull("private_notes"),
                     gearId = idOf(json.opt("gear_id")),
-                    visibility = json.optIntOrNull("visibility"),
-                    hideFlags = hideFlags
+                    visibility = scalarOf(json.opt("visibility")),
+                    hideFlags = hideFlags,
+                    version = json.optIntOrNull("version")
                 )
             )
         }
@@ -1086,6 +1167,42 @@ class EndurainApiClient(
          * strict integers, and the string itself for a 0.21 UUID, which is never all digits.
          */
         internal fun jsonIdOf(id: String): Any = id.toLongOrNull() ?: id
+
+        /** A scalar field as text: an integer enum up to 0.20 or a name from 0.21, null when absent. */
+        private fun scalarOf(value: Any?): String? = when (value) {
+            null, JSONObject.NULL -> null
+            else -> value.toString()
+        }
+
+        /**
+         * An enum field read by [scalarOf] as it goes back into a request body: a number up to
+         * 0.20, whose fields are strict integers, and the name itself from 0.21.
+         */
+        internal fun jsonEnumOf(value: String): Any = value.toIntOrNull() ?: value
+
+        /** The `If-Match` value naming row [version]: its ETag, the quoted version on 0.20 and 0.21. */
+        internal fun ifMatchOf(version: Int): String = "\"$version\""
+
+        /**
+         * The 0.21 name of activity type [code], per the server's `ActivityType`
+         * (`backend/app/modules/activities/activity/constants.py`); `workout` for a code it lacks.
+         */
+        internal fun activityTypeNameOf(code: Int): String = ACTIVITY_TYPE_NAMES[code] ?: "workout"
+
+        private val ACTIVITY_TYPE_NAMES = mapOf(
+            1 to "run", 2 to "trail_run", 3 to "virtual_run", 4 to "ride", 5 to "gravel_ride",
+            6 to "mtb_ride", 7 to "virtual_ride", 8 to "lap_swimming", 9 to "open_water_swimming",
+            10 to "workout", 11 to "walk", 12 to "hike", 13 to "rowing", 14 to "yoga",
+            15 to "alpine_ski", 16 to "nordic_ski", 17 to "snowboard", 18 to "transition",
+            19 to "strength_training", 20 to "crossfit", 21 to "tennis", 22 to "table_tennis",
+            23 to "badminton", 24 to "squash", 25 to "racquetball", 26 to "pickleball",
+            27 to "commuting_ride", 28 to "indoor_ride", 29 to "mixed_surface_ride", 30 to "windsurf",
+            31 to "indoor_walk", 32 to "stand_up_paddling", 33 to "surf", 34 to "track_run",
+            35 to "ebike_ride", 36 to "ebike_mountain_ride", 37 to "ice_skate", 38 to "soccer",
+            39 to "padel", 40 to "treadmill_run", 41 to "cardio_training", 42 to "kayaking",
+            43 to "sailing", 44 to "snow_shoeing", 45 to "inline_skating", 46 to "hiit",
+            47 to "jump_rope"
+        )
 
         /**
          * Reads a media list. Up to 0.19 it is an array, or `null` when the activity has none; from

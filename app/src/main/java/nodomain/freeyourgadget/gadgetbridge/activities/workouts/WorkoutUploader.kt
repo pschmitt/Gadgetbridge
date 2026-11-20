@@ -659,7 +659,8 @@ object WorkoutUploader {
                     LOG.info("Not re-creating Endurain activity {}, it carries extra media", activityId)
                     return null to RecreateRefusal.REMOTE_EDITED
                 }
-                if (!apiClient.deleteActivity(activityId)) {
+                // Deleted against the version just read: one edited since is refused (412), not lost.
+                if (!apiClient.deleteActivity(activityId, lookup.details)) {
                     return null to RecreateRefusal.FAILED
                 }
                 lookup.details

@@ -149,6 +149,60 @@ class EndurainApiClientTest : TestBase() {
         assertEquals(null, (none as EndurainActivityLookup.Found).details.gearId)
     }
 
+    /** A body of `GET /api/v1/activities/{id}` on v0.21. */
+    @Test
+    fun anActivityFrom021IsReadWithItsNamesAndVersion() {
+        val found = EndurainApiClient.activityLookupOf(
+            200,
+            """{"id":"$ACTIVITY_UUID","name":"Run","activity_type":"trail_run","visibility":"followers",""" +
+                """"gear_id":"$UUID","private_notes":null,"hide_map":false,"version":3}"""
+        )
+        val details = (found as EndurainActivityLookup.Found).details
+        assertEquals("trail_run", details.activityType)
+        assertEquals("followers", details.visibility)
+        assertEquals(UUID, details.gearId)
+        assertEquals(3, details.version)
+        assertEquals(mapOf("hide_map" to false), details.hideFlags)
+        assertTrue(details.hasUserContent)
+    }
+
+    @Test
+    fun anActivityUpTo020KeepsItsIntegerEnumsAsText() {
+        val found = EndurainApiClient.activityLookupOf(
+            200, """{"id":7,"name":"Run","activity_type":1,"visibility":0,"version":2}"""
+        )
+        val details = (found as EndurainActivityLookup.Found).details
+        assertEquals("1", details.activityType)
+        assertEquals("0", details.visibility)
+        assertEquals(2, details.version)
+        assertEquals(null, EndurainApiClient.activityLookupOf(200, """{"id":7}""")
+            .let { (it as EndurainActivityLookup.Found).details.version })
+    }
+
+    @Test
+    fun anEnumGoesBackAsANumberUpTo020AndAsANameFrom021() {
+        assertEquals(0, EndurainApiClient.jsonEnumOf("0"))
+        assertEquals("public", EndurainApiClient.jsonEnumOf("public"))
+    }
+
+    @Test
+    fun aWriteNamesTheVersionItWasMadeAgainst() {
+        assertEquals("\"3\"", EndurainApiClient.ifMatchOf(3))
+    }
+
+    @Test
+    fun everyActivityTypeCodeHasItsName021() {
+        assertEquals("run", EndurainApiClient.activityTypeNameOf(1))
+        assertEquals("ride", EndurainApiClient.activityTypeNameOf(4))
+        assertEquals("workout", EndurainApiClient.activityTypeNameOf(10))
+        assertEquals("snow_shoeing", EndurainApiClient.activityTypeNameOf(44))
+        assertEquals("jump_rope", EndurainApiClient.activityTypeNameOf(47))
+        assertEquals("workout", EndurainApiClient.activityTypeNameOf(999))
+        for (code in 1..47) {
+            assertTrue(EndurainApiClient.activityTypeNameOf(code).matches(Regex("[a-z_]+")))
+        }
+    }
+
     @Test
     fun anActivityThatIsThereIsFoundWithWhatTheUserWroteOnIt() {
         val found = EndurainApiClient.activityLookupOf(
