@@ -987,18 +987,14 @@ public class NotificationListener extends NotificationListenerService {
             mSetMusicInfoRunnable = () -> GBApplication.deviceService().onSetMusicInfo(musicSpec);
             mHandler.postDelayed(mSetMusicInfoRunnable, 100);
 
-            if (stateSpec != null) {
-                if (mSetMusicStateRunnable != null) {
-                    mHandler.removeCallbacks(mSetMusicStateRunnable);
-                }
-                mSetMusicStateRunnable = new Runnable() {
-                    @Override
-                    public void run() {
-                        GBApplication.deviceService().onSetMusicState(stateSpec);
-                    }
-                };
+            if (mSetMusicStateRunnable != null) {
+                mHandler.removeCallbacks(mSetMusicStateRunnable);
+                mSetMusicStateRunnable = null;
             }
-            mHandler.postDelayed(mSetMusicStateRunnable, 100);
+            if (stateSpec != null) {
+                mSetMusicStateRunnable = () -> GBApplication.deviceService().onSetMusicState(stateSpec);
+                mHandler.postDelayed(mSetMusicStateRunnable, 100);
+            }
 
             return true;
         } catch (final NullPointerException | SecurityException e) {
