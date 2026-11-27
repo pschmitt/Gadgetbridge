@@ -2,9 +2,6 @@ package nodomain.freeyourgadget.gadgetbridge.externalevents;
 
 import android.app.Notification;
 import android.graphics.drawable.Icon;
-import android.media.MediaMetadata;
-import android.media.session.MediaSession;
-import android.media.session.PlaybackState;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -23,6 +20,8 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import nodomain.freeyourgadget.gadgetbridge.model.MusicSpec;
+import nodomain.freeyourgadget.gadgetbridge.model.MusicStateSpec;
 import nodomain.freeyourgadget.gadgetbridge.model.NotificationSpec;
 import nodomain.freeyourgadget.gadgetbridge.test.TestBase;
 
@@ -187,77 +186,54 @@ public class NotificationListenerTest extends TestBase {
     }
 
     @Test
-    public void handleMediaSessionNotification_nullPlaybackState_doesNotPostNullStateRunnable() {
+    public void scheduleMusicUpdate_nullPlaybackState_onlyPostsMetadata() {
         final NotificationListener listener = Robolectric.buildService(NotificationListener.class).create().get();
         final List<Runnable> posted = new ArrayList<>();
-        final Handler recordingHandler = new Handler(Looper.getMainLooper()) {
-            @Override
-            public boolean sendMessageAtTime(final Message msg, final long uptimeMillis) {
-                posted.add(msg.getCallback());
-                return super.sendMessageAtTime(msg, uptimeMillis);
-            }
-        };
-        ReflectionHelpers.setField(listener, "mHandler", recordingHandler);
+        final Handler handler = recordingHandler(posted);
+        ReflectionHelpers.setField(listener, "mHandler", handler);
 
-        final MediaSession session = new MediaSession(getContext(), "test-null-state");
         try {
-            session.setMetadata(new MediaMetadata.Builder()
-                    .putString(MediaMetadata.METADATA_KEY_TITLE, "Track 1")
-                    .putString(MediaMetadata.METADATA_KEY_ARTIST, "Artist A")
-                    .build());
-            session.setPlaybackState(null);
-
-            assertTrue(listener.handleMediaSessionNotification(session.getSessionToken()));
+            listener.scheduleMusicUpdate(new MusicSpec(), null);
 
             assertEquals(1, posted.size());
             assertNotNull(posted.get(0));
             assertNull(ReflectionHelpers.getField(listener, "mSetMusicStateRunnable"));
         } finally {
-            recordingHandler.removeCallbacksAndMessages(null);
-            session.release();
+            handler.removeCallbacksAndMessages(null);
         }
     }
 
     @Test
-    public void handleMediaSessionNotification_nullPlaybackStateAfterPreviousSession_doesNotRepostStaleState() {
+    public void scheduleMusicUpdate_nullPlaybackState_removesPendingPlaybackCallback() {
         final NotificationListener listener = Robolectric.buildService(NotificationListener.class).create().get();
         final List<Runnable> posted = new ArrayList<>();
-        final Handler recordingHandler = new Handler(Looper.getMainLooper()) {
+        final Handler handler = recordingHandler(posted);
+        ReflectionHelpers.setField(listener, "mHandler", handler);
+
+        try {
+            listener.scheduleMusicUpdate(new MusicSpec(), new MusicStateSpec());
+            assertEquals(2, posted.size());
+            final Runnable previousState = ReflectionHelpers.getField(listener, "mSetMusicStateRunnable");
+            assertNotNull(previousState);
+            assertTrue(handler.hasCallbacks(previousState));
+
+            listener.scheduleMusicUpdate(new MusicSpec(), null);
+
+            assertEquals(3, posted.size());
+            assertNull(ReflectionHelpers.getField(listener, "mSetMusicStateRunnable"));
+            assertFalse(handler.hasCallbacks(previousState));
+        } finally {
+            handler.removeCallbacksAndMessages(null);
+        }
+    }
+
+    private static Handler recordingHandler(final List<Runnable> posted) {
+        return new Handler(Looper.getMainLooper()) {
             @Override
             public boolean sendMessageAtTime(final Message msg, final long uptimeMillis) {
                 posted.add(msg.getCallback());
                 return super.sendMessageAtTime(msg, uptimeMillis);
             }
         };
-        ReflectionHelpers.setField(listener, "mHandler", recordingHandler);
-
-        final MediaSession sessionWithState = new MediaSession(getContext(), "session-with-state");
-        final MediaSession sessionWithoutState = new MediaSession(getContext(), "session-without-state");
-        try {
-            sessionWithState.setMetadata(new MediaMetadata.Builder()
-                    .putString(MediaMetadata.METADATA_KEY_TITLE, "Track 1")
-                    .build());
-            sessionWithState.setPlaybackState(new PlaybackState.Builder()
-                    .setState(PlaybackState.STATE_PAUSED, 42000L, 0f)
-                    .build());
-
-            assertTrue(listener.handleMediaSessionNotification(sessionWithState.getSessionToken()));
-            assertEquals(2, posted.size());
-            final Runnable firstStateRunnable = ReflectionHelpers.getField(listener, "mSetMusicStateRunnable");
-            assertNotNull(firstStateRunnable);
-
-            sessionWithoutState.setMetadata(new MediaMetadata.Builder()
-                    .putString(MediaMetadata.METADATA_KEY_TITLE, "Track 2")
-                    .build());
-            sessionWithoutState.setPlaybackState(null);
-
-            assertTrue(listener.handleMediaSessionNotification(sessionWithoutState.getSessionToken()));
-            assertEquals(3, posted.size());
-            assertNull(ReflectionHelpers.getField(listener, "mSetMusicStateRunnable"));
-        } finally {
-            recordingHandler.removeCallbacksAndMessages(null);
-            sessionWithState.release();
-            sessionWithoutState.release();
-        }
     }
 }
