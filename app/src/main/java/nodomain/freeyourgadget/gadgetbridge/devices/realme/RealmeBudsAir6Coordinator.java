@@ -70,6 +70,11 @@ public class RealmeBudsAir6Coordinator extends OppoHeadphonesCoordinator {
     }
 
     @Override
+    public boolean isExperimental() {
+        return true;
+    }
+
+    @Override
     public OppoUuid ctrlUuid(@NonNull GBDevice device) {
         return OppoUuid.STANDARD_SPP;
     }
