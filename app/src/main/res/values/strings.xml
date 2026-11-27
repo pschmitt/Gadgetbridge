@@ -3980,6 +3980,7 @@
     <string name="prefs_dolby_summary">Dolby preset for equalizer</string>
     <string name="prefs_game_mode">Game mode</string>
     <string name="prefs_game_mode_summary">Only if your phone supports game mode</string>
+    <string name="prefs_hi_res_codec">Hi-Res codec</string>
     <string name="prefs_touch_lock">Touch Lock</string>
     <string name="prefs_touch_lock_buds2">Touch controls</string>
     <string name="prefs_touch_lock_summary">Disable touch events</string>

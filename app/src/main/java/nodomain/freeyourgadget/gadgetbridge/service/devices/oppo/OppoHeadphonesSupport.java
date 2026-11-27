@@ -187,8 +187,8 @@ public class OppoHeadphonesSupport extends AbstractHeadphoneBTBRDeviceSupport {
 
     private EnumSet<MiscConfigType> getMiscSupports() {
         final EnumSet<MiscConfigType> supports = EnumSet.noneOf(MiscConfigType.class);
-        if (getCoordinator().supportsLdac(getDevice()))
-            supports.add(MiscConfigType.LDAC);
+        if (getCoordinator().supportsHiResCodec(getDevice()))
+            supports.add(MiscConfigType.HI_RES_CODEC);
         if (getCoordinator().supportsMultipoint(getDevice()))
             supports.add(MiscConfigType.MULTIPOINT);
         if (getCoordinator().supportsGameMode(getDevice()))
@@ -315,9 +315,9 @@ public class OppoHeadphonesSupport extends AbstractHeadphoneBTBRDeviceSupport {
         }
 
         switch (config) {
-            case OppoHeadphonesPreferences.LDAC -> {
-                final boolean isEnabled = getDevicePrefs().getBoolean(OppoHeadphonesPreferences.LDAC, false);
-                queueCommand(getMiscConfigModule().encodeSet(MiscConfigType.LDAC, isEnabled));
+            case OppoHeadphonesPreferences.HI_RES_CODEC -> {
+                final boolean isEnabled = getDevicePrefs().getBoolean(OppoHeadphonesPreferences.HI_RES_CODEC, false);
+                queueCommand(getMiscConfigModule().encodeSet(MiscConfigType.HI_RES_CODEC, isEnabled));
             }
             case OppoHeadphonesPreferences.GAME_MODE -> {
                 final boolean isEnabled = getDevicePrefs().getBoolean(OppoHeadphonesPreferences.GAME_MODE, false);
@@ -435,10 +435,10 @@ public class OppoHeadphonesSupport extends AbstractHeadphoneBTBRDeviceSupport {
                     .decodeRet(payload)
                     .forEach((type, value) -> {
                         switch (type) {
-                            case LDAC -> {
+                            case HI_RES_CODEC -> {
                                 evaluateGBDeviceEvent(
                                     new GBDeviceEventUpdatePreferences(
-                                        OppoHeadphonesPreferences.LDAC, value));
+                                        OppoHeadphonesPreferences.HI_RES_CODEC, value));
                             }
                             case MULTIPOINT -> {
                                 multipointReceiverStatus(value);

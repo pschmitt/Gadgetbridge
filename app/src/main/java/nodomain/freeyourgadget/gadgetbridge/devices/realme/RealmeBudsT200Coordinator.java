@@ -81,7 +81,7 @@ public class RealmeBudsT200Coordinator extends OppoHeadphonesCoordinator {
     }
 
     @Override
-    public boolean supportsLdac(@NonNull GBDevice device) {
+    public boolean supportsHiResCodec(@NonNull GBDevice device) {
         return true;
     }
 

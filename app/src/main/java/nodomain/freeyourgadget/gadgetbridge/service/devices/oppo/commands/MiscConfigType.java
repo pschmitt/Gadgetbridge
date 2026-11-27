@@ -19,7 +19,7 @@ package nodomain.freeyourgadget.gadgetbridge.service.devices.oppo.commands;
 import androidx.annotation.Nullable;
 
 public enum MiscConfigType {
-    LDAC(0x18),
+    HI_RES_CODEC(0x18),
     GAME_MODE(0x06),
     MULTIPOINT(0x11),
     FIND_PHONE(0x26),
