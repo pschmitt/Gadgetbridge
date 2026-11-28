@@ -66,6 +66,11 @@ public class ID115Coordinator extends AbstractBLEDeviceCoordinator {
     }
 
     @Override
+    public int getAlarmSlotCount(@NonNull final GBDevice device) {
+        return ID115Constants.MAX_ALARMS;
+    }
+
+    @Override
     public SampleProvider<? extends ActivitySample> getSampleProvider(GBDevice device, DaoSession session) {
         return new ID115SampleProvider(device, session);
     }
