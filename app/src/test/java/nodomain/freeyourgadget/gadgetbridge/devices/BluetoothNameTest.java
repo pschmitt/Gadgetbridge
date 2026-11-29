@@ -151,6 +151,7 @@ public class BluetoothNameTest extends TestBase {
             put("Xiaomi Smart Band 10 8C9F", DeviceType.MIBAND10);
             put("Venu X1", DeviceType.GARMIN_VENU_X1);
             put("Redmi Watch 5 163A", DeviceType.REDMIWATCH5);
+            put("Redmi Watch 6 Active 1E9E", DeviceType.REDMIWATCH6ACTIVE);
             put("Descent Mk3 43mm", DeviceType.GARMIN_DESCENT_MK3);
             put("Descent G1", DeviceType.GARMIN_DESCENT_G1); // #5915
             put("Descent G2", DeviceType.GARMIN_DESCENT_G2);

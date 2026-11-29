@@ -29,6 +29,7 @@ package nodomain.freeyourgadget.gadgetbridge.model;
 
 import nodomain.freeyourgadget.gadgetbridge.devices.DeviceCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.DeviceCoordinatorEntryPoint;
+import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.watches.RedmiWatch6ActiveCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.di.RootEntryPoints;
 import nodomain.freeyourgadget.gadgetbridge.devices.UnknownDeviceCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.aawireless.AAWirelessCoordinator;
@@ -785,6 +786,7 @@ public enum DeviceType {
     REDMIWATCH5ACTIVE(RedmiWatch5ActiveCoordinator::new),
     REDMIWATCH5LITE(RedmiWatch5LiteCoordinator::new),
     REDMIWATCH6(RedmiWatch6Coordinator::new),
+    REDMIWATCH6ACTIVE(RedmiWatch6ActiveCoordinator::new),
     REDMIWATCHMOVE(RedmiWatchMoveCoordinator::new),
     XIAOMI_WATCH_S1_ACTIVE(XiaomiWatchS1ActiveCoordinator::new),
     XIAOMI_WATCH_S1_PRO(XiaomiWatchS1ProCoordinator::new),
