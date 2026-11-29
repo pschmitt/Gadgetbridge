@@ -158,6 +158,7 @@ public class BluetoothNameTest extends TestBase {
             put("Active 2 NFC (Round)-4B84", DeviceType.AMAZFITACTIVE2NFC);
             put("Redmi Buds 6", DeviceType.REDMIBUDS6); // #6061
             put("Redmi Buds 6 Pro", DeviceType.REDMIBUDS6PRO);
+            put("REDMI Buds 8 Lite", DeviceType.REDMIBUDS8LITE); // #6047
             put("Xiaomi Watch S5 46mm AB01", DeviceType.XIAOMI_WATCH_S5); // #7197
             put("Xiaomi Watch S4 AB01", DeviceType.XIAOMI_WATCH_S4);
             put("Xiaomi Watch 5 AB01", DeviceType.XIAOMI_WATCH_5); // #6614
