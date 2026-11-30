@@ -980,30 +980,29 @@ public class NotificationListener extends NotificationListenerService {
             final MusicStateSpec stateSpec = MediaManager.extractMusicStateSpec(playbackState);
             final MusicSpec musicSpec = MediaManager.extractMusicSpec(metadata);
 
-            // finally, tell the device about it
-            if (mSetMusicInfoRunnable != null) {
-                mHandler.removeCallbacks(mSetMusicInfoRunnable);
-            }
-            mSetMusicInfoRunnable = () -> GBApplication.deviceService().onSetMusicInfo(musicSpec);
-            mHandler.postDelayed(mSetMusicInfoRunnable, 100);
-
-            if (stateSpec != null) {
-                if (mSetMusicStateRunnable != null) {
-                    mHandler.removeCallbacks(mSetMusicStateRunnable);
-                }
-                mSetMusicStateRunnable = new Runnable() {
-                    @Override
-                    public void run() {
-                        GBApplication.deviceService().onSetMusicState(stateSpec);
-                    }
-                };
-            }
-            mHandler.postDelayed(mSetMusicStateRunnable, 100);
+            scheduleMusicUpdate(musicSpec, stateSpec);
 
             return true;
         } catch (final NullPointerException | SecurityException e) {
             LOG.error("Failed to handle media session notification", e);
             return false;
+        }
+    }
+
+    void scheduleMusicUpdate(final MusicSpec musicSpec, final MusicStateSpec stateSpec) {
+        if (mSetMusicInfoRunnable != null) {
+            mHandler.removeCallbacks(mSetMusicInfoRunnable);
+        }
+        mSetMusicInfoRunnable = () -> GBApplication.deviceService().onSetMusicInfo(musicSpec);
+        mHandler.postDelayed(mSetMusicInfoRunnable, 100);
+
+        if (mSetMusicStateRunnable != null) {
+            mHandler.removeCallbacks(mSetMusicStateRunnable);
+            mSetMusicStateRunnable = null;
+        }
+        if (stateSpec != null) {
+            mSetMusicStateRunnable = () -> GBApplication.deviceService().onSetMusicState(stateSpec);
+            mHandler.postDelayed(mSetMusicStateRunnable, 100);
         }
     }
 

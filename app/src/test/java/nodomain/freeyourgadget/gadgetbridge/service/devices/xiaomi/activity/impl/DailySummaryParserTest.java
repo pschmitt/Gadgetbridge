@@ -17,14 +17,17 @@
 package nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.activity.impl;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.Date;
 
 import nodomain.freeyourgadget.gadgetbridge.entities.XiaomiDailySummarySample;
@@ -361,5 +364,32 @@ public class DailySummaryParserTest {
         assertNull(s.getStanding());
         assertNull(s.getCalories());
         assertNull(s.getSpo2Avg());
+    }
+
+    /** Smart Band 11, 27 Nov 2026: the band sent this for a finished day, every bit clear. */
+    private static final String V5_EMPTY_BITMAP_27NOV = "8LkIawQFAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABEKXpa";
+
+    /** Smart Band 11 NFC, 26 Nov 2026, 554 steps. */
+    private static final String V5_26NOV = "AAYHayAFAQD//PgcKgIAAIgASjhkyJgHazewOAdrRxgsBwEDAIgAAAAAYzILB2tacxsHa14AAAAAAAAAABEAAQtE33WH";
+
+    @Test
+    public void v5_emptyBitmap_isNotStored() {
+        final byte[] bytes = Base64.getDecoder().decode(V5_EMPTY_BITMAP_27NOV);
+        final XiaomiActivityFileId fileId = XiaomiActivityFileId.from(bytes);
+
+        assertFalse(DailySummaryParser.hasValidField(fileId, bytes));
+        // returns before opening the database, so no device or context is needed
+        assertTrue(new DailySummaryParser().parse(null, null, fileId, bytes));
+    }
+
+    @Test
+    public void v5_capturedDay_hasValidFields() {
+        final byte[] bytes = Base64.getDecoder().decode(V5_26NOV);
+        final XiaomiActivityFileId fileId = XiaomiActivityFileId.from(bytes);
+
+        assertTrue(DailySummaryParser.hasValidField(fileId, bytes));
+        final XiaomiDailySummarySample s = DailySummaryParser.decode(fileId, bytes);
+        assertNotNull(s);
+        assertEquals(Integer.valueOf(554), s.getSteps());
     }
 }

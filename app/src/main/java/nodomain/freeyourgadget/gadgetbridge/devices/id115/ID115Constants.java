@@ -44,6 +44,7 @@ public class ID115Constants {
 
     // CMD_ID_SETTINGS
     public static final byte CMD_KEY_SET_TIME = 0x01;
+    public static final byte CMD_KEY_SET_ALARM = 0x02;
     public static final byte CMD_KEY_SET_GOAL = 0x03;
     public static final byte CMD_KEY_SET_HAND = 0x22;
     public static final byte CMD_ARG_LEFT = 0x00;
@@ -51,6 +52,11 @@ public class ID115Constants {
     public static final byte CMD_KEY_SET_DISPLAY_MODE = 0x2B;
     public static final byte CMD_ARG_HORIZONTAL = 0x00;
     public static final byte CMD_ARG_VERTICAL = 0x02;
+
+    // CMD_KEY_SET_ALARM
+    public static final byte ARG_ALARM_ENABLED = 0x55;
+    public static final byte ARG_ALARM_TYPE_WAKE_UP = 0x00;
+    public static final int MAX_ALARMS = 10;
 
     // CMD_ID_NOTIFY
     public static final byte CMD_KEY_NOTIFY_CALL = 0x01;

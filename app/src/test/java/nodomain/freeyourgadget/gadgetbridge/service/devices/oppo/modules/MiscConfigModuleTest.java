@@ -17,13 +17,13 @@ public class MiscConfigModuleTest extends TestBase {
 
         final Map<MiscConfigType, Boolean> resultWithTrue = module.decodeRet(GB.hexStringToByteArray("00011801"));
         Assert.assertEquals(1, resultWithTrue.size());
-        Assert.assertTrue(resultWithTrue.containsKey(MiscConfigType.LDAC));
-        Assert.assertEquals(true, resultWithTrue.get(MiscConfigType.LDAC));
+        Assert.assertTrue(resultWithTrue.containsKey(MiscConfigType.HI_RES_CODEC));
+        Assert.assertEquals(true, resultWithTrue.get(MiscConfigType.HI_RES_CODEC));
 
         final Map<MiscConfigType, Boolean> resultWithFalse = module.decodeRet(GB.hexStringToByteArray("00011800"));
         Assert.assertEquals(1, resultWithFalse.size());
-        Assert.assertTrue(resultWithFalse.containsKey(MiscConfigType.LDAC));
-        Assert.assertEquals(false, resultWithFalse.get(MiscConfigType.LDAC));
+        Assert.assertTrue(resultWithFalse.containsKey(MiscConfigType.HI_RES_CODEC));
+        Assert.assertEquals(false, resultWithFalse.get(MiscConfigType.HI_RES_CODEC));
     }
 
     @Test
@@ -32,22 +32,22 @@ public class MiscConfigModuleTest extends TestBase {
 
         final Map<MiscConfigType, Boolean> resultWithTrue = module.decodeRet(GB.hexStringToByteArray("000218010601"));
         Assert.assertEquals(2, resultWithTrue.size());
-        Assert.assertTrue(resultWithTrue.containsKey(MiscConfigType.LDAC));
-        Assert.assertEquals(true, resultWithTrue.get(MiscConfigType.LDAC));
+        Assert.assertTrue(resultWithTrue.containsKey(MiscConfigType.HI_RES_CODEC));
+        Assert.assertEquals(true, resultWithTrue.get(MiscConfigType.HI_RES_CODEC));
         Assert.assertTrue(resultWithTrue.containsKey(MiscConfigType.GAME_MODE));
         Assert.assertEquals(true, resultWithTrue.get(MiscConfigType.GAME_MODE));
 
         final Map<MiscConfigType, Boolean> resultWithFalse = module.decodeRet(GB.hexStringToByteArray("000218000600"));
         Assert.assertEquals(2, resultWithFalse.size());
-        Assert.assertTrue(resultWithFalse.containsKey(MiscConfigType.LDAC));
-        Assert.assertEquals(false, resultWithFalse.get(MiscConfigType.LDAC));
+        Assert.assertTrue(resultWithFalse.containsKey(MiscConfigType.HI_RES_CODEC));
+        Assert.assertEquals(false, resultWithFalse.get(MiscConfigType.HI_RES_CODEC));
         Assert.assertTrue(resultWithFalse.containsKey(MiscConfigType.GAME_MODE));
         Assert.assertEquals(false, resultWithFalse.get(MiscConfigType.GAME_MODE));
 
         final Map<MiscConfigType, Boolean> resultWithMixed = module.decodeRet(GB.hexStringToByteArray("000218000601"));
         Assert.assertEquals(2, resultWithMixed.size());
-        Assert.assertTrue(resultWithMixed.containsKey(MiscConfigType.LDAC));
-        Assert.assertEquals(false, resultWithMixed.get(MiscConfigType.LDAC));
+        Assert.assertTrue(resultWithMixed.containsKey(MiscConfigType.HI_RES_CODEC));
+        Assert.assertEquals(false, resultWithMixed.get(MiscConfigType.HI_RES_CODEC));
         Assert.assertTrue(resultWithMixed.containsKey(MiscConfigType.GAME_MODE));
         Assert.assertEquals(true, resultWithMixed.get(MiscConfigType.GAME_MODE));
     }

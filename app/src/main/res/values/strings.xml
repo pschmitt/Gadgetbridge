@@ -122,6 +122,7 @@
     <string name="appmanager_installed_watchapps">Installed apps</string>
     <string name="appmanager_installed_watchfaces">Installed watchfaces</string>
     <string name="appmanager_watchface_activate">Activate</string>
+    <string name="appmanager_watchface_active">Active</string>
     <string name="appmanager_app_start">Start</string>
     <string name="appmanager_app_download">Download to cache</string>
     <string name="appmananger_app_delete">Delete</string>
@@ -759,6 +760,10 @@
     <string name="pref_workout_detection_summary">Detect workout automatically</string>
     <string name="pref_workout_detection_categories_title">Workout Categories</string>
     <string name="pref_workout_detection_categories_summary">Workouts categories to detect automatically</string>
+    <string name="pref_workout_auto_pause_title">Auto pause</string>
+    <string name="pref_workout_auto_pause_summary">Pause a workout while you are not moving</string>
+    <string name="pref_workout_auto_end_title">Auto end</string>
+    <string name="pref_workout_auto_end_summary">End a workout once it looks finished</string>
     <string name="pref_workout_detection_alert_title">Alert</string>
     <string name="pref_workout_detection_alert_summary">Notify when a workout is detected</string>
     <string name="pref_workout_detection_sensitivity">Sensitivity</string>
@@ -1465,6 +1470,26 @@
     <string name="ak102_audio_pairing_started">Pairing call audio, accept the pairing request on phone and watch if prompted</string>
     <string name="ak102_audio_connected">Call audio pairing done</string>
     <string name="ak102_audio_unpaired">Call audio unpaired</string>
+
+    <string name="veryfit_prefs_calls_header">Bluetooth calling</string>
+    <string name="veryfit_pref_calls_pair_title">Pair for calls</string>
+    <string name="veryfit_pref_calls_pair_summary">Pair the watch as a Bluetooth headset. Calls from the watch, and incoming calls on it, go over that link</string>
+    <string name="veryfit_pref_calls_unpair_title">Unpair for calls</string>
+    <string name="veryfit_pref_calls_unpair_summary">Remove the headset pairing with the watch</string>
+    <string name="veryfit_pref_cycle_title">Cycle tracking</string>
+    <string name="veryfit_pref_cycle_summary">Menstrual cycle shown on the watch</string>
+    <string name="veryfit_pref_cycle_enabled_title">Track cycle</string>
+    <string name="veryfit_pref_cycle_enabled_summary">Let the watch predict periods and the fertile window</string>
+    <string name="veryfit_pref_cycle_last_period_title">Last period started</string>
+    <string name="veryfit_pref_cycle_period_days_title">Period length (days)</string>
+    <string name="veryfit_pref_cycle_length_days_title">Cycle length (days)</string>
+    <string name="veryfit_pref_cycle_reminder_title">Period reminder</string>
+    <string name="veryfit_pref_cycle_reminder_summary">Remind three days before the next period is due</string>
+    <string name="veryfit_calls_pairing">Pairing for calls, confirm on the phone and the watch if asked</string>
+    <string name="veryfit_calls_pairing_failed">Pairing for calls did not complete</string>
+    <string name="veryfit_calls_paired">Paired for calls</string>
+    <string name="veryfit_calls_unpaired">Unpaired for calls</string>
+    <string name="veryfit_calls_no_address">The watch has not said which address it takes calls on yet</string>
     <string name="ak102_pref_display_items_title">Display items</string>
     <string name="ak102_pref_display_items_summary">Screens shown on the watch</string>
     <string name="stratos4pro_pref_audio_on_call_title">Connect call audio only for calls</string>
@@ -1531,6 +1556,11 @@
     <string name="icelandic">Icelandic</string>
     <string name="latvian">Latvian</string>
     <string name="lithuanian">Lithuanian</string>
+    <string name="bulgarian">Bulgarian</string>
+    <string name="burmese">Burmese</string>
+    <string name="filipino">Filipino</string>
+    <string name="slovak">Slovak</string>
+    <string name="slovenian">Slovenian</string>
     <string name="persian">Persian</string>
     <string name="scandinavian">Scandinavian</string>
     <string name="serbian">Serbian</string>
@@ -2485,6 +2515,7 @@
     <string name="devicetype_qhybrid" translatable="false">Fossil Q Hybrid</string>
     <string name="devicetype_mykronoz_zetime" translatable="false">MyKronoz ZeTime</string>
     <string name="devicetype_id115" translatable="false">ID115</string>
+    <string name="devicetype_realme_watch_5" translatable="false">realme Watch 5</string>
     <string name="devicetype_watch9" translatable="false">Watch 9</string>
     <string name="devicetype_watchx" translatable="false">Watch X</string>
     <string name="devicetype_watchxplus" translatable="false">Watch X Plus</string>
@@ -2665,6 +2696,7 @@
     <string name="devicetype_redmi_buds_6_lite" translatable="false">Redmi Buds 6 Lite</string>
     <string name="devicetype_redmi_buds_6_pro" translatable="false">Redmi Buds 6 Pro</string>
     <string name="devicetype_redmi_buds_8_active" translatable="false">Redmi Buds 8 Active</string>
+    <string name="devicetype_redmi_buds_8_lite" translatable="false">Redmi Buds 8 Lite</string>
     <string name="devicetype_redmi_smart_band_2" translatable="false">Redmi Smart Band 2</string>
     <string name="devicetype_redmi_smart_band_3" translatable="false">Redmi Smart Band 3</string>
     <string name="devicetype_redmi_watch_2" translatable="false">Redmi Watch 2</string>
@@ -2673,6 +2705,7 @@
     <string name="devicetype_redmi_watch_4" translatable="false">Redmi Watch 4</string>
     <string name="devicetype_redmi_watch_5" translatable="false">Redmi Watch 5</string>
     <string name="devicetype_redmi_watch_6" translatable="false">Redmi Watch 6</string>
+    <string name="devicetype_redmi_watch_6_active" translatable="false">Redmi Watch 6 Active</string>
     <string name="devicetype_redmi_watch_5_active" translatable="false">Redmi Watch 5 Active</string>
     <string name="devicetype_redmi_watch_5_lite" translatable="false">Redmi Watch 5 Lite</string>
     <string name="devicetype_redmi_watch_move" translatable="false">Redmi Watch Move</string>
@@ -3904,6 +3937,7 @@
     <string name="devicetype_realme_buds_t200" translatable="false">Realme Buds T200</string>
     <string name="devicetype_realme_buds_t300" translatable="false">Realme Buds T300</string>
     <string name="devicetype_realme_buds_air_5_pro" translatable="false">Realme Buds Air 5 Pro</string>
+    <string name="devicetype_realme_buds_air_6" translatable="false">Realme Buds Air 6</string>
     <string name="devicetype_realme_buds_air_6_pro" translatable="false">Realme Buds Air 6 Pro</string>
     <string name="devicetype_galaxybuds" translatable="false">Galaxy Buds</string>
     <string name="devicetype_galaxybuds_live" translatable="false">Galaxy Buds Live</string>
@@ -3947,6 +3981,7 @@
     <string name="prefs_dolby_summary">Dolby preset for equalizer</string>
     <string name="prefs_game_mode">Game mode</string>
     <string name="prefs_game_mode_summary">Only if your phone supports game mode</string>
+    <string name="prefs_hi_res_codec">Hi-Res codec</string>
     <string name="prefs_touch_lock">Touch Lock</string>
     <string name="prefs_touch_lock_buds2">Touch controls</string>
     <string name="prefs_touch_lock_summary">Disable touch events</string>

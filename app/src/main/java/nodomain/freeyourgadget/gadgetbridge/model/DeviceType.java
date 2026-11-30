@@ -29,6 +29,8 @@ package nodomain.freeyourgadget.gadgetbridge.model;
 
 import nodomain.freeyourgadget.gadgetbridge.devices.DeviceCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.DeviceCoordinatorEntryPoint;
+import nodomain.freeyourgadget.gadgetbridge.devices.redmibuds.RedmiBuds8LiteCoordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.watches.RedmiWatch6ActiveCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.di.RootEntryPoints;
 import nodomain.freeyourgadget.gadgetbridge.devices.UnknownDeviceCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.aawireless.AAWirelessCoordinator;
@@ -544,11 +546,13 @@ import nodomain.freeyourgadget.gadgetbridge.devices.bose.QC35Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.qhybrid.QHybridCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.qnscale.QnScaleCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.realme.RealmeBudsAir5ProCoordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.realme.RealmeBudsAir6Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.realme.RealmeBudsAir6ProCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.realme.RealmeBudsT100Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.realme.RealmeBudsT110Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.realme.RealmeBudsT200Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.realme.RealmeBudsT300Coordinator;
+import nodomain.freeyourgadget.gadgetbridge.devices.veryfit.RealmeWatch5Coordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.redmibuds.RedmiBuds3ProCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.redmibuds.RedmiBuds4ActiveCoordinator;
 import nodomain.freeyourgadget.gadgetbridge.devices.redmibuds.RedmiBuds5ProCoordinator;
@@ -772,6 +776,7 @@ public enum DeviceType {
     REDMIBUDS6ACTIVE(RedmiBuds6ActiveCoordinator::new),
     REDMIBUDS6LITE(RedmiBuds6LiteCoordinator::new),
     REDMIBUDS6PRO(RedmiBuds6ProCoordinator::new),
+    REDMIBUDS8LITE(RedmiBuds8LiteCoordinator::new),
     REDMIBUDS8ACTIVE(RedmiBuds8ActiveCoordinator::new),
     REDMIWATCH3ACTIVE(RedmiWatch3ActiveCoordinator::new),
     REDMIWATCH3(RedmiWatch3Coordinator::new),
@@ -785,6 +790,7 @@ public enum DeviceType {
     REDMIWATCH5ACTIVE(RedmiWatch5ActiveCoordinator::new),
     REDMIWATCH5LITE(RedmiWatch5LiteCoordinator::new),
     REDMIWATCH6(RedmiWatch6Coordinator::new),
+    REDMIWATCH6ACTIVE(RedmiWatch6ActiveCoordinator::new),
     REDMIWATCHMOVE(RedmiWatchMoveCoordinator::new),
     XIAOMI_WATCH_S1_ACTIVE(XiaomiWatchS1ActiveCoordinator::new),
     XIAOMI_WATCH_S1_PRO(XiaomiWatchS1ProCoordinator::new),
@@ -846,6 +852,7 @@ public enum DeviceType {
     XWATCH(XWatchCoordinator::new),
     ZETIME(ZeTimeCoordinator::new),
     ID115(ID115Coordinator::new),
+    REALME_WATCH_5(RealmeWatch5Coordinator::new),
     WATCH9(Watch9DeviceCoordinator::new),
     WATCHXPLUS(WatchXPlusDeviceCoordinator::new),
     ROIDMI(Roidmi1Coordinator::new),
@@ -1277,6 +1284,7 @@ public enum DeviceType {
     REALME_BUDS_T200(RealmeBudsT200Coordinator::new),
     REALME_BUDS_T300(RealmeBudsT300Coordinator::new),
     REALME_BUDS_AIR_5_PRO(RealmeBudsAir5ProCoordinator::new),
+    REALME_BUDS_AIR_6(RealmeBudsAir6Coordinator::new),
     REALME_BUDS_AIR_6_PRO(RealmeBudsAir6ProCoordinator::new),
     SOFLOW_SO6(SoFlowCoordinator::new),
     XIAOMI_SCOOTER_5_MAX(XiaomiScooter5MaxCoordinator::new),

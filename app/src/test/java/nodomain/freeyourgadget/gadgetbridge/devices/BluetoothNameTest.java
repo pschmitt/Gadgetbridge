@@ -151,12 +151,14 @@ public class BluetoothNameTest extends TestBase {
             put("Xiaomi Smart Band 10 8C9F", DeviceType.MIBAND10);
             put("Venu X1", DeviceType.GARMIN_VENU_X1);
             put("Redmi Watch 5 163A", DeviceType.REDMIWATCH5);
+            put("Redmi Watch 6 Active 1E9E", DeviceType.REDMIWATCH6ACTIVE);
             put("Descent Mk3 43mm", DeviceType.GARMIN_DESCENT_MK3);
             put("Descent G1", DeviceType.GARMIN_DESCENT_G1); // #5915
             put("Descent G2", DeviceType.GARMIN_DESCENT_G2);
             put("Active 2 NFC (Round)-4B84", DeviceType.AMAZFITACTIVE2NFC);
             put("Redmi Buds 6", DeviceType.REDMIBUDS6); // #6061
             put("Redmi Buds 6 Pro", DeviceType.REDMIBUDS6PRO);
+            put("REDMI Buds 8 Lite", DeviceType.REDMIBUDS8LITE); // #6047
             put("Xiaomi Watch S5 46mm AB01", DeviceType.XIAOMI_WATCH_S5); // #7197
             put("Xiaomi Watch S4 AB01", DeviceType.XIAOMI_WATCH_S4);
             put("Xiaomi Watch 5 AB01", DeviceType.XIAOMI_WATCH_5); // #6614
@@ -281,6 +283,7 @@ public class BluetoothNameTest extends TestBase {
             put("realme Buds T110", DeviceType.REALME_BUDS_T110);
             put("realme Buds T200", DeviceType.REALME_BUDS_T200); // #6258
             put("realme Buds T300", DeviceType.REALME_BUDS_T300); // #6258
+            put("realme Buds Air6", DeviceType.REALME_BUDS_AIR_6);
             put("realme Buds Air6 Pro", DeviceType.REALME_BUDS_AIR_6_PRO);
             put("Redmi Smart Band 2 604D", DeviceType.REDMISMARTBAND2); // #3274
             put("vívosmart 5", DeviceType.GARMIN_VIVOSMART_5); // #3269

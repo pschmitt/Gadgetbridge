@@ -97,6 +97,12 @@ public class DailySummaryParser extends XiaomiActivityParser {
 
     @Override
     public boolean parse(final Context context, final GBDevice device, final XiaomiActivityFileId fileId, final byte[] bytes) {
+        if (!hasValidField(fileId, bytes)) {
+            // The band sends these for some finished days. Storing one would replace the
+            // day's summary with an empty row, since samples are keyed by timestamp.
+            LOG.debug("Daily summary {} flags no valid field, not stored", fileId);
+            return true;
+        }
         final XiaomiDailySummarySample sample = decode(fileId, bytes);
         if (sample == null) {
             return false;
@@ -146,22 +152,12 @@ public class DailySummaryParser extends XiaomiActivityParser {
      */
     static XiaomiDailySummarySample decode(final XiaomiActivityFileId fileId, final byte[] bytes) {
         final int version = fileId.getVersion();
-        final int headerSize;
-        final int slotCount;
-        switch (version) {
-            case 3:   // Smart Band 8 Active
-            case 4:   // Mi Band 9 Active
-                headerSize = 3;
-                slotCount = 21;
-                break;
-            case 5:   // Mi Band 10 and later
-                headerSize = 4;
-                slotCount = 32;
-                break;
-            default:
-                LOG.warn("Unable to parse daily summary version {}", version);
-                return null;
+        final int headerSize = headerSize(version);
+        if (headerSize == 0) {
+            LOG.warn("Unable to parse daily summary version {}", version);
+            return null;
         }
+        final int slotCount = version == 5 ? 32 : 21;
 
         final ByteBuffer buf = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);
         buf.get(new byte[7]); // skip fileId bytes
@@ -183,5 +179,33 @@ public class DailySummaryParser extends XiaomiActivityParser {
             SLOTS[i].read(buf, sample, validData(header, i));
         }
         return sample;
+    }
+
+    /** Size of the validity bitmap that follows the fileId and its padding byte, or 0 for an
+     *  unsupported version. */
+    private static int headerSize(final int version) {
+        switch (version) {
+            case 3:   // Smart Band 8 Active
+            case 4:   // Mi Band 9 Active
+                return 3;
+            case 5:   // Mi Band 10 and later
+                return 4;
+            default:
+                return 0;
+        }
+    }
+
+    /** False when the validity bitmap of a supported version flags no field at all. */
+    static boolean hasValidField(final XiaomiActivityFileId fileId, final byte[] bytes) {
+        final int headerSize = headerSize(fileId.getVersion());
+        if (headerSize == 0 || bytes.length < 8 + headerSize) {
+            return true; // left to decode, which rejects it
+        }
+        for (int i = 0; i < headerSize; i++) {
+            if (bytes[8 + i] != 0) {
+                return true;
+            }
+        }
+        return false;
     }
 }

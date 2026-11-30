@@ -24,7 +24,7 @@ import nodomain.freeyourgadget.gadgetbridge.service.devices.oppo.commands.TouchC
 public class OppoHeadphonesPreferences {
     public static final String TOUCH_PREFIX = "oppo_touch__";
 
-    public static final String LDAC = "pref_soundcore_ldac_mode";
+    public static final String HI_RES_CODEC = "pref_hi_res_codec";
     public static final String GAME_MODE = "oppo_game_mode";
     public static final String FIND_PHONE = "pref_find_phone";
 

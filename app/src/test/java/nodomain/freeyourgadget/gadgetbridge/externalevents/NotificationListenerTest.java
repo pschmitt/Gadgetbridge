@@ -4,21 +4,31 @@ import android.app.Notification;
 import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.Person;
 
 import org.junit.Test;
+import org.robolectric.Robolectric;
 import org.robolectric.util.ReflectionHelpers;
 import org.robolectric.util.ReflectionHelpers.ClassParameter;
 
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 
+import nodomain.freeyourgadget.gadgetbridge.model.MusicSpec;
+import nodomain.freeyourgadget.gadgetbridge.model.MusicStateSpec;
 import nodomain.freeyourgadget.gadgetbridge.model.NotificationSpec;
 import nodomain.freeyourgadget.gadgetbridge.test.TestBase;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class NotificationListenerTest extends TestBase {
@@ -173,5 +183,57 @@ public class NotificationListenerTest extends TestBase {
 
         assertEquals(android.R.drawable.ic_dialog_alert, spec.getIconId());
         assertEquals("com.example.source", spec.getIconPackageId());
+    }
+
+    @Test
+    public void scheduleMusicUpdate_nullPlaybackState_onlyPostsMetadata() {
+        final NotificationListener listener = Robolectric.buildService(NotificationListener.class).create().get();
+        final List<Runnable> posted = new ArrayList<>();
+        final Handler handler = recordingHandler(posted);
+        ReflectionHelpers.setField(listener, "mHandler", handler);
+
+        try {
+            listener.scheduleMusicUpdate(new MusicSpec(), null);
+
+            assertEquals(1, posted.size());
+            assertNotNull(posted.get(0));
+            assertNull(ReflectionHelpers.getField(listener, "mSetMusicStateRunnable"));
+        } finally {
+            handler.removeCallbacksAndMessages(null);
+        }
+    }
+
+    @Test
+    public void scheduleMusicUpdate_nullPlaybackState_removesPendingPlaybackCallback() {
+        final NotificationListener listener = Robolectric.buildService(NotificationListener.class).create().get();
+        final List<Runnable> posted = new ArrayList<>();
+        final Handler handler = recordingHandler(posted);
+        ReflectionHelpers.setField(listener, "mHandler", handler);
+
+        try {
+            listener.scheduleMusicUpdate(new MusicSpec(), new MusicStateSpec());
+            assertEquals(2, posted.size());
+            final Runnable previousState = ReflectionHelpers.getField(listener, "mSetMusicStateRunnable");
+            assertNotNull(previousState);
+            assertTrue(handler.hasCallbacks(previousState));
+
+            listener.scheduleMusicUpdate(new MusicSpec(), null);
+
+            assertEquals(3, posted.size());
+            assertNull(ReflectionHelpers.getField(listener, "mSetMusicStateRunnable"));
+            assertFalse(handler.hasCallbacks(previousState));
+        } finally {
+            handler.removeCallbacksAndMessages(null);
+        }
+    }
+
+    private static Handler recordingHandler(final List<Runnable> posted) {
+        return new Handler(Looper.getMainLooper()) {
+            @Override
+            public boolean sendMessageAtTime(final Message msg, final long uptimeMillis) {
+                posted.add(msg.getCallback());
+                return super.sendMessageAtTime(msg, uptimeMillis);
+            }
+        };
     }
 }

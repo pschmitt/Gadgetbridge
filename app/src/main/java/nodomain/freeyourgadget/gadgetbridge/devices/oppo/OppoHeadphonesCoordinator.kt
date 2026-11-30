@@ -85,10 +85,10 @@ abstract class OppoHeadphonesCoordinator : AbstractBLClassicDeviceCoordinator() 
                 icon = R.drawable.ic_videogame,
             )
         }
-        if (supportsLdac(device)) {
+        if (supportsHiResCodec(device)) {
             switchSetting(
-                key = OppoHeadphonesPreferences.LDAC,
-                title = R.string.soundcore_ldac_mode_title,
+                key = OppoHeadphonesPreferences.HI_RES_CODEC,
+                title = R.string.prefs_hi_res_codec,
                 icon = R.drawable.ic_music_note,
             )
         }
@@ -212,7 +212,7 @@ abstract class OppoHeadphonesCoordinator : AbstractBLClassicDeviceCoordinator() 
         ),
         *QuickControls.fromDeviceSettings(
             device = device, keys = listOf(
-                OppoHeadphonesPreferences.GAME_MODE, OppoHeadphonesPreferences.LDAC
+                OppoHeadphonesPreferences.GAME_MODE, OppoHeadphonesPreferences.HI_RES_CODEC
             )
         ).toTypedArray(),
     )
@@ -228,7 +228,7 @@ abstract class OppoHeadphonesCoordinator : AbstractBLClassicDeviceCoordinator() 
         mode: AncConfigValue
     ): Boolean = true
 
-    open fun supportsLdac(device: GBDevice): Boolean = false
+    open fun supportsHiResCodec(device: GBDevice): Boolean = false
     open fun supportsMultipoint(device: GBDevice): Boolean = false
     open fun supportsGameMode(device: GBDevice): Boolean = false
     open fun supportsAnc(device: GBDevice): Boolean = false

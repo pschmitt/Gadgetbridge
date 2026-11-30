@@ -45,17 +45,19 @@ public class TemperatureUtilsTest {
 
     @Test
     public void formatsWithGivenFormatter() {
-        assertEquals("36.5°C", TemperatureUtils.formatTemperature(36.5d, TemperatureUnit.CELSIUS, new DecimalFormat("0.0")));
-        assertEquals("-0.0°C", TemperatureUtils.formatTemperature(-0.04d, TemperatureUnit.CELSIUS, new DecimalFormat("0.0")));
+        DecimalFormat format = new DecimalFormat("0.0", java.text.DecimalFormatSymbols.getInstance(Locale.ROOT));
+        assertEquals("36.5°C", TemperatureUtils.formatTemperature(36.5d, TemperatureUnit.CELSIUS, format));
+        assertEquals("-0.0°C", TemperatureUtils.formatTemperature(-0.04d, TemperatureUnit.CELSIUS, format));
     }
 
     @Test
     public void formatsAndConverts() {
+        DecimalFormat format = new DecimalFormat("0.0", java.text.DecimalFormatSymbols.getInstance(Locale.ROOT));
         assertEquals("32°F", TemperatureUtils.formatAndConvert(0d, TemperatureUnit.CELSIUS, TemperatureUnit.FAHRENHEIT));
         assertEquals("0°C", TemperatureUtils.formatAndConvert(32d, TemperatureUnit.FAHRENHEIT, TemperatureUnit.CELSIUS));
-        assertEquals("36.5°C", TemperatureUtils.formatAndConvert(36.5d, TemperatureUnit.CELSIUS, TemperatureUnit.CELSIUS, new DecimalFormat("0.0")));
+        assertEquals("36.5°C", TemperatureUtils.formatAndConvert(36.5d, TemperatureUnit.CELSIUS, TemperatureUnit.CELSIUS, format));
         // caller-provided formatters are used verbatim ("-0.0" is kept)
-        assertEquals("-0.0°C", TemperatureUtils.formatAndConvert(-0.04d, TemperatureUnit.CELSIUS, TemperatureUnit.CELSIUS, new DecimalFormat("0.0")));
-        assertEquals("97.7°F", TemperatureUtils.formatAndConvert(36.5d, TemperatureUnit.CELSIUS, TemperatureUnit.FAHRENHEIT, new DecimalFormat("0.0")));
+        assertEquals("-0.0°C", TemperatureUtils.formatAndConvert(-0.04d, TemperatureUnit.CELSIUS, TemperatureUnit.CELSIUS, format));
+        assertEquals("97.7°F", TemperatureUtils.formatAndConvert(36.5d, TemperatureUnit.CELSIUS, TemperatureUnit.FAHRENHEIT, format));
     }
 }
