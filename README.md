@@ -1,3 +1,5 @@
+[![circus](https://build.brkn.lol/badge/Gadgetbridge.svg)](https://build.brkn.lol/badge/Gadgetbridge)
+
 Gadgetbridge is hosted on [codeberg.org](https://codeberg.org/Freeyourgadget/Gadgetbridge/).
 
 This repository is [pschmitt](https://github.com/pschmitt)'s fork, built and released via GitHub
