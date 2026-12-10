@@ -1,6 +1,7 @@
 name: Sync Upstream
 
-# Weekly upstream sync PR; see pschmitt/ci-workflows' sync-upstream.yaml.
+# Weekly upstream sync PR; see pschmitt/ci-workflows' sync-upstream.yaml. Upstream lives on
+# Codeberg, so GitHub does not know this repository as a fork: name it.
 
 on:
   schedule:
@@ -16,9 +17,6 @@ jobs:
     uses: pschmitt/ci-workflows/.github/workflows/sync-upstream.yaml@main
     with:
       upstream-url: https://codeberg.org/Freeyourgadget/Gadgetbridge.git
-      upstream-name: Freeyourgadget/Gadgetbridge
-      upstream-branch: master
-      base-branch: master
     permissions:
       contents: write
       pull-requests: write
