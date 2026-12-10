@@ -1,5 +1,7 @@
 name: Sync Upstream
 
+# Weekly upstream sync PR; see pschmitt/ci-workflows' sync-upstream.yaml.
+
 on:
   schedule:
     - cron: '0 6 * * 1'
@@ -9,71 +11,14 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: write
-  pull-requests: write
-
 jobs:
   sync:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          ref: master
-
-      - name: Fetch upstream (Codeberg)
-        run: |
-          git remote add upstream https://codeberg.org/Freeyourgadget/Gadgetbridge.git
-          git fetch upstream master
-
-      - name: Check for new upstream commits
-        id: check
-        run: |
-          if git merge-base --is-ancestor upstream/master HEAD; then
-            echo "No new upstream commits."
-            echo "has_new=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_new=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Update sync-upstream branch
-        if: steps.check.outputs.has_new == 'true'
-        run: |
-          git branch -f sync-upstream upstream/master
-          git push origin sync-upstream --force
-
-      - name: Generate commit summary
-        if: steps.check.outputs.has_new == 'true'
-        id: summary
-        run: |
-          commit_count=$(git rev-list --count master..upstream/master)
-          {
-            echo "Automated sync of new commits from the upstream Codeberg repository (https://codeberg.org/Freeyourgadget/Gadgetbridge). Review and merge to bring them into master."
-            echo ""
-            echo "## New commits ($commit_count)"
-            echo ""
-            git log --no-merges --pretty='format:- %h %s (%an)' master..upstream/master | head -100
-            if [ "$commit_count" -gt 100 ]; then
-              echo ""
-              echo "_...and $((commit_count - 100)) more, truncated._"
-            fi
-          } > "$RUNNER_TEMP/sync-body.md"
-
-      - name: Ensure a single open sync PR
-        if: steps.check.outputs.has_new == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          existing=$(gh pr list --head sync-upstream --state open --json number --jq '.[0].number // empty')
-          if [ -z "$existing" ]; then
-            gh pr create \
-              --base master \
-              --head sync-upstream \
-              --title "Sync with upstream (Freeyourgadget/Gadgetbridge)" \
-              --body-file "$RUNNER_TEMP/sync-body.md"
-          else
-            gh pr edit "$existing" --body-file "$RUNNER_TEMP/sync-body.md"
-            echo "PR #$existing already open; branch push above already updated it, body refreshed with latest commit summary."
-          fi
+    uses: pschmitt/ci-workflows/.github/workflows/sync-upstream.yaml@main
+    with:
+      upstream-url: https://codeberg.org/Freeyourgadget/Gadgetbridge.git
+      upstream-name: Freeyourgadget/Gadgetbridge
+      upstream-branch: master
+      base-branch: master
+    permissions:
+      contents: write
+      pull-requests: write
