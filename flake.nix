@@ -35,7 +35,7 @@
           buildInputs = with pkgs; [
             jdk21
             android-composition.androidsdk
-            adb-sync
+            better-adb-sync
             scrcpy
           ];
 
