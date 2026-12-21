@@ -673,7 +673,9 @@
     <string name="zetime_signaling_beep_twice">Beep dvaput</string>
     <string name="zetime_signaling_vibrate_beep_once">Vibriraj i dodirni jednom</string>
     <string name="pref_header_auto_export">Automatski izvoz</string>
-    <string name="pref_summary_auto_export_interval">Izvezi svaki %d sat</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Izvezi svaki %d sat</item>
+    </plurals>
     <string name="installation_failed_">Instalacija nije uspjela</string>
     <string name="pairing_unable_to_pair_with">Nije moguće upariti s %1$s (%2$s)</string>
     <string name="pairing_in_progress">Spajanje u tijeku: %1$s (%2$s)</string>
@@ -948,7 +950,9 @@
     <string name="menuitem_mutephone">Bešumno</string>
     <string name="qhybrid_time_shift">vremenski pomak</string>
     <string name="gpx_receiver_activity_title">Gadgetbridge GPX prijemnika</string>
-    <string name="gpx_receiver_files_received">Primljene GPX datoteke:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Primljene GPX datoteke: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_overwrite_some_files">Neke datoteke već postoje. Prepisati\?</string>
     <string name="pref_check_permission_status">Provjerite status dopuštenja</string>
     <string name="cm">cm</string>
@@ -1225,7 +1229,9 @@
     <string name="pref_summary_disable_new_ble_scanning">Označite ovu opciju ako se vaš uređaj ne može pronaći tijekom otkrivanja</string>
     <string name="pref_disable_new_ble_scanning">Onemogući novo BLE skeniranje</string>
     <string name="pref_auto_fetch_limit_fetches">Minimalno vrijeme između dohvaćanja</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Dohvaća svakih %d minuta</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Dohvaća svakih %d minuta</item>
+    </plurals>
     <string name="pref_header_auto_fetch">Automatsko dohvaćanje</string>
     <string name="pref_title_auto_export_interval">Interval izvoza</string>
     <string name="pref_title_auto_export_location">Izvoz lokacije</string>

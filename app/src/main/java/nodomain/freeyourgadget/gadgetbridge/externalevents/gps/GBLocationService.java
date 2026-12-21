@@ -192,7 +192,11 @@ public class GBLocationService extends BroadcastReceiver {
                     .setTicker(context.getString(R.string.notification_gps_title))
                     .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                     .setContentTitle(context.getString(R.string.notification_gps_title))
-                    .setContentText(context.getString(R.string.notification_gps_text, providersByDevice.size()))
+                    .setContentText(context.getResources().getQuantityString(
+                            R.plurals.notification_gps_text,
+                            providersByDevice.size(),
+                            providersByDevice.size()
+                    ))
                     .setContentIntent(pendingIntent)
                     .setSmallIcon(R.drawable.ic_gps_location)
                     .setOngoing(true);

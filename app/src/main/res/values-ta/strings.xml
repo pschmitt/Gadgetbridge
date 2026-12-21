@@ -131,7 +131,9 @@
     <string name="pref_workout_send_gps_summary">தற்போதைய சி.பி.எச் இருப்பிடத்தை ஒரு வொர்க்அவுட்டின் போது இசைக்குழுவுக்கு அனுப்பவும்</string>
     <string name="pref_workout_detection_alert_summary">ஒரு பயிற்சி கண்டறியப்படும்போது அறிவிக்கவும்</string>
     <string name="pref_sleep_mode_smart_enable_title">அறிவுள்ள இயக்கு</string>
-    <string name="pref_summary_auto_export_interval">ஒவ்வொரு %d மணிநேரத்தையும் ஏற்றுமதி செய்யுங்கள்</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">ஒவ்வொரு %d மணிநேரத்தையும் ஏற்றுமதி செய்யுங்கள்</item>
+    </plurals>
     <string name="pref_header_auto_fetch">ஆட்டோ பெறுதல்</string>
     <string name="_unknown_">(தெரியவில்லை)</string>
     <string name="unknown">தெரியவில்லை</string>
@@ -229,7 +231,9 @@
     <string name="backup_restore_exporting_files_i_of_n">கோப்புகளை ஏற்றுமதி செய்தல்… %1$d %2$d</string>
     <string name="backup_restore_do_not_exit">%s செயல்பாடு முடியும் வரை இந்த திரையை திறந்து வைக்கவும்.</string>
     <string name="backup_restore_importing_database">தரவுத்தளத்தை இறக்குமதி செய்தல்…</string>
-    <string name="backup_restore_warning_files">%1$d கோப்புகள் மீட்டமைக்கத் தவறிவிட்டன: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d கோப்புகள் மீட்டமைக்கத் தவறிவிட்டன: \n%2$s</item>
+    </plurals>
     <string name="pref_dnd_follow_phone_title">தொலைபேசி டி.என்.டி அமைப்பைப் பின்தொடரவும்</string>
     <string name="first_start_open_source_title">திறந்த மூல</string>
     <string name="supercars_lights_label">விளக்குகள்</string>
@@ -284,7 +288,9 @@
     <string name="sony_button_mode_ambient_sound_control">சுற்றுப்புற ஒலி கட்டுப்பாடு</string>
     <string name="miscale_weight_unit_metric">மெட்ரிக் (கிலோ)</string>
     <string name="watchface_widget_type_custom">தனிப்பயன் விட்செட்</string>
-    <string name="info_connected_count">%d சாதனங்கள் இணைக்கப்பட்டுள்ளன</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d சாதனங்கள் இணைக்கப்பட்டுள்ளன</item>
+    </plurals>
     <string name="supercars_lights_blinking_label">ஒளிரும்</string>
     <string name="wifi_ssid">Ssid</string>
     <string name="pref_dashboard_widget_goals_chart_title">இலக்குகள் விளக்கப்படம்</string>
@@ -814,7 +820,9 @@
     <string name="portuguese">போர்த்துகீசியம்</string>
     <string name="activity_type_volleyball">கைப்பந்து</string>
     <string name="notification_channel_low_battery_name">குறைந்த பேட்டரி</string>
-    <string name="notification_gps_text">சி.பி.எச் இருப்பிடத்தை %1$d சாதனங்களுக்கு அனுப்புகிறது</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">சி.பி.எச் இருப்பிடத்தை %1$d சாதனங்களுக்கு அனுப்புகிறது</item>
+    </plurals>
     <string name="menuitem_weather">வானிலை</string>
     <string name="menuitem_total_workout">மொத்த பயிற்சி</string>
     <string name="menuitem_workout_shortcuts">ஒர்க்அவுட் குறுக்குவழிகள்</string>
@@ -1413,7 +1421,10 @@
     <string name="prompt_restart_gadgetbridge">நடைமுறைக்கு வர சிபியை மறுதொடக்கம் செய்யுங்கள்.</string>
     <string name="scan_not_scanning">ச்கேன் செய்யவில்லை</string>
     <string name="scan_scanning_all_devices">எல்லா சாதனங்களையும் ச்கேன் செய்கிறது</string>
-    <string name="scan_scanning_single_device">1 சாதனத்தை ச்கேன் செய்கிறது</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">1 சாதனத்தை ச்கேன் செய்கிறது</item>
+        <item quantity="other">%d சாதனங்களை ச்கேன் செய்கிறது</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">சேவையை ச்கேன் செய்யுங்கள்</string>
     <string name="unbind_before_pair_message">இந்த சாதனம் ஏற்கனவே ஆண்ட்ராய்டு அமைப்புகளில் பிணைக்கப்பட்டுள்ளது, இது சில சாதனங்களுக்கு இணைத்தல் தோல்வியுற்றது.\n\n சாதனத்தைச் சேர்ப்பது தோல்வியுற்றால், தயவுசெய்து அதை ஆண்ட்ராய்டு அமைப்புகளில் அகற்றி மீண்டும் முயற்சிக்கவும்.</string>
     <string name="devicesetting_scannable_debounce_summary">ச்கேன் செய்யப்பட்ட பிறகு, சாதனம் ச்கேன் செய்யப்பட்டு குறிப்பிட்ட நேரத்திற்கு புறக்கணிக்கப்படும்</string>
@@ -1432,7 +1443,9 @@
     <string name="pref_dashboard_widget_today_yesterday_data_summary">தற்போதைய நேரம் மற்றும் நள்ளிரவு இடையே நேற்றைய தரவைக் காட்டு</string>
     <string name="inactivity_warnings_minimum_steps_summary">வாசல் நிமிடங்களில் எடுக்க வேண்டிய குறைந்தபட்ச நடவடிக்கைகள்</string>
     <string name="pref_music_management_summary">கடிகாரத்தில் இசையை நிர்வகிக்கவும்</string>
-    <string name="music_delete_multiple_confirm_description">\"%1$d\" பாடல்களை நிச்சயமாக நீக்க விரும்புகிறீர்களா?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">\"%1$d\" பாடல்களை நிச்சயமாக நீக்க விரும்புகிறீர்களா?</item>
+    </plurals>
     <string name="music_all_songs">அனைத்து பாடல்களும்</string>
     <string name="music_error">பிழை ஏற்பட்டது</string>
     <string name="music_multiselect_limit">எட்டப்பட்ட ஒன்றுக்கு மேற்பட்ட உருப்படிகளைத் தேர்ந்தெடுப்பதற்கான வரம்பு</string>
@@ -1555,7 +1568,9 @@
     <string name="zepp_os_watchface_simplicity_data">எளிமை தரவு</string>
     <string name="hr_appname_commute">பயணம்</string>
     <string name="pref_title_middle_button_function_double">நடுத்தர பொத்தான் இரட்டை</string>
-    <string name="sports_activity_confirm_delete_description">%d செயல்பாடுகளை நீக்க விரும்புகிறீர்களா?</string>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">%d செயல்பாடுகளை நீக்க விரும்புகிறீர்களா?</item>
+    </plurals>
     <string name="activity_summaries_all_devices">அனைத்து சாதனங்களும்</string>
     <string name="breaststroke">மார்பக ச்ட்ரோக்</string>
     <string name="freestyle">விடுதலைபாணி</string>
@@ -1919,7 +1934,9 @@
     <string name="pref_title_pebble_forceuntested">சோதிக்கப்படாத அம்சங்களை இயக்கவும்</string>
     <string name="pref_summary_pebble_enable_bgjs">இயக்கப்பட்டால், வானிலை, பேட்டரி செய்தி போன்றவற்றைக் காட்ட வாட்ச்ஃபேச்களை அனுமதிக்கிறது.</string>
     <string name="pref_title_expose_hr">3 வது தரப்பு நிகழ்நேர மனிதவள அணுகல்</string>
-    <string name="pref_summary_calendar_lookahead">காலண்டர் நிகழ்வுகளின் %1s நாட்கள் வரை ஒத்திசைக்கவும்</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">காலண்டர் நிகழ்வுகளின் %1s நாட்கள் வரை ஒத்திசைக்கவும்</item>
+    </plurals>
     <string name="pref_title_device_internet_access">இணைய அணுகலை அனுமதிக்கவும்</string>
     <string name="pref_summary_sync_calendar">துண்டிக்கப்பட்டாலும் கூட, காலண்டர் விழிப்பூட்டல்களை இயக்குகிறது</string>
     <string name="pref_summary_huami_force_new_protocol">ஃபார்ம்வேர் மேம்படுத்தலுக்குப் பிறகு உங்கள் சாதனம் இனி இணைக்கப்படாவிட்டால் இயக்கவும்</string>
@@ -2318,7 +2335,9 @@
     <string name="pref_camera_remote_summary">தொலைபேசியின் கேமராவைத் தூண்டுவதற்கு வாட்சை அனுமதிக்கிறது</string>
     <string name="pref_morning_updates_summary">தினமும் காலையில் புதுப்பிப்புகளைக் காண்பி</string>
     <string name="pref_auto_fetch_limit_fetches">பெறுதல்களுக்கு இடையில் குறைந்தபட்ச நேரம்</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">ஒவ்வொரு %d நிமிடங்களையும் பெறுகிறது</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">ஒவ்வொரு %d நிமிடங்களையும் பெறுகிறது</item>
+    </plurals>
     <string name="pref_disable_new_ble_scanning">புதிய பி.எல்.இ ச்கேனிங்கை முடக்கு</string>
     <string name="pref_summary_disable_new_ble_scanning">கண்டுபிடிப்பின் போது உங்கள் சாதனத்தைக் கண்டுபிடிக்க முடியாவிட்டால் இந்த விருப்பத்தை சரிபார்க்கவும்</string>
     <string name="not_connected">இணைக்கப்படவில்லை</string>
@@ -2628,7 +2647,9 @@
     <string name="pref_title_upper_button_function_double">மேல் பொத்தானை இரட்டை</string>
     <string name="prefs_button_double_press_action_selection_title">நிகழ்வு 2 நடவடிக்கை</string>
     <string name="pref_qhybrid_title_widget_draw_circles">விட்செட் வட்டங்களை வரையவும்</string>
-    <string name="gpx_receiver_files_received">Gpx கோப்பு (கள்) பெறப்பட்டது:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Gpx கோப்பு (கள்) பெறப்பட்டது: %1$d</item>
+    </plurals>
     <string name="permission_request">%1$s ஆனது ஆண்ட்ராய்டு இலிருந்து உங்கள் சாதனத்திற்கு செய்திகளையும் பிற தரவையும் அனுப்ப உங்களை அனுமதிக்கிறது. இதைச் செய்ய, அந்தத் தரவை அணுக இசைவு தேவை, அது இல்லாமல், அது சரியாகச் செயல்படாமல் போகலாம். \n\nஅந்த அனுமதிகளைக் கோரும் சில Android உரையாடல்கள் உங்களுக்கு இப்போது வழங்கப்படும். \n\nதொடர, \"%2$s\" என்பதைத் தட்டவும்.</string>
     <string name="permission_notification_listener">உங்கள் மொபைலின் திரை முடக்கப்பட்டிருக்கும் போது, உங்கள் வாட்ச்சில் அறிவிப்புகளைக் காட்ட, %1$sக்கு அறிவிப்புகளுக்கான அணுகல் தேவை. \n\n\"%2$s\" என்பதைத் தட்டி \"%1$s\" என்பதைத் தட்டி, \"அறிவிப்பு அணுகலை இசைவு\" என்பதை இயக்கி, %1$sக்குத் திரும்ப \"பின்\" என்பதைத் தட்டவும்.</string>
     <string name="permission_notification_policy_access">உங்கள் மொபைலின் திரை முடக்கத்தில் இருக்கும் போது, %1$s க்கு தொந்தரவு செய்ய வேண்டாம் அமைப்புகளுக்கான அணுகல் தேவை. \n\n\"%2$s\" என்பதைத் தட்டி, \"%1$s\" என்பதைத் தட்டி, \"தொந்தரவு செய்ய இசைவு\" என்பதை இயக்கி, %1$sக்குத் திரும்ப \"பின்\" என்பதைத் தட்டவும்.</string>
@@ -2675,7 +2696,9 @@
     <string name="activity_filter_individual_items">தனித்தனியாக தேர்ந்தெடுக்கப்பட்ட உருப்படிகள்</string>
     <string name="no">இல்லை</string>
     <string name="sports_activity_quick_filter_last_month">முந்தைய மாதம்</string>
-    <string name="sports_activity_confirm_delete_title">%d செயல்பாடுகளை நீக்கு</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">%d செயல்பாடுகளை நீக்கு</item>
+    </plurals>
     <string name="fossil_hr_unavailable_unauthed">அங்கீகரிக்கப்படாத பயன்முறையில் கிடைக்கவில்லை</string>
     <string name="prefs_ambient_volume_left">சுற்றுப்புற அளவு உள்ளது</string>
     <string name="prefs_active_noise_cancelling_level_low">குறைந்த</string>
@@ -2800,7 +2823,9 @@
     <string name="loyalty_cards_sync_summary">அட்டைகளை கடிகாரத்துடன் ஒத்திசைக்க தட்டவும்</string>
     <string name="loyalty_cards_catima">கேடிமா</string>
     <string name="loyalty_cards_catima_permissions_title">அனுமதிகள் இல்லை</string>
-    <string name="loyalty_cards_syncing">%d விசுவாச அட்டைகளை சாதனத்துடன் ஒத்திசைத்தல்</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">%d விசுவாச அட்டைகளை சாதனத்துடன் ஒத்திசைத்தல்</item>
+    </plurals>
     <string name="withings_calibration_text_hours">மணிநேர கையை 12 உடன் சீரமைக்க கீழே உள்ள டயலைப் பயன்படுத்தவும்.</string>
     <string name="withings_calibration_text_minutes">இப்போது டயலைப் பயன்படுத்தி நிமிட கையை 12 உடன் சீரமைக்கவும்.</string>
     <string name="error_invalid_menu_structure">தவறான பட்டியல் அமைப்பு சாதொபொகு</string>
@@ -2977,7 +3002,6 @@
     <string name="pref_summary_fossil_hr_navigation_instructions">ஆன்-வாட்ச் வழிசெலுத்தல் பயன்பாட்டு நடத்தை உள்ளமைக்கவும்</string>
     <string name="pref_force_connection_type_title">இணைப்பு வகை</string>
     <string name="pref_force_connection_type_ble">ஊடலை லே</string>
-    <string name="scan_scanning_multiple_devices">%d சாதனங்களை ச்கேன் செய்கிறது</string>
     <string name="prefs_summary_gatt_client_allow_gatt_interactions">கட்டளைகளை படிக்க/எழுதவும் இணைக்கவும் BLE சிறப்பியல்பு அனுப்ப அனுமதிக்கவும்</string>
     <string name="prefs_summary_gatt_client_device_state_updates">நோக்கங்கள் வழியாக BLE இணைப்பு நிலை மாற்றங்களைப் பெறுங்கள்</string>
     <string name="gpx_receiver_overwrite_some_files">சில கோப்பு (கள்) ஏற்கனவே உள்ளன. மேலெழுதவா?</string>
@@ -3462,7 +3486,9 @@
     <string name="notifications_app_icon_upload_to_device">சாதனத்தில் பதிவேற்றவும்</string>
     <string name="notifications_app_icon_nothing_selected">பதிவேற்ற குறைந்தபட்சம் ஒரு பயன்பாட்டைத் தேர்ந்தெடுக்கவும்</string>
     <string name="notifications_app_icon_uploading">சின்னங்கள் பின்னணியில் பதிவேற்றப்படும். இந்தச் செயல்பாட்டை நீங்கள் மூடலாம்</string>
-    <string name="notifications_app_icon_uploading_confirm_description">%1$d பயன்பாட்டு சின்னங்களை பதிவேற்ற விரும்புகிறீர்களா?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">%1$d பயன்பாட்டு சின்னங்களை பதிவேற்ற விரும்புகிறீர்களா?</item>
+    </plurals>
     <string name="pref_notifications_app_icon_upload_title">அறிவிப்பு பயன்பாட்டு சின்னங்களை பதிவேற்றவும்</string>
     <string name="pref_notifications_app_icon_upload_summary">சாதனத்தில் அறிவிப்பு பயன்பாட்டு சின்னங்களை பதிவேற்றவும்</string>
     <string name="pref_huawei_activity_reminders">செயல்பாட்டு நினைவூட்டல்கள்</string>

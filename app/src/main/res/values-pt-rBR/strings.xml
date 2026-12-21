@@ -374,7 +374,9 @@
     <string name="pref_title_auto_export_enabled">Exportação automática habilitada</string>
     <string name="pref_title_auto_export_location">Localização da exportação</string>
     <string name="pref_title_auto_export_interval">Intervalo de exportação</string>
-    <string name="pref_summary_auto_export_interval">Exportar a cada %d hora(s)</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Exportar a cada %d hora(s)</item>
+    </plurals>
     <string name="discovery_connected_devices_hint">Deixe o dispositivo detectável. Os dispositivos atualmente conectados provavelmente não serão detectados. Ative a localização (p. ex. GPS). Desative o Privacy Guard do Gadgetbridge, pois ele pode travar e reiniciar o telefone. Se nenhum dispositivo for encontrado após alguns minutos, tente novamente após reiniciar o seu dispositivo móvel.</string>
     <string name="prefs_title_heartrate_measurement_interval">Medição diária de frequência cardíaca</string>
     <string name="interval_one_minute">a cada minuto</string>
@@ -507,7 +509,9 @@
     <string name="pref_auto_fetch">Coletar automaticamente os dados de atividade</string>
     <string name="pref_auto_fetch_summary">A coleta acontece ao bloquear a tela. Só funciona se um mecanismo de bloqueio estiver definido!</string>
     <string name="pref_auto_fetch_limit_fetches">Tempo mínimo entre coletas</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Coleta a cada %d minutos</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Coleta a cada %d minutos</item>
+    </plurals>
     <string name="russian">Russo</string>
     <string name="prefs_screen_orientation">Orientação da tela</string>
     <string name="horizontal">Horizontal</string>
@@ -1186,7 +1190,9 @@
     <string name="minutes_mi">min/mi</string>
     <string name="mi_h">mi/h</string>
     <string name="ft">ft</string>
-    <string name="gpx_receiver_files_received">Arquivo(s) GPX recebido:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Arquivo(s) GPX recebido: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_activity_title">Receptor GPX Gadgetbridge</string>
     <string name="menuitem_flashlight">Lanterna</string>
     <string name="menuitem_events">Eventos</string>
@@ -1876,7 +1882,9 @@
     <string name="device_unsupported">SEM SUPORTE</string>
     <string name="pref_media_volumeup">Aumentar Volume</string>
     <string name="pref_force_options">Forçar opções</string>
-    <string name="info_connected_count">%d dispositivos conectados</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d dispositivos conectados</item>
+    </plurals>
     <string name="description">Descrição</string>
     <string name="loyalty_cards_sync_options">Opções de Sincronização</string>
     <string name="pref_title_fossil_hr_nav_foreground">Venha para o primeiro plano</string>
@@ -2126,7 +2134,9 @@
     <string name="menuitem_stress_segmented">Estresse (segmentado)</string>
     <string name="menuitem_stress_breakdown">Estresse (colapso)</string>
     <string name="backup_restore_exporting">Exportando para zip…</string>
-    <string name="backup_restore_warning_files">%1$d arquivos não puderam ser restaurados: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d arquivos não puderam ser restaurados: \n%2$s</item>
+    </plurals>
     <string name="number_selected_items">%1d selecionado</string>
     <string name="backup_restore_importing_files_i_of_n">Importando arquivos... %1$d de %2$d</string>
     <string name="inactivity_warnings_minimum_steps_summary">Quantidade mínima de passos que precisam ser dados durante os minutos de limite</string>
@@ -2242,7 +2252,9 @@
     <string name="pref_title_screen_on_on_notifications_timeout">Tempo de exibição da notificação</string>
     <string name="pref_summary_screen_on_on_notifications_timeout">Atraso de %s antes de desligar o visor após uma notificação</string>
     <string name="pref_title_calendar_lookahead">Número de dias pela frente</string>
-    <string name="pref_summary_calendar_lookahead">Sincronizar até %1s dias de eventos do calendário</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Sincronizar até %1s dias de eventos do calendário</item>
+    </plurals>
     <string name="pref_summary_overwrite_settings_on_connection">Ao conectar-se à pulseira, substitua todas as configurações nela.</string>
     <string name="pref_title_stable_connection">Conexão estável</string>
     <string name="pref_watch_face">Mostrador do relógio</string>
@@ -2731,7 +2743,9 @@
     <string name="notification_channel_full_battery_name">Bateria cheia</string>
     <string name="notification_channel_gps">Rastreamento por GPS</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="notification_gps_text">Enviando localização GPS para %1$d dispositivos</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Enviando localização GPS para %1$d dispositivos</item>
+    </plurals>
     <string name="devicetype_generic_thermal_printer">Impressora térmica</string>
     <string name="devicetype_generic_headphones">Fones de ouvido</string>
     <string name="devicetype_generic_heart_rate_sensor">Sensor de frequência cardíaca</string>
@@ -3049,8 +3063,12 @@
     <string name="activity_detail_share_json_details">Compartilhar detalhes JSON</string>
     <string name="dev_tools">Ferramentas de desenvolvimento</string>
     <string name="prefs_events_forwarding_broadcast_package">Pacote de transmissão</string>
-    <string name="sports_activity_confirm_delete_title">Excluir %d atividades</string>
-    <string name="sports_activity_confirm_delete_description">Tem certeza de que deseja excluir %d atividades?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Excluir %d atividades</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Tem certeza de que deseja excluir %d atividades?</item>
+    </plurals>
     <string name="swim_style_butterfly">Borboleta</string>
     <string name="swim_style_drill">Broca</string>
     <string name="swim_style_mixed">Misto</string>
@@ -3344,7 +3362,9 @@
     <string name="loyalty_cards_sync">Sincronizar</string>
     <string name="loyalty_cards_catima">Catima</string>
     <string name="loyalty_cards">Cartões de fidelidade</string>
-    <string name="loyalty_cards_syncing">Sincronizando %d cartões de fidelidade para o dispositivo</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">Sincronizando %d cartões de fidelidade para o dispositivo</item>
+    </plurals>
     <string name="withings_calibration_text_hours">Use o mostrador abaixo para alinhar o ponteiro das horas à posição 12.</string>
     <string name="withings_calibration_text_minutes">Agora use o mostrador para alinhar o ponteiro dos minutos à posição 12.</string>
     <string name="withings_calibration_text_activity_target">Por fim, alinhe o ponteiro de atividade a 100%. Lembre-se de que esse ponteiro só se move no sentido horário.</string>
@@ -3457,8 +3477,10 @@
     <string name="error_scan_failed">Falha na varredura: %d</string>
     <string name="scan_not_scanning">Sem varredura</string>
     <string name="scan_scanning_all_devices">Varrendo todos os dispositivos</string>
-    <string name="scan_scanning_single_device">Varrendo 1 dispositivo</string>
-    <string name="scan_scanning_multiple_devices">Varrendo %d dispositivos</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Varrendo %1$d dispositivo</item>
+        <item quantity="other">Varrendo %d dispositivos</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">Serviço de varredura</string>
     <string name="pref_wide_area_tap_summary">Reconhecer toques entre as bochechas e as orelhas</string>
     <string name="pref_wide_area_tap_title">Toque de área ampla</string>
@@ -3674,7 +3696,9 @@
     <string name="redmi_buds_5_pro_equalizer_4">4 dB</string>
     <string name="redmi_buds_5_pro_equalizer_5">5 dB</string>
     <string name="redmi_buds_5_pro_equalizer_6">6 dB</string>
-    <string name="music_delete_multiple_confirm_description">Tem certeza de que deseja excluir \"%1$d\" músicas?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Tem certeza de que deseja excluir \"%1$d\" músicas?</item>
+    </plurals>
     <string name="music_multiselect_limit">Limite de seleção de mais de um item atingido</string>
     <string name="garmin_intensity_minutes">Minutos de intensidade</string>
     <string name="about_build_details_copied_to_clipboard">Detalhes da compilação copiados para a área de transferência</string>
@@ -3789,7 +3813,9 @@
     <string name="notifications_app_icon_upload_to_device">Enviar para o dispositivo</string>
     <string name="notifications_app_icon_nothing_selected">Selecione pelo menos um aplicativo para enviar</string>
     <string name="notifications_app_icon_uploading">Os ícones serão enviados em segundo plano. Você pode fechar esta atividade</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Tem certeza de que deseja enviar %1$d ícones de aplicativos?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Tem certeza de que deseja enviar %1$d ícones de aplicativos?</item>
+    </plurals>
     <string name="pref_notifications_app_icon_upload_title">Enviar ícones de aplicativos de notificação</string>
     <string name="pref_notifications_app_icon_upload_summary">Enviar ícones de aplicativos de notificação para o dispositivo</string>
     <string name="ultrahuman_breathing_title">Respiração</string>
@@ -4256,7 +4282,9 @@
     <string name="pref_title_unit_weight">Unidade de peso</string>
     <string name="kind_waypoints">Pontos de passagem</string>
     <string name="kind_segments">Segmentos</string>
-    <string name="waypoint_count">%d pontos de passagem</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d pontos de passagem</item>
+    </plurals>
     <string name="pref_title_qhybrid_top_button_function">Função do botão superior</string>
     <string name="pref_title_qhybrid_middle_button_function">Função do botão do meio</string>
     <string name="pref_title_qhybrid_bottom_button_function">Função do botão inferior</string>
@@ -4544,7 +4572,9 @@
     <string name="metric_garmin_running_lactate_threshold_power">Potência de limiar de lactato na corrida</string>
     <string name="metric_garmin_training_readiness">Prontidão para treino</string>
     <string name="metric_generic_resting_metabolic_rate">Taxa metabólica de repouso</string>
-    <string name="select_at_least_option">Selecione pelo menos %1$d opção</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">Selecione pelo menos %1$d opção</item>
+    </plurals>
     <string name="pref_header_auto_export_fit">Exportar automaticamente trilhas FIT</string>
     <string name="pref_auto_export_fit_summary">Exportar arquivos FIT automaticamente ao sincronizar trilhas de atividade</string>
     <string name="pref_auto_export_fit_all_devices_summary">Exportar trilhas FIT de todos os dispositivos</string>

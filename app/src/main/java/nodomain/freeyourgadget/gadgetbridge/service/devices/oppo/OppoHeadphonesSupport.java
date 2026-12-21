@@ -368,8 +368,8 @@ public class OppoHeadphonesSupport extends AbstractHeadphoneBTBRDeviceSupport {
                 if (values.size() < 2) {
                     queueCommand(getAncConfigModule().encodeReq(AncConfigType.TOUCH_CYCLE_MODES));
                     LOG.warn("ANC cycle must contain at least 2 values. Current selection: {}", values);
-                    final String message = getContext().getString(
-                        nodomain.freeyourgadget.gadgetbridge.R.string.select_at_least_option, 2);
+                    final String message = getContext().getResources().getQuantityString(
+                        nodomain.freeyourgadget.gadgetbridge.R.plurals.select_at_least_option, 2, 2);
                     GB.toast(getContext(), message, Toast.LENGTH_LONG, GB.WARN);
                     return;
                 }

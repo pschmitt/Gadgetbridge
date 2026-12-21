@@ -131,17 +131,20 @@ abstract class AbstractAutoExportSettingsFragment(
         val prefExportInterval = findPreference<Preference>(prefKeyInterval)
         if (prefExportInterval != null) {
             prefExportInterval.setOnPreferenceChangeListener { _: Preference?, autoExportInterval: Any? ->
-                val summary = String.format(
-                    requireContext().applicationContext.getString(R.string.pref_summary_auto_export_interval),
-                    (autoExportInterval as String?)!!.toInt()
+                val interval = (autoExportInterval as String?)!!.toInt()
+                val summary = requireContext().applicationContext.resources.getQuantityString(
+                    R.plurals.pref_summary_auto_export_interval,
+                    interval,
+                    interval
                 )
                 prefExportInterval.setSummary(summary)
                 scheduleNextExecutionDelayed()
                 true
             }
             val autoExportInterval = gbPrefs.getInt(prefKeyInterval, 0)
-            val summary = String.format(
-                requireContext().applicationContext.getString(R.string.pref_summary_auto_export_interval),
+            val summary = requireContext().applicationContext.resources.getQuantityString(
+                R.plurals.pref_summary_auto_export_interval,
+                autoExportInterval,
                 autoExportInterval
             )
             prefExportInterval.setSummary(summary)

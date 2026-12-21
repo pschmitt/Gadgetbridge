@@ -41,17 +41,20 @@ class AutomationsSettingsActivity : AbstractSettingsActivityV2() {
                 val prefAutoFetchInterval = findPreference<Preference>(GBPrefs.PREF_AUTO_FETCH_INTERVAL_LIMIT)
                 if (prefAutoFetchInterval != null) {
                     prefAutoFetchInterval.setOnPreferenceChangeListener { preference: Preference?, autoFetchInterval: Any? ->
-                        val summary = String.format(
-                            requireContext().applicationContext.getString(R.string.pref_auto_fetch_limit_fetches_summary),
-                            (autoFetchInterval as String?)!!.toInt()
+                        val interval = (autoFetchInterval as String?)!!.toInt()
+                        val summary = requireContext().applicationContext.resources.getQuantityString(
+                            R.plurals.pref_auto_fetch_limit_fetches_summary,
+                            interval,
+                            interval
                         )
                         preference!!.setSummary(summary)
                         true
                     }
 
                     val autoFetchInterval = GBApplication.getPrefs().getInt(GBPrefs.PREF_AUTO_FETCH_INTERVAL_LIMIT, 0)
-                    val summary = String.format(
-                        requireContext().applicationContext.getString(R.string.pref_auto_fetch_limit_fetches_summary),
+                    val summary = requireContext().applicationContext.resources.getQuantityString(
+                        R.plurals.pref_auto_fetch_limit_fetches_summary,
+                        autoFetchInterval,
                         autoFetchInterval
                     )
                     prefAutoFetchInterval.setSummary(summary)

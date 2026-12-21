@@ -3,4 +3,5 @@
     <!-- Ignore missing and extra translations - they are fetched by weblate -->
     <issue id="ExtraTranslation" severity="ignore" />
     <issue id="MissingTranslation" severity="ignore" />
+    <issue id="MissingQuantity" severity="ignore" />
 </lint>

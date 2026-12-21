@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation" tools:language="en">
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation" tools:locale="en-rUS">
     <string name="application_name_generic">Gadgetbridge</string>
     <string name="title_activity_controlcenter_generic">Gadgetbridge</string>
     <string name="about_activity_title_generic">About Gadgetbridge</string>
-    <string name="about_description_generic">Cloudless copylefted libre replacement for closed source Android gadget apps from vendors.</string>
+    <string name="about_description_generic">A cloudless, libre, copyleft replacement for vendors\' closed-source Android gadget apps.</string>
     <string name="gadgetbridge_running_generic">Gadgetbridge running</string>
 
     <string name="application_name_banglejs_main">Bangle.js Gadgetbridge</string>
@@ -21,13 +21,13 @@
     <string name="application_name_main_nightly">Gadgetbridge (Nightly)</string>
     <string name="title_activity_controlcenter_main_nightly">Gadgetbridge Nightly</string>
     <string name="about_activity_title_main_nightly">About Gadgetbridge Nightly</string>
-    <string name="about_description_main_nightly">Cloudless copylefted libre replacement for closed source Android gadget apps from vendors. Nightly releases of Gadgetbridge. It cannot be installed if you already have either the Gadgetbridge or the Pebble app installed, due to a conflict in the Pebble provider.</string>
+    <string name="about_description_main_nightly">A cloudless, libre, copyleft replacement for vendors\' closed-source Android gadget apps. Nightly releases of Gadgetbridge. It cannot be installed if you already have either the Gadgetbridge or the Pebble app installed, due to a conflict in the Pebble provider.</string>
     <string name="gadgetbridge_running_main_nightly">Nightly GB running</string>
 
     <string name="application_name_main_nopebble">Gadgetbridge (Nightly, No Pebble provider)</string>
-    <string name="title_activity_controlcenter_main_nopebble">Gadgetbridge Nightly No Pebble </string>
+    <string name="title_activity_controlcenter_main_nopebble">Gadgetbridge Nightly No Pebble</string>
     <string name="about_activity_title_main_nopebble">About Gadgetbridge Nightly No Pebble</string>
-    <string name="about_description_main_nopebble">Cloudless copylefted libre replacement for closed source Android gadget apps from vendors. Nightly releases of Gadgetbridge. This version has the Pebble provider renamed to prevent conflicts, so some Pebble related integrations will not work, but it can be installed alongside existing Gadgetbridge installation.</string>
+    <string name="about_description_main_nopebble">A cloudless, libre, copyleft replacement for vendors\' closed-source Android gadget apps. Nightly releases of Gadgetbridge. This version has the Pebble provider renamed to prevent conflicts, so some Pebble-related integrations will not work, but it can be installed alongside existing Gadgetbridge installation.</string>
     <string name="gadgetbridge_running_main_nopebble">Nightly NoPebble GB running</string>
 
     <string name="action_settings">Settings</string>
@@ -112,7 +112,7 @@
     <!-- Strings related to Debug Activity -->
     <string name="title_activity_debug">Debug</string>
     <string name="debugactivity_really_factoryreset_title">Really factory reset?</string>
-    <string name="debugactivity_really_factoryreset">Doing a factory reset will delete all data from the connected device (if supported). Xiaomi/Huami devices also change Bluetooth MAC address, so they appear as a new devices to Gadgetbridge.</string>
+    <string name="debugactivity_really_factoryreset">Doing a factory reset will delete all data from the connected device (if supported). Xiaomi/Huami devices also change Bluetooth MAC address, so they appear as new devices to Gadgetbridge.</string>
     <string name="debugactivity_confirm_remove_device_preferences_title">Remove device preferences?</string>
     <string name="debugactivity_confirm_remove_device_preferences">This will reset the device preferences for this device. Are you sure?</string>
     <!-- Strings related to AppManager -->
@@ -192,16 +192,16 @@
 \n
 \nPROCEED AT YOUR OWN RISK!</string>
     <string name="fw_multi_upgrade_notice">You are about to install the %1$s and %2$s firmware, instead of the ones currently on your Mi Band.</string>
-    <string name="fw_upgrade_notice_huawei">You are about to upload the %1$s firmware on your %2$s.\n\nYour current firmware is %3$s\n\nYour device will reboot after uploading.\n\nPROCEED AT YOUR OWN RISK!</string>
+    <string name="fw_upgrade_notice_huawei">You are about to upload the %1$s firmware to your %2$s.\n\nYour current firmware is %3$s\n\nYour device will reboot after uploading.\n\nPROCEED AT YOUR OWN RISK!</string>
     <string name="miband_firmware_known">This firmware has been tested and is known to be compatible with Gadgetbridge.</string>
     <string name="miband_firmware_unknown_warning">This firmware is untested and may not be compatible with Gadgetbridge.\n\nYou are DISCOURAGED from flashing it!</string>
     <string name="miband_firmware_suggest_whitelist">If you still want to proceed and things continue to work properly afterward, please tell the Gadgetbridge developers to whitelist the %s firmware version.</string>
     <!-- Strings related to the FwAppInstaller opener activity -->
     <string name="open_fw_installer_info_text">The Firmware/Watchface/App/File Installer allows you to upload/install supported files (firmware, watchfaces, applications, GPS, resources, fonts…) to the device. See some more information on the website: https://gadgetbridge.org/internals/features/installer/</string>
     <string name="open_fw_installer_warning_title">Warning</string>
-    <string name="open_fw_installer_warning_text">This feature has the potential to brick your device. That said, this has never happened to any of the developers through flashing, but remember that you are doing this at your own risk.</string>
+    <string name="open_fw_installer_warning_text">This feature could brick your device. Use it at your own risk. None of the developers have experienced this when flashing, but the risk remains.</string>
     <string name="open_fw_installer_getting_files_title">Getting the firmware/app file</string>
-    <string name="open_fw_installer_getting_files_text">Since we may not distribute the firmware files, you will have to get the files yourself. This means that you will need to search for the files in apk files, online, in forums, on Amazfitwatchfaces (for Miband/Amazfit devices) and so on.</string>
+    <string name="open_fw_installer_getting_files_text">Since we may not distribute firmware files, you will need to obtain them yourself. For example, look inside APK files, online forums, or on Amazfitwatchfaces (for Mi Band/Amazfit devices).</string>
     <string name="open_fw_installer_pick_file">Select file</string>
     <string name="open_fw_installer_info_text_title">File Installer</string>
     <string name="open_source_licenses">Licenses</string>
@@ -257,14 +257,14 @@
     <string name="pref_title_general_autoreconnect">Reconnect automatically</string>
     <string name="pref_title_mb_intents">Broadcast Media Button Intents Directly</string>
     <string name="pref_summary_mb_intents">Enable if device media control is not working for certain applications</string>
-    <string name="pref_title_audio_player">Preferred Audioplayer</string>
+    <string name="pref_title_audio_player">Preferred Audio Player</string>
     <string name="pref_title_nagivation_apps">Navigation apps</string>
     <string name="pref_title_allow_unsupported_devices">Allow unsupported devices</string>
     <string name="pref_summary_navigation_allow_unsupported_devices">Send navigation instructions as notifications to devices that do not support navigation</string>
     <string name="pref_title_navigation_right_hand_driving">Right-hand traffic</string>
     <string name="pref_description_navigation_right_hand_driving">Controls which navigation icon is shown for roundabouts.</string>
     <string name="pref_title_navigation_symbols">Show arrows</string>
-    <string name="pref_description_navigation_symbols">Add a unicode arrow for the next maneuver to the notification title. Disable if the gadget shows empty boxes instead.</string>
+    <string name="pref_description_navigation_symbols">Add a Unicode arrow for the next maneuver to the notification title. Disable if the gadget shows empty boxes instead.</string>
     <string name="pref_title_navigation_continuous_updates">Send continuous updates</string>
     <string name="pref_description_navigation_continuous_updates">If enabled, updates are sent continuously to the gadget. If disabled, updates are sent at each turn.</string>
     <string name="pref_title_navigation_update_rate">Update rate for continuous mode (in milliseconds)</string>
@@ -334,7 +334,7 @@
     <string name="pref_title_notification_delay_calls">Call notification delay</string>
     <string name="pref_summary_notification_delay_calls">Delay before sending incoming call notifications to the device, in seconds.</string>
     <string name="pref_title_notification_wake_on_open">Auto wake and unlock</string>
-    <string name="pref_summary_notification_wake_on_open">Wake and unlock the Android device when the gadget sends a OPEN response back. Needs to be in a trusted state.</string>
+    <string name="pref_summary_notification_wake_on_open">Wake and unlock the Android device when the gadget sends an OPEN response. Needs to be in a trusted state.</string>
     <string name="pref_summary_receive_calls_watch">Perform and receive calls directly on the watch</string>
     <string name="phone_calls">Phone calls</string>
     <string name="bluetooth_calls">Bluetooth calls</string>
@@ -343,13 +343,13 @@
     <string name="pref_display_caller_title">Show contact information</string>
     <string name="pref_display_caller_summary">Display phone number or name for incoming calls</string>
     <string name="pref_pair_bluetooth_calls_title">Pair for Bluetooth calls</string>
-    <string name="pref_pair_bluetooth_calls_summary">Click here to start the pairing process</string>
+    <string name="pref_pair_bluetooth_calls_summary">Tap here to start the pairing process</string>
     <string name="pref_pair_bluetooth_calls_help_title">How to receive Bluetooth calls</string>
-    <string name="pref_pair_bluetooth_calls_help_summary">In order to receive Bluetooth calls, you need to pair your phone with a second instance of the watch.</string>
+    <string name="pref_pair_bluetooth_calls_help_summary">To receive Bluetooth calls, pair your phone with the watch\'s second Bluetooth connection.</string>
     <string name="pref_pair_bluetooth_calls_help_1">1. Tap the button below to start the pairing process.</string>
-    <string name="pref_pair_bluetooth_calls_help_2">2. Go to your phone\'s Bluetooth settings, and pair with the new device that will show up (similar name to your current watch, but with a suffix, e.g. \"Amazfit GTR 4 - AFC8\".</string>
+    <string name="pref_pair_bluetooth_calls_help_2">2. Go to your phone\'s Bluetooth settings, and pair with the new device that will show up (similar name to your current watch, but with a suffix, e.g. \"Amazfit GTR 4 - AFC8\").</string>
     <string name="pref_pair_bluetooth_calls_help_3">3. Enable the \"Bluetooth calls\" setting below.</string>
-    <string name="pref_pair_bluetooth_calls_help_warning">WARNING: If you enable Bluetooth calls without pairing with the second instance, call notifications might not work as expected.</string>
+    <string name="pref_pair_bluetooth_calls_help_warning">WARNING: If you enable Bluetooth calls without pairing the second Bluetooth connection, call notifications might not work as expected.</string>
     <string name="pref_title_support_voip_calls">Enable VoIP app calls</string>
     <string name="pref_title_ping_tone">Ping tone</string>
     <string name="pref_title_notifications_sms">SMS</string>
@@ -365,7 +365,7 @@
     <string name="pref_title_notifications_ignore_work_profile">Ignore work profile notifications</string>
     <string name="pref_summary_notifications_ignore_work_profile">Do not send notifications from apps in the work profile to the watch</string>
     <string name="pref_title_notifications_ignore_other_users">Ignore other user profiles</string>
-    <string name="pref_summary_notifications_ignore_other_users">Do not send notifications from other user profiles the watch</string>
+    <string name="pref_summary_notifications_ignore_other_users">Do not send notifications from other user profiles to the watch</string>
     <string name="pref_title_notification_prefer_long_text">Prefer long notification text</string>
     <string name="pref_summary_notification_prefer_long_text">If available, send the long notification text to the device</string>
     <string name="pref_title_notification_cache_while_disconnected">Cache while out of range</string>
@@ -390,15 +390,15 @@
     <string name="pref_title_banglejs_phone_gps_network_only">Only use network to determine location</string>
     <string name="pref_summary_banglejs_phone_gps_network_only">Use only the network provider to determine the location. This reduces the power consumption at the cost of accuracy. A reconnection is needed.</string>
     <string name="pref_title_banglejs_phone_gps_update_interval">GPS data update interval</string>
-    <string name="pref_summary_banglejs_phone_gps_update_interval">The interval for how often the GPS position is being updated, in ms</string>
+    <string name="pref_summary_banglejs_phone_gps_update_interval">How often the GPS position is updated, in milliseconds</string>
     <string name="pref_title_banglejs_webview_url">App loader URL</string>
-    <string name="pref_summary_banglejs_webview_url">If you want a custom app loader put your https://…/android.html URL here. Otherwise, leave blank for https://banglejs.com/apps</string>
+    <string name="pref_summary_banglejs_webview_url">If you want to use a custom app loader, enter its URL here. Otherwise, leave this blank to use https://banglejs.com/apps.</string>
     <string name="url_stable">Stable</string>
     <string name="url_development">Development</string>
     <string name="pref_title_rtl">Right-To-Left</string>
-    <string name="pref_summary_rtl">Enable this if your device can not show right-to-left languages</string>
+    <string name="pref_summary_rtl">Enable this if your device cannot display right-to-left languages</string>
     <string name="pref_rtl_max_line_length">Right-To-Left Max Line Length</string>
-    <string name="pref_rtl_max_line_length_summary">Lengthens or shortens the lines Right-To-Left text is separated into</string>
+    <string name="pref_rtl_max_line_length_summary">Adjust how many characters of right-to-left text appear on each line</string>
     <string name="always">Always</string>
     <string name="when_screen_off">When screen is off</string>
     <string name="never">Never</string>
@@ -438,7 +438,7 @@
     <string name="pref_title_pebble_sync_misfit">Sync Misfit</string>
     <string name="pref_title_pebble_sync_morpheuz">Sync Morpheuz</string>
     <string name="pref_title_enable_outgoing_call">Support outgoing calls</string>
-    <string name="pref_summary_enable_outgoing_call">Disabling this will also stop the Pebble 2/LE to vibrate on outgoing calls</string>
+    <string name="pref_summary_enable_outgoing_call">Disabling this will also stop the Pebble 2/LE from vibrating on outgoing calls</string>
     <string name="pref_title_enable_pebblekit">Allow 3rd party Android App access</string>
     <string name="pref_summary_enable_pebblekit">Enable experimental support for Android apps using PebbleKit</string>
     <string name="pref_header_pebble_timeline">Pebble timeline</string>
@@ -447,8 +447,8 @@
     <string name="pref_title_enable_calendar_sync">Sync calendar</string>
     <string name="pref_summary_enable_calendar_sync">Send calendar events to the timeline</string>
     <string name="pref_time_sync">Automatic time sync</string>
-    <string name="pref_title_custom_deviceicon">Show device specific notification icon</string>
-    <string name="pref_summary_custom_deviceicon">Show a device specific Android notification icon instead the Gadgetbridge icon when connected</string>
+    <string name="pref_title_custom_deviceicon">Show device-specific notification icon</string>
+    <string name="pref_summary_custom_deviceicon">Show a device-specific Android notification icon instead of the Gadgetbridge icon when connected</string>
     <string name="pref_title_preview_message_in_title">Show a preview of the message in the title</string>
     <string name="pref_summary_preview_message_in_title">Shows a preview of the message in the title of a notification as allowed by the device</string>
     <string name="pref_title_casio_alert_calendar">Alert for calendar notifications</string>
@@ -481,7 +481,10 @@
     <string name="casio_location_indicator_use_current">Use current location</string>
     <string name="casio_location_indicator_import_gpx">Import GPX</string>
     <string name="casio_location_indicator_export_gpx">Export GPX</string>
-    <string name="casio_location_indicator_imported">Imported %1$d waypoints</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="one">Imported %1$d waypoint</item>
+        <item quantity="other">Imported %1$d waypoints</item>
+    </plurals>
     <string name="casio_location_indicator_import_no_waypoints">No waypoints found in file</string>
     <string name="casio_location_indicator_import_failed">Could not import GPX file</string>
     <string name="casio_location_indicator_exported">GPX exported</string>
@@ -534,10 +537,10 @@
     <string name="pref_title_location_latitude">Latitude</string>
     <string name="pref_title_location_longitude">Longitude</string>
     <string name="pref_title_location_keep_uptodate">Keep location updated</string>
-    <string name="pref_summary_location_keep_uptodate">Try to get the current location at runtime, use the stored location as fallback</string>
+    <string name="pref_summary_location_keep_uptodate">Try to get the current location at runtime; use the stored location as a fallback.</string>
     <string name="toast_enable_networklocationprovider">Please enable network location</string>
     <string name="location_permission_required">Location permission is required for this feature. To allow updates while Gadgetbridge is running in the background, open Permissions > Location on the next screen and select \"Allow all the time\".</string>
-    <string name="toast_aqurired_networklocation">location acquired</string>
+    <string name="toast_aqurired_networklocation">Location acquired</string>
     <string name="pref_title_pebble_forceprotocol">Force notification protocol</string>
     <string name="pref_summary_pebble_forceprotocol">This option forces using the latest notification protocol depending on the firmware version. KNOW WHAT YOU ARE DOING!</string>
     <string name="pref_title_pebble_forceuntested">Enable untested features</string>
@@ -548,7 +551,7 @@
     <string name="pref_summary_pebble_mtu_limit">If your Pebble 2/Pebble LE does not work as expected, try this setting to limit the MTU (valid range 20 – 512)</string>
     <string name="pref_title_pebble_enable_applogs">Enable watch app logging</string>
     <string name="pref_title_pebble_gatt_clientonly">GATT client only</string>
-    <string name="pref_summary_pebble_gatt_clientonly">This is for Pebble 2 only and experimental, try this if you have connectivity problems</string>
+    <string name="pref_summary_pebble_gatt_clientonly">This feature is experimental and for Pebble 2 only. Try it if you have connectivity problems.</string>
     <string name="pref_summary_pebble_enable_applogs">Will cause logs from watch apps to be logged by Gadgetbridge (requires reconnect)</string>
     <string name="pref_title_pebble_always_ack_pebblekit">Prematurely ACK PebbleKit</string>
     <string name="pref_summary_pebble_always_ack_pebblekit">Will cause messages that are sent to external 3rd party apps to be acknowledged always and immediately</string>
@@ -564,7 +567,10 @@
     <string name="pref_title_allow_high_mtu">Allow high MTU</string>
     <string name="pref_summary_allow_high_mtu">Increases transfer speed, but might not work on some Android devices.</string>
     <string name="pref_title_calendar_lookahead">Number of days ahead</string>
-    <string name="pref_summary_calendar_lookahead">Sync up to %1s days of calendar events</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="one">Sync up to %1$d day of calendar events</item>
+        <item quantity="other">Sync up to %1$d days of calendar events</item>
+    </plurals>
     <string name="pref_title_overwrite_settings_on_connection">Overwrite settings on connection</string>
     <string name="pref_summary_overwrite_settings_on_connection">When connecting to the band, overwrite all the settings on it.</string>
     <string name="pref_title_device_internet_access">Allow Internet Access</string>
@@ -585,9 +591,9 @@
     <string name="pref_title_calendar_sync_declined">Sync declined events</string>
     <string name="pref_summary_calendar_sync_focus_time">Calendar events that are tagged as \"Focus Time\" will be synced to the device</string>
     <string name="pref_title_calendar_sync_focus_time">Sync focus time events</string>
-    <string name="pref_summary_calendar_sync_all_day">Calendar events that are marked as  \"All Day\" will be synced to the device</string>
+    <string name="pref_summary_calendar_sync_all_day">Calendar events that are marked as \"All Day\" will be synced to the device</string>
     <string name="pref_title_calendar_sync_all_day">Sync all day events</string>
-    <string name="pref_summary_calendar_sync_working_location">Calendar events that are special \"Working Locations\" will be synced to the device</string>
+    <string name="pref_summary_calendar_sync_working_location">Calendar events marked as \"Working Locations\" will be synced to the device</string>
     <string name="pref_title_calendar_sync_working_location">Sync working location events</string>
     <string name="pref_summary_calendar_sync_event_reminders">Event reminder notifications will be synced to the device</string>
     <string name="pref_title_calendar_sync_event_reminders">Sync event reminders</string>
@@ -600,7 +606,7 @@
     <string name="pref_title_huami_force_new_protocol">New Auth Protocol</string>
     <string name="pref_summary_huami_force_new_protocol">Enable if your device no longer connects after a firmware upgrade</string>
     <string name="pref_title_stable_connection">Stable Connection</string>
-    <string name="pref_watch_face">Watch face</string>
+    <string name="pref_watch_face">Watchface</string>
     <string name="pref_device_version">Device version</string>
     <!-- HPlus Preferences -->
     <string name="pref_title_unit_system">Units</string>
@@ -621,7 +627,7 @@
     <string name="pref_title_notifications_and_calls_repeat_on_call">Repeat call notification</string>
     <string name="prefs_notifications_and_calls_continious_ring">Notification during phone ring</string>
     <string name="pref_notifications_and_calls_enable_misscall">Notify for missed call</string>
-    <string name="pref_summary_notifications_and_calls_enable_misscall">Repeats on every minute</string>
+    <string name="pref_summary_notifications_and_calls_enable_misscall">Repeats once per minute</string>
     <string name="pref_title_notifications_and_calls_repeat_on_misscall">Repeat for X minutes</string>
     <string name="pref_header_notifications_and_calls_callhandling">Call Handling</string>
     <string name="prefs_notifications_and_calls_reject">Button ignore/reject call</string>
@@ -652,9 +658,9 @@
     <string name="power_mode_watch">Only watch</string>
     <!-- Femometer Preferences -->
     <string name="femometer_measurement_mode_title">Measurement mode</string>
-    <string name="femometer_measurement_mode_quick">Quick Mode (30s)</string>
-    <string name="femometer_measurement_mode_normal">Normal Mode (60s – 90s)</string>
-    <string name="femometer_measurement_mode_precise">Precise Mode (3min)</string>
+    <string name="femometer_measurement_mode_quick">Quick Mode (30 s)</string>
+    <string name="femometer_measurement_mode_normal">Normal Mode (60–90 s)</string>
+    <string name="femometer_measurement_mode_precise">Precise Mode (3 min)</string>
     <!-- Makibes HR3 Preferences -->
     <string name="preferences_makibes_hr3_settings">Makibes HR3 settings</string>
     <!-- ID115 Preferences -->
@@ -670,12 +676,12 @@
     <string name="zetime_analog_mode_hands">Only hands</string>
     <string name="zetime_analog_mode_handsandsteps">Hands and steps</string>
     <string name="zetime_activity_tracking">Activity tracking</string>
-    <string name="zetime_activity_tracking_summary">Switching the activity tracking on, will count your steps and so on.</string>
+    <string name="zetime_activity_tracking_summary">Enabling activity tracking counts your steps and other activity.</string>
     <string name="zetime_handmove_display">Hand movement</string>
     <string name="zetime_handmove_display_summary">Rotate your wrist to activate or deactivate the display.</string>
     <string name="zetime_calories_type">Calories type</string>
-    <string name="zetime_calories_type_active">Only active burnt calories</string>
-    <string name="zetime_calories_type_all">Active and inactive burnt calories</string>
+    <string name="zetime_calories_type_active">Only active burned calories</string>
+    <string name="zetime_calories_type_all">Active and inactive burned calories</string>
     <string name="zetime_date_format">Date format</string>
     <string name="zetime_date_format_1">YY/MM/DD</string>
     <string name="zetime_date_format_2">DD/MM/YY</string>
@@ -706,11 +712,11 @@
     <string name="title_activity_device_specific_settings">Device specific settings</string>
     <string name="pref_title_authkey">Auth Key</string>
     <string name="title_gpx_track_name">Track name</string>
-    <string name="pref_summary_authkey">Change the auth key to a common key on all your Android devices from which you would like to connect from. The previous default key for all devices is 0123456789@ABCDE</string>
-    <string name="pref_explanation_authkey">Some devices require a special pairing key for the very first initialization of the device. Tap here for more details on the website.</string>
+    <string name="pref_summary_authkey">Set the same common auth key on every Android device you want to connect from. The previous default key for all devices is 0123456789@ABCDE</string>
+    <string name="pref_explanation_authkey">Some devices require a special pairing key when they are initialized for the first time. Tap here for more details on the website.</string>
     <string name="pref_explanation_authkey_new_protocol">If you get \"Update the app to latest version\" message on the band, make sure to check the \"New Auth Protocol\" above. Tap here for more details on the website.</string>
     <string name="pref_title_xiaomi_device_id">Device ID</string>
-    <string name="pref_summary_xiaomi_device_id">Identifier of the phone as it was registered with the watch when it was paired with the vendor app. Required in addition to the auth key by watches that run Wear OS.</string>
+    <string name="pref_summary_xiaomi_device_id">Identifier for the phone registered with the watch when it was paired with the vendor app. Watches running Wear OS require this in addition to the auth key.</string>
     <string name="prefs_hr_alarm_activity">Heart rate alarm during sports activity</string>
     <string name="prefs_hr_alarm_low">Low limit</string>
     <string name="prefs_hr_alarm_high">High limit</string>
@@ -754,13 +760,13 @@
     <string name="pref_workout_send_gps_title">Send GPS during workout</string>
     <string name="pref_workout_send_gps_summary">Send the current GPS location to the band during a workout</string>
     <string name="pref_workout_send_gps_timeout_title">Send GPS timeout</string>
-    <string name="pref_workout_send_gps_timeout_summary">Stop sending GPS when device does not send workout is open (milliseconds)</string>
+    <string name="pref_workout_send_gps_timeout_summary">Stop sending GPS if the device does not report an active workout for this long (milliseconds)</string>
     <string name="pref_workout_keep_screen_on_title">Keep screen on during a workout</string>
     <string name="pref_workout_keep_screen_on_summary">The screen will stay on during a workout, and brightness will be adjusted to continuously display real-time workout data</string>
     <string name="pref_workout_detection_title">Workout Detection</string>
     <string name="pref_workout_detection_summary">Detect workout automatically</string>
     <string name="pref_workout_detection_categories_title">Workout Categories</string>
-    <string name="pref_workout_detection_categories_summary">Workouts categories to detect automatically</string>
+    <string name="pref_workout_detection_categories_summary">Workout categories to detect automatically</string>
     <string name="pref_workout_auto_pause_title">Auto pause</string>
     <string name="pref_workout_auto_pause_summary">Pause a workout while you are not moving</string>
     <string name="pref_workout_auto_end_title">Auto end</string>
@@ -773,7 +779,7 @@
     <string name="pref_workout_detection_ask_first">Ask me first</string>
     <string name="pref_workout_detection_ask_first_summary">Require on-watch confirmation when detecting this workout</string>
     <string name="pref_workout_detection_time">Active minutes before detection</string>
-    <string name="pref_workout_detection_time_summary">The amount of minutes the workout must be ongoing before detecting it</string>
+    <string name="pref_workout_detection_time_summary">The number of minutes the workout must be ongoing before detecting it</string>
     <string name="pref_sleep_mode_title">Sleep Mode</string>
     <string name="pref_sleep_mode_sleep_screen_title">Sleep Screen</string>
     <string name="pref_sleep_mode_sleep_screen_summary">Show the Sleep Screen when waking the screen during sleep mode, to reduce distractions</string>
@@ -787,7 +793,10 @@
     <string name="pref_title_auto_export_enabled">Auto export enabled</string>
     <string name="pref_title_auto_export_location">Export location</string>
     <string name="pref_title_auto_export_interval">Export interval</string>
-    <string name="pref_summary_auto_export_interval">Export every %d hour</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="one">Export every %1$d hour</item>
+        <item quantity="other">Export every %1$d hours</item>
+    </plurals>
     <!-- GPX Auto export -->
     <string name="pref_auto_export_gpx_summary">Automatically export GPX files when syncing activity tracks</string>
     <string name="pref_export_directory">Export directory</string>
@@ -802,9 +811,12 @@
     <!-- Auto fetch activity preferences -->
     <string name="pref_header_auto_fetch">Auto fetch</string>
     <string name="pref_auto_fetch">Auto fetch activity data</string>
-    <string name="pref_auto_fetch_summary">Fetch happens upon screen unlock. Only works if a lock mechanism is set!</string>
+    <string name="pref_auto_fetch_summary">Fetch activity data when you unlock the screen. Requires a screen lock.</string>
     <string name="pref_auto_fetch_limit_fetches">Minimum time between fetches</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Fetches every %d minutes</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="one">Fetches every %1$d minute</item>
+        <item quantity="other">Fetches every %1$d minutes</item>
+    </plurals>
     <!-- developer/debug preferences-->
     <string name="device_stress_test_category" translatable="false">DANGEROUS Stress Test</string>
     <string name="device_stress_test_connect_count_summary" translatable="false">DeviceCommunicationService executes additional DeviceSupport.connect() calls</string>
@@ -867,7 +879,7 @@
     <string name="choose_device">Choose a device</string>
     <string name="no_supported_devices_found">No supported devices found</string>
     <string name="pairing_creating_bond_with">Creating bond with %1$s (%2$s)</string>
-    <string name="pairing_bonding_under_way">Please allow bonding process a few moments to complete.</string>
+    <string name="pairing_bonding_under_way">Please allow a few moments for the bonding process to complete.</string>
     <string name="pairing_unable_to_pair_with">Unable to pair with %1$s (%2$s)</string>
     <string name="pairing_in_progress">Bonding in progress: %1$s (%2$s)</string>
     <string name="pairing_already_bonded">Already bonded with %1$s (%2$s), connecting…</string>
@@ -895,7 +907,7 @@
     <string name="discovery_entered_invalid_authkey">The secret auth key you entered is invalid! Long press on the device to edit.</string>
     <string name="discovery_note">Note:</string>
     <string name="title_activity_even_realities_g1_pairing">Even G1 Pairing</string>
-    <string name="pairing_even_realities_g1_select_next_lens">%1$s lens selected for pairing. Multiple candidates for the %2$s lens found. Please select the %2$s lens from the list below.</string>
+    <string name="pairing_even_realities_g1_select_next_lens">%1$s lens selected for pairing. Multiple candidates for the %2$s lens were found. Please select the %2$s lens from the list below.</string>
     <string name="pairing_even_realities_g1_working">Pairing with %1s…</string>
     <string name="pairing_even_realities_g1_final_connect">Setting up devices, please wait…</string>
     <string name="pairing_even_realities_g1_find_both_fail">Failed to find both the right and left lens. Please scan again.</string>
@@ -908,14 +920,14 @@
     <string name="title_activity_sleepmonitor">Sleep monitor</string>
     <string name="pref_write_logfiles">Write log files</string>
     <string name="pref_restart_logging_title">Initialize logging</string>
-    <string name="pref_restart_logging_summary">Click here to try to initialize the logging file</string>
+    <string name="pref_restart_logging_summary">Tap here to try to initialize the logging file</string>
     <string name="pref_cache_weather">Cache weather information</string>
     <string name="pref_experimental_settings_title">Experimental settings</string>
     <string name="pref_experimental_settings_summary">Experimental settings might be unstable or not work as expected. Proceed at your own risk.</string>
     <string name="pref_experimental_metrics_title">Generic metric calculations</string>
     <string name="pref_experimental_metrics_summary">Use generic metric samples for calculations such as training load and calories when available.</string>
     <string name="pref_cache_weather_summary">Weather information will be cached across application restarts.</string>
-    <string name="pref_write_logfiles_not_available">File logging initialization failed, writing log files is currently not available. Restart the application to attempt to initialize the log files again.</string>
+    <string name="pref_write_logfiles_not_available">File logging initialization failed, so writing log files is currently unavailable. Restart the app to try initializing the log files again.</string>
     <string name="initializing">Initializing</string>
     <string name="busy_task_fetch_activity_data">Fetching activity data</string>
     <string name="busy_task_fetch_glucose_data">Fetching glucose data</string>
@@ -1095,12 +1107,12 @@
     <string name="alarm_add">Add alarm</string>
     <string name="alarm_max_slots_reached">Maximum number of alarms reached</string>
     <string name="alarm_show_unused">Show unused alarms</string>
-    <string name="user_feedback_miband_set_alarms_failed">There was an error setting the alarms, please try again.</string>
+    <string name="user_feedback_miband_set_alarms_failed">There was an error setting the alarms. Please try again.</string>
     <string name="user_feedback_miband_set_alarms_ok">Alarms sent to device.</string>
     <string name="user_feedback_set_settings_ok">Settings sent to device.</string>
     <string name="chart_no_data_synchronize">No data. Synchronize device?</string>
     <string name="chart_no_active_data">No activities detected.</string>
-    <string name="chart_get_active_and_synchronize">Do some activity and synchronize device.</string>
+    <string name="chart_get_active_and_synchronize">Do some activity and synchronize the device.</string>
     <string name="user_feedback_miband_activity_data_transfer">About to transfer %1$s of data starting from %2$s</string>
     <string name="miband_prefs_fitness_goal">Daily step target</string>
     <string name="prefs_heartrate_alert_experimental_title">Heart rate alert (experimental)</string>
@@ -1127,8 +1139,8 @@
     <string name="pbw_install_handler_unable_to_install">Unable to install the given file: %1$s</string>
     <string name="pbw_install_handler_hw_revision_mismatch">Unable to install the given firmware: It doesn\'t match your Pebble\'s hardware revision.</string>
     <string name="installer_activity_wait_while_determining_status">Please wait while determining the installation status…</string>
-    <string name="notif_battery_low_title">Gadget battery Low!</string>
-    <string name="notif_battery_full_title">Gadget battery Full!</string>
+    <string name="notif_battery_low_title">Gadget battery low!</string>
+    <string name="notif_battery_full_title">Gadget battery full!</string>
     <string name="notif_battery_low_percent">%1$s battery left: %2$s%%</string>
     <string name="notif_battery_low_bigtext_last_charge_time">Last charge: %s \n</string>
     <string name="notif_battery_low_bigtext_number_of_charges">Number of charges: %s</string>
@@ -1206,9 +1218,9 @@
     <string name="updatefirmwareoperation_update_complete">Firmware installation complete</string>
     <string name="updatefirmwareoperation_update_complete_rebooting">Firmware installation complete, rebooting device…</string>
     <string name="updatefirmwareoperation_write_failed">Firmware flashing failed</string>
-    <string name="gpx_route_upload_failed">Gpx route upload failed</string>
-    <string name="gpx_route_upload_complete">Gpx route upload complete</string>
-    <string name="gpx_route_upload_in_progress">Uploading gpx route</string>
+    <string name="gpx_route_upload_failed">GPX route upload failed</string>
+    <string name="gpx_route_upload_complete">GPX route upload complete</string>
+    <string name="gpx_route_upload_in_progress">Uploading GPX route</string>
     <string name="map_upload_failed">Map upload failed</string>
     <string name="map_upload_complete">Map upload complete</string>
     <string name="map_upload_in_progress">Uploading map</string>
@@ -1216,7 +1228,7 @@
     <string name="music_upload_complete">Music upload complete</string>
     <string name="music_upload_in_progress">Uploading music</string>
     <string name="upload_music">Upload music</string>
-    <string name="updatefirmwareoperation_failed_low_mtu">Current MTU of %1$d is too low, please enable high MTU in the device settings and disconnect/re-connect the device.</string>
+    <string name="updatefirmwareoperation_failed_low_mtu">The current MTU (%1$d) is too low. Enable high MTU in the device settings, then disconnect and reconnect the device.</string>
     <string name="chart_steps">Steps</string>
     <string name="calories">Calories</string>
     <string name="respiratoryrate">Respiratory Rate</string>
@@ -1238,7 +1250,7 @@
     <string name="hr_average">Average</string>
     <string name="active_calories_short">Active</string>
     <string name="active_calories_goal">Active goal</string>
-    <string name="total_calories_burnt">Total burnt</string>
+    <string name="total_calories_burnt">Total burned</string>
     <string name="blood_pressure">Blood Pressure</string>
     <string name="blood_pressure_systolic">Systolic</string>
     <string name="blood_pressure_diastolic">Diastolic</string>
@@ -1390,7 +1402,7 @@
     <string name="mi2_prefs_button_actions">Button actions</string>
     <string name="mi2_prefs_button_actions_summary">Specify button press actions</string>
     <string name="mi2_prefs_button_press_count">Button press count</string>
-    <string name="mi2_prefs_button_press_count_summary">Number of button presses to trigger an Event 1. Subsequent same amount of presses create Event 2 and so on.</string>
+    <string name="mi2_prefs_button_press_count_summary">Number of button presses required to trigger Event 1. Repeat that many presses to trigger Event 2, and so on.</string>
     <string name="mi2_prefs_button_press_broadcast">Broadcast message to send</string>
     <string name="mi2_prefs_button_press_broadcast_summary">Broadcast message sent with the event. Parameter \"button_id\" is added automatically to each message.</string>
     <string name="mi2_prefs_button_press_broadcast_default_value" translatable="false">nodomain.freeyourgadget.gadgetbridge.ButtonPressed</string>
@@ -1455,7 +1467,7 @@
     <string name="mi5_prefs_workout_activity_types">Workout Activity Types</string>
     <string name="mi5_prefs_workout_activity_types_summary">Choose the activity types to display on the workouts screen</string>
     <string name="pref_title_force_white_color_scheme">Force black on white color scheme</string>
-    <string name="pref_summary_force_white_color_scheme">Useful if you your watch has dark hands</string>
+    <string name="pref_summary_force_white_color_scheme">Useful if your watch has dark hands</string>
     <string name="lefun_prefs_hydration_reminder_title">Hydration reminder</string>
     <string name="lefun_prefs_hydration_reminder_summary">The band will vibrate to remind you to drink water</string>
     <string name="lefun_prefs_hydration_reminder_interval_title">Hydration reminder interval (in minutes)</string>
@@ -1523,7 +1535,7 @@
     <string name="stratos4pro_pref_light_keepalive_summary">Re-send every %1$d s</string>
     <string name="stratos4pro_pref_brightness_schedule_title">Scheduled brightness</string>
     <string name="stratos4pro_pref_brightness_schedule_summary">The phone sets the highest level at the first time and the lowest at the second, once each. A time missed while disconnected is sent on reconnect.</string>
-    <string name="stratos4pro_brightness_schedule_inexact">Allow Gadgetbridge under Android settings, Alarms &amp; reminders, or brightness changes can be up to an hour late</string>
+    <string name="stratos4pro_brightness_schedule_inexact">Allow Gadgetbridge under Android Settings &gt; Alarms &amp; reminders to avoid brightness changes being delayed by up to an hour.</string>
     <string name="stratos4pro_pref_brightness_max_at">Highest brightness at</string>
     <string name="stratos4pro_pref_brightness_min_at">Lowest brightness at</string>
     <string name="stratos4pro_route_exists">This route is already on the watch</string>
@@ -1638,14 +1650,14 @@
     <string name="activity_prefs_chart_min_session_length">Minimal activity length (minutes)</string>
     <string name="authenticating">Authenticating</string>
     <string name="authentication_required">Authentication required</string>
-    <string name="authentication_failed_check_key">Authentication failed, please check auth key</string>
+    <string name="authentication_failed_check_key">Authentication failed. Please check the auth key.</string>
     <string name="authentication_failed_negotiation">Authentication key negotiation failed</string>
     <string name="click_here_for_more_information">Click here for more information.</string>
     <string name="authentication_expired">Authentication expired</string>
     <string name="expiration_notifications_title">Expiration notification</string>
     <string name="auth_expiration_notifications_summary">Display a notification when authentication is expired.</string>
     <string name="garmin_oauth_expired_description">Authentication for %1$s has expired, some functions may not work. Click here for more information.</string>
-    <string name="garmin_auth_expired_activity_description">The authentication token for \'%1$s\' has expired, so some functions (such as weather and AGPS updates) may stop working until it is re-authenticated with the official Garmin Connect app.\n\nAs a workaround, Gadgetbridge can send fake authentication responses to the watch instead. Do not enable this if you plan to use the official Garmin Connect app or connect the watch to the internet, as you may need to factory reset the watch afterwards to authenticate again.</string>
+    <string name="garmin_auth_expired_activity_description">The authentication token for \'%1$s\' has expired, so some functions (such as weather and AGPS updates) may stop working until it is re-authenticated with the official Garmin Connect app.\n\nAs a workaround, Gadgetbridge can send fake authentication responses to the watch instead. Do not enable this if you plan to use the official Garmin Connect app or connect the watch to the internet, as you may need to factory reset the watch afterward to authenticate again.</string>
     <string name="dont_show_again">Don\'t show again</string>
     <string name="activity_prefs_sleep_duration_minutes">Preferred sleep duration in minutes</string>
     <string name="device_hw">Hardware revision: %1$s</string>
@@ -1659,21 +1671,21 @@
     <string name="charts_legend_heartrate_average">Heart rate average</string>
     <string name="charts_legend_stress_average">Stress average</string>
     <string name="charts_legend_spo2_average">Blood oxygen average</string>
-    <string name="activity_prefs_calories_burnt">Daily target: calories burnt</string>
+    <string name="activity_prefs_calories_burnt">Daily target: calories burned</string>
     <string name="activity_prefs_distance_meters">Daily target: distance in meters</string>
     <string name="activity_prefs_activetime_minutes">Daily target: active time in minutes</string>
     <string name="activity_prefs_goal_standing_hours">Daily target: standing hours</string>
     <string name="activity_prefs_goal_standing_time_minutes">Daily target: standing time in minutes</string>
     <string name="activity_prefs_goal_fat_burn_time_minutes">Daily target: fat burn time in minutes</string>
     <string name="activity_prefs_goal_hydration_ml">Daily target: water intake in milliliters</string>
-    <string name="activity_prefs_goal_active_calories_burnt">Daily target: active calories burnt</string>
+    <string name="activity_prefs_goal_active_calories_burnt">Daily target: active calories burned</string>
     <string name="active_time">Active time</string>
     <string name="standing_time">Standing time</string>
     <string name="pref_title_pebble_health_store_raw">Store raw record in the database</string>
     <string name="pref_summary_pebble_health_store_raw">Stores the data \"as is\", increasing the database usage to allow for later interpretation.</string>
     <string name="action_db_management">Data management</string>
     <string name="title_activity_db_management">Data management</string>
-    <string name="activity_db_management_import_export_explanation">The export/import operations use the following path (see below) to a directory on your device. This directory is accessible to other Android apps and your computer. Do note, that this directory and all containing files are deleted if you uninstall Gadgetbridge. The data includes:\n Export_preference - global settings\n Export_preference_MAC - device specific settings\n Gadgetbridge - device and activity database\n Gadgetbridge_date - database exported on a date\n *.gpx - GPS recordings\n *.log - log files\nExpect to find your exported files (or place the files you want to import) there:</string>
+    <string name="activity_db_management_import_export_explanation">The export/import operations use the following path (see below) to a directory on your device. This directory is accessible to other Android apps and your computer. Do note that this directory and all containing files are deleted if you uninstall Gadgetbridge. The data includes:\n Export_preference - global settings\n Export_preference_MAC - device specific settings\n Gadgetbridge - device and activity database\n Gadgetbridge_date - database exported on a date\n *.gpx - GPS recordings\n *.log - log files\nExpect to find your exported files (or place the files you want to import) there:</string>
     <string name="dbmanagementactivvity_cannot_access_export_path">Cannot access export path. Please contact the developers.</string>
     <string name="dbmanagementactivity_exported_to">Exported to: %1$s</string>
     <string name="dbmanagementactivity_error_exporting_db">Error exporting DB: %1$s</string>
@@ -1701,9 +1713,9 @@
     <string name="dbmanagementactivity_overwrite">Overwrite</string>
     <string name="zip_backup_restore_continue">Continue</string>
     <string name="activity_db_management_autoexport_scheduled_yes">AutoExport has (originally) been scheduled for %1$s</string>
-    <string name="activity_db_management_autoexport_scheduled_no">AutoExport has not been not scheduled.</string>
-    <string name="activity_db_management_autoexport_location">Location could not be understood. Likely an issue of newer Android permission system. Most likely, autoexport is not working now.</string>
-    <string name="auto_export_invalid_location">Invalid export location: %s</string>
+    <string name="activity_db_management_autoexport_scheduled_no">AutoExport has not been scheduled.</string>
+    <string name="activity_db_management_autoexport_location">Could not determine the export location. This may be due to Android\'s permission system, and AutoExport may not work.</string>
+    <string name="auto_export_invalid_location">Invalid export location: %1$s</string>
     <string name="activity_DB_ExportButton">Export Data</string>
     <string name="activity_DB_import_button">Import Data</string>
     <string name="activity_DB_test_export_button">Run AutoExport Now</string>
@@ -1791,9 +1803,9 @@
     <string name="discovery_requirements_permissions_text">Gadgetbridge needs the location and Bluetooth permissions to discover devices.</string>
     <string name="discovery_requirements_enable_bluetooth">Enable Bluetooth</string>
     <string name="discovery_requirements_bluetooth_settings">Bluetooth settings</string>
-    <string name="discovery_successfully_bonded">Bound to %1$s.</string>
+    <string name="discovery_successfully_bonded">Bonded to %1$s.</string>
     <string name="discovery_pair_title">Pair with %1$s?</string>
-    <string name="discovery_pair_question">Select Pair to pair your devices. If this fails, try again without pairing.</string>
+    <string name="discovery_pair_question">Select Pair to pair with the device. If pairing fails, try again without pairing.</string>
     <string name="copy_to_clipboard">Copy</string>
     <string name="discovery_yes_pair">Pair</string>
     <string name="discovery_dont_pair">Don\'t Pair</string>
@@ -1950,7 +1962,7 @@
     <string name="activity_type_snowboarding">Snowboarding</string>
     <string name="activity_type_riding">Horseback Riding</string>
     <string name="activity_type_hockey">Hockey</string>
-    <string name="activity_type_icehockey">Icehockey</string>
+    <string name="activity_type_icehockey">Ice Hockey</string>
     <string name="activity_type_iceskating">Ice Skating</string>
     <string name="activity_type_golf">Golfing</string>
     <string name="activity_type_other">Other</string>
@@ -2173,8 +2185,8 @@
     <string name="training_acute_load">Acute Load</string>
     <string name="training_chronic_load">Chronic Load</string>
     <string name="training_optimal_load">Optimal Load</string>
-    <string name="this_week_total">This week total</string>
-    <string name="last_week_total">Last week total</string>
+    <string name="this_week_total">Total this week</string>
+    <string name="last_week_total">Total last week</string>
     <string name="low">Low</string>
     <string name="medium_amount">Medium</string>
     <string name="optimal">Optimal</string>
@@ -2182,7 +2194,10 @@
     <string name="very_high">Very High</string>
     <string name="training_daily_load">Daily Load</string>
     <string name="bpm_value_unit">%1$d bpm</string>
-    <string name="seconds_value_unit">%1$d seconds</string>
+    <plurals name="seconds_value_unit">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
     <string name="glucose_value_mg_dl">%1$d mg/dL</string>
     <string name="steps_distance_unit">%1$,.2f km</string>
     <string name="body_energy_gained">Gained</string>
@@ -2200,7 +2215,7 @@
     <string name="activity_type_biking">Biking</string>
     <string name="activity_type_treadmill">Treadmill</string>
     <string name="activity_type_exercise">Exercise</string>
-    <string name="activity_error_no_app_for_gpx">To view activity trace, install app which can handle GPX files.</string>
+    <string name="activity_error_no_app_for_gpx">To view the activity trace, install an app that can handle GPX files.</string>
     <string name="activity_error_no_app_for_png">To share this screenshot, install an app which can handle image files.</string>
     <string name="activity_error_share_failed">Sharing file failed.</string>
     <string name="select_all">Select all</string>
@@ -2828,7 +2843,10 @@
     <string name="notification_channel_full_battery_name">Full battery</string>
     <string name="notification_channel_gps">GPS tracking</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="notification_gps_text">Sending GPS location to %1$d devices</string>
+    <plurals name="notification_gps_text">
+        <item quantity="one">Sending GPS location to %1$d device</item>
+        <item quantity="other">Sending GPS location to %1$d devices</item>
+    </plurals>
     <string name="devicetype_amazfit_gts" translatable="false">Amazfit GTS</string>
     <string name="devicetype_amazfit_vergel" translatable="false">Amazfit Verge Lite</string>
     <string name="devicetype_anko_43721177" translatable="false">Anko Smartband LED Watch (K: 43721177 | T: 72466568)</string>
@@ -2871,7 +2889,10 @@
     <string name="vo2max_any_sport">Any sport</string>
     <string name="generic_watch_measured_metrics">Metrics</string>
     <string name="generic_metric_select_metric">Metric</string>
-    <string name="number_of_generic_metrics">%1$d metrics</string>
+    <plurals name="number_of_generic_metrics">
+        <item quantity="one">%1$d metric</item>
+        <item quantity="other">%1$d metrics</item>
+    </plurals>
     <string name="generic_metric_samples">Samples</string>
     <string name="generic_metric_chart_label_with_unit">%1$s (%2$s)</string>
     <string name="metric_garmin_endurance_score">Endurance Score</string>
@@ -2936,7 +2957,7 @@
     <string name="menuitem_readiness">Readiness</string>
     <string name="menuitem_body_composition">Body composition</string>
     <string name="menuitem_workout_shortcuts">Workout shortcuts</string>
-    <string name="menuitem_apps_shortcuts">Apps shortcuts</string>
+    <string name="menuitem_apps_shortcuts">App shortcuts</string>
     <string name="menuitem_map">Map</string>
     <string name="menuitem_heart_rate_push">Heart Rate Push</string>
     <string name="menuitem_audio_control">Audio Control</string>
@@ -3076,7 +3097,7 @@
     <string name="pref_summary_contextual_arabic">Enable this to support contextual Arabic</string>
     <string name="preferences_rtl_settings">Right To Left Support</string>
     <string name="share_log">Share log</string>
-    <string name="share_log_warning">Please keep in mind Gadgetbridge logs files that may contain lots of personal info, including but not limited to health data, unique identifiers (such as a device\'s MAC address), music preferences, etc. Consider editing the file and removing this info before sending the file to a public issue report.</string>
+    <string name="share_log_warning">Please keep in mind that Gadgetbridge log files may contain personal information, including health data, unique identifiers (such as a device\'s MAC address), and music preferences. Consider editing the file to remove this information before attaching it to a public issue report.</string>
     <string name="warning">Warning!</string>
     <string name="note">Note</string>
     <string name="no_data">No data</string>
@@ -3124,7 +3145,7 @@
     <string name="weather_condition_mist">mist</string>
     <string name="weather_condition_smoke">smoke</string>
     <string name="weather_condition_haze">haze</string>
-    <string name="weather_condition_sandcase_dust_whirls">sandcase dust whirls</string>
+    <string name="weather_condition_sandcase_dust_whirls">sand/dust whirls</string>
     <string name="weather_condition_fog">fog</string>
     <string name="weather_condition_sand">sand</string>
     <string name="weather_condition_dust">dust</string>
@@ -3147,7 +3168,7 @@
     <string name="weather_condition_moderate_breeze">moderate breeze</string>
     <string name="weather_condition_fresh_breeze">fresh breeze</string>
     <string name="weather_condition_strong_breeze">strong breeze</string>
-    <string name="weather_condition_high_windcase_near_gale">high windcase near gale</string>
+    <string name="weather_condition_high_windcase_near_gale">high wind, near gale</string>
     <string name="weather_condition_gale">gale</string>
     <string name="weather_condition_severe_gale">severe gale</string>
     <string name="weather_condition_storm">storm</string>
@@ -3266,16 +3287,19 @@
     <string name="icon_placeholder" translatable="false">Icon</string>
     <string name="watch_not_connected">Watch not connected</string>
     <string name="qhybrid_time_shift">Time shift</string>
-    <string name="qhybrid_second_timezone_offset_relative_to_utc">Second timezone offset relative to UTC</string>
+    <string name="qhybrid_second_timezone_offset_relative_to_utc">Second time zone offset relative to UTC</string>
     <string name="qhybrid_use_activity_hand_as_notification_counter">Use activity hand as notification counter</string>
     <string name="qhybrid_buttons_overwrite_success">Buttons overwritten</string>
     <string name="qhybrid_buttons_overwrite_error">Error overwriting buttons</string>
-    <string name="qhybrid_offset_timezone">Offset timezone by</string>
+    <string name="qhybrid_offset_timezone">Offset the time zone by</string>
     <string name="qhybrid_changes_delay_prompt">Change might take some seconds…</string>
     <string name="qhybrid_offset_time_by">Offset time by</string>
     <string name="kind_waypoints">Waypoints</string>
     <string name="kind_segments">Segments</string>
-    <string name="waypoint_count">%d waypoints</string>
+    <plurals name="waypoint_count">
+        <item quantity="one">%1$d waypoint</item>
+        <item quantity="other">%1$d waypoints</item>
+    </plurals>
     <string name="hr_widget_heart_rate">Heart rate</string>
     <string name="hr_widget_steps">Steps</string>
     <string name="hr_widget_date">Date</string>
@@ -3315,13 +3339,16 @@
     <string name="about_hash">Commit %s</string>
     <string name="gpx_receiver_activity_title">GPX Receiver Gadgetbridge</string>
     <string name="text_receiver_activity_title">Send text to device</string>
-    <string name="gpx_receiver_files_received">GPX file(s) received:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="one">GPX file received: %1$d</item>
+        <item quantity="other">GPX files received: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_overwrite_some_files">Some file(s) already exist. Overwrite?</string>
     <string name="about_core_team_title">Core Team (in order of first code contribution)</string>
     <string name="about_contributors">Contributors</string>
     <string name="about_core_team_members" translatable="false">Andreas Shimokawa\nCarsten Pfeiffer\nDaniele Gobbetti</string>
     <string name="about_additional_device_support">Additional device support</string>
-    <string name="about_additional_contributors" translatable="false">João Paulo Barraca (HPlus)\nVitaly Svyastyn (NO.1 F1)\nSami Alaoui (Teclast H30)\n\"ladbsoft\" (XWatch)\nSebastian Kranz (ZeTime)\nVadim Kaushan (ID115)\n\"maxirnilian\" (Lenovo Watch 9)\n\"ksiwczynski\", \"mkusnierz\", \"mamutcho\" (Lenovo Watch X Plus)\nAndreas Böhler (Casio GB-6900B, Casio GB-5600B, Casio GBX-100)\nJean-François Greffier (Mi Scale 2)\nJohannes Schmitt (BFH-16)\nLukas Schwichtenberg (Makibes HR3)\nDaniel Dakhno (Fossil Q Hybrid, Fossil Hybrid HR)\nGordon Williams (Bangle.js)\nPavel Elagin (JYou Y5)\nTaavi Eomäe (iTag)\nJohannes Krude(Casio GW-B5600)</string>
+    <string name="about_additional_contributors" translatable="false">João Paulo Barraca (HPlus)\nVitaly Svyastyn (NO.1 F1)\nSami Alaoui (Teclast H30)\n\"ladbsoft\" (XWatch)\nSebastian Kranz (ZeTime)\nVadim Kaushan (ID115)\n\"maxirnilian\" (Lenovo Watch 9)\n\"ksiwczynski\", \"mkusnierz\", \"mamutcho\" (Lenovo Watch X Plus)\nAndreas Böhler (Casio GB-6900B, Casio GB-5600B, Casio GBX-100)\nJean-François Greffier (Mi Scale 2)\nJohannes Schmitt (BFH-16)\nLukas Schwichtenberg (Makibes HR3)\nDaniel Dakhno (Fossil Q Hybrid, Fossil Hybrid HR)\nGordon Williams (Bangle.js)\nPavel Elagin (JYou Y5)\nTaavi Eomäe (iTag)\nJohannes Krude (Casio GW-B5600)</string>
     <string name="about_additional_contributions">Many thanks to all unlisted contributors for contributing code, translations, support, ideas, motivation, bug reports, money… ✊</string>
     <string name="about_links">Links</string>
     <string name="permission_request">%1$s allows you to send messages and other data from Android to your device. To do this it requires permission to access that data and without it, it might not function properly.\n\nYou\'ll now be presented with a few Android dialogs requesting those permissions.\n\nPlease tap \"%2$s\" to continue.</string>
@@ -3348,19 +3375,19 @@
     <string name="error_background_service_reason">Starting the background service failed because of an exception - click here for more information.\n\nError:</string>
     <string name="pref_show_changelog">Show changelog on startup</string>
     <string name="pref_show_changelog_summary">Display the changelog since last version after Gadgetbridge is updated</string>
-    <string name="error_exporting_device_preferences">Error exporting device specific preferences</string>
+    <string name="error_exporting_device_preferences">Error exporting device-specific preferences</string>
     <string name="error_setting_alias">Error setting alias: </string>
     <string name="error_retrieving_devices_database">Error retrieving devices from database</string>
     <string name="discover_unsupported_devices">Discover unsupported devices</string>
-    <string name="discover_unsupported_devices_description">Enabling this option will display all discovered Bluetooth devices when scanning. Short tap will copy device name and mac address to clipboard. Long press will launch \"Add test device\" dialog. Can cause potential app freezing issues.</string>
+    <string name="discover_unsupported_devices_description">Enabling this option will display all discovered Bluetooth devices when scanning. A short tap copies the device name and MAC address to the clipboard. A long press opens the \"Add test device\" dialog. Enabling this option may cause the app to freeze.</string>
     <string name="error_location_enabled_mandatory">Location must be turned on to scan for devices</string>
     <string name="sonyswr12_settings_title">Sony SWR12 Settings</string>
     <string name="sonyswr12_settings_low_vibration">Low vibration enabled</string>
     <string name="sonyswr12_settings_low_vibration_summary">Enable low intensity of vibration on wristband</string>
     <string name="sonyswr12_settings_stamina">Power saving mode on</string>
-    <string name="sonyswr12_settings_stamina_summary">Power saving mode turns off periodic auto measuring of heart rate thus increases working time</string>
+    <string name="sonyswr12_settings_stamina_summary">Power saving mode turns off periodic automatic heart rate measurements, thereby extending battery life.</string>
     <string name="sonyswr12_settings_alarm_interval">Smart alarm interval in minutes</string>
-    <string name="sonyswr12_settings_alarm_interval_summary">Smart alarm interval is interval before of installed alarm. In this interval device is trying to detect the lightest phase of sleep to awake user</string>
+    <string name="sonyswr12_settings_alarm_interval_summary">The smart alarm interval is the period before the set alarm time. During this interval, the device tries to detect the lightest phase of sleep to wake you.</string>
     <!-- activity summary labels-->
     <string name="distanceMeters">Distance</string>
     <string name="poolLength">Pool length</string>
@@ -3452,11 +3479,11 @@
     <string name="battery_status_invalid">Invalid</string>
     <string name="battery_status_low">Low</string>
     <string name="battery_status_new">New</string>
-    <string name="battery_status_ok">Ok</string>
+    <string name="battery_status_ok">OK</string>
     <string name="battery_status_unknown">Unknown</string>
-    <string name="body_energy_at_end">Finishing Body Energy</string>
+    <string name="body_energy_at_end">Final Body Energy</string>
     <string name="body_energy_at_start">Initial Body Energy</string>
-    <string name="stamina_at_end">Finishing Stamina</string>
+    <string name="stamina_at_end">Final Stamina</string>
     <string name="stamina_at_start">Initial Stamina</string>
     <string name="stamina_min">Minimum Stamina</string>
     <string name="device">Device</string>
@@ -3535,9 +3562,9 @@
     <string name="impactAvg">Average impact</string>
     <string name="impactMax">Maximum impact</string>
     <string name="swingAngleAvg">Average swing angle</string>
-    <string name="foreFootLandings">Fore foot landings</string>
-    <string name="midFootLandings">Mid foot landings</string>
-    <string name="backFootLandings">Back foot landings</string>
+    <string name="foreFootLandings">Forefoot landings</string>
+    <string name="midFootLandings">Midfoot landings</string>
+    <string name="backFootLandings">Rearfoot landings</string>
     <string name="eversionAngleAvg">Average eversion angle</string>
     <string name="eversionAngleMax">Max eversion angle</string>
     <string name="fmtPaceDistance">Pace %d distance</string>
@@ -3778,8 +3805,14 @@
     <string name="sports_activity_quick_filter_30days">30 days</string>
     <string name="sports_activity_quick_filter_distant_past">Distant past (all workouts)</string>
     <string name="sports_activity_quick_filter_select">Time period</string>
-    <string name="sports_activity_confirm_delete_title">Delete %d activities</string>
-    <string name="sports_activity_confirm_delete_description">Are you sure you want to delete %d activities?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="one">Delete %1$d activity</item>
+        <item quantity="other">Delete %1$d activities</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="one">Are you sure you want to delete %1$d activity?</item>
+        <item quantity="other">Are you sure you want to delete %1$d activities?</item>
+    </plurals>
     <string name="sports_activity_confirm_single_delete_title">Delete activity</string>
     <string name="sports_activity_confirm_single_delete_description">Are you sure you want to delete this activity?</string>
     <string name="workout_export_title">Export workouts</string>
@@ -3870,14 +3903,14 @@
     <string name="prefs_fake_ring_duration">Fake continuous ringing</string>
     <string name="prefs_autoremove_message">Automatically remove SMS notifications</string>
     <string name="fossil_hr_commute_processing">Processing request…</string>
-    <string name="fossil_hr_synced_activity_data">Synchronised activity data</string>
+    <string name="fossil_hr_synced_activity_data">Synchronized activity data</string>
     <string name="fossil_hr_unavailable_unauthed">Not available in unauthenticated mode</string>
     <string name="fossil_hr_auth_failed">Authentication failed, limited functionality</string>
     <string name="qhybrid_title_watchface">Watchface configuration</string>
     <string name="qhybrid_title_apps">Apps</string>
     <string name="qhybrid_title_background_image">Background image</string>
     <string name="qhybrid_title_file_management">File management</string>
-    <string name="qhybrid_title_apps_management">Apps management</string>
+    <string name="qhybrid_title_apps_management">App management</string>
     <string name="qhybrid_title_calibration">Calibration</string>
     <string name="fossil_hr_warning_firmware_too_new">Some functions are disabled because the firmware of the watch is too new</string>
     <string name="pref_title_physical_buttons">Physical buttons</string>
@@ -3918,7 +3951,7 @@
     <string name="appmanager_app_edit">Edit</string>
     <string name="watchface_dialog_widget_cat_generic">Generic</string>
     <string name="watchface_dialog_widget_cat_position">Position</string>
-    <string name="watchface_dialog_widget_cat_2nd_tz_widget">2nd timezone widget</string>
+    <string name="watchface_dialog_widget_cat_2nd_tz_widget">2nd time zone widget</string>
     <string name="watchface_dialog_widget_cat_custom_widget">Custom widget</string>
     <string name="watchface_dialog_widget_type">Type</string>
     <string name="watchface_dialog_widget_x_coordinate">X coordinate (max 240)</string>
@@ -3972,7 +4005,7 @@
     <string name="enable_vibrations_summary">Vibrations for calls, messages, notifications and more</string>
     <string name="enable_notifications_summary">Notifications for calls, messages and more</string>
     <string name="prefs_autoheartrate">Automatic Heart Rate</string>
-    <string name="prefs_autoheartrate_summary">Periodical Heart Rate measurements during the day and also while asleep</string>
+    <string name="prefs_autoheartrate_summary">Periodic heart rate measurements during the day and while asleep</string>
     <string name="prefs_autoheartrate_measurement">Automatic Heart Rate measurements</string>
     <string name="prefs_autoheartrate_sleep">Take measurements during sleep</string>
     <string name="prefs_autoheartrate_interval">Frequency of measurements</string>
@@ -4056,16 +4089,16 @@
     <string name="prefs_ambient_sound">Ambient Sound</string>
     <string name="prefs_customize_ambient_sound_summary">Customize Ambient Sound</string>
     <string name="prefs_ambient_sound_during_call_title">Ambient Sound during call</string>
-    <string name="prefs_ambient_sound_during_call_summary">Hear own voice clearly during calls</string>
+    <string name="prefs_ambient_sound_during_call_summary">Hear your own voice clearly during calls</string>
     <string name="prefs_ambient_mode">Ambient Mode</string>
     <string name="prefs_ambient_settings_title">Ambient Sound Options</string>
-    <string name="prefs_active_noise_cancelling">Active Noise Cancelling</string>
-    <string name="prefs_active_noise_cancelling_light">Light Active Noise Cancelling</string>
-    <string name="prefs_active_noise_cancelling_medium">Medium Active Noise Cancelling</string>
-    <string name="prefs_active_noise_cancelling_adaptive">Adaptive Noise Cancelling</string>
+    <string name="prefs_active_noise_cancelling">Active Noise Canceling</string>
+    <string name="prefs_active_noise_cancelling_light">Light Active Noise Canceling</string>
+    <string name="prefs_active_noise_cancelling_medium">Medium Active Noise Canceling</string>
+    <string name="prefs_active_noise_cancelling_adaptive">Adaptive Noise Canceling</string>
     <string name="prefs_active_noise_cancelling_transparency">Transparency</string>
-    <string name="prefs_active_noise_cancelling_level">Active Noise Cancelling Level</string>
-    <string name="prefs_active_noise_cancelling_effective_level">Active Noise Cancelling Effective Level</string>
+    <string name="prefs_active_noise_cancelling_level">Active Noise Canceling Level</string>
+    <string name="prefs_active_noise_cancelling_effective_level">Active Noise Canceling Effective Level</string>
     <string name="prefs_active_noise_reduction_level">Active noise reduction level</string>
     <string name="prefs_active_noise_cancelling_level_high">High</string>
     <string name="prefs_active_noise_cancelling_level_low">Low</string>
@@ -4077,7 +4110,7 @@
     <string name="prefs_shortcut_action">Shortcut action</string>
     <string name="self_voice">Self voice</string>
     <string name="prefs_media_transport_controls_summary">Transport controls forwarded to the active source through the headphones</string>
-    <string name="prefs_active_noise_cancelling_summary">Block noises of the surroundings</string>
+    <string name="prefs_active_noise_cancelling_summary">Block surrounding noise</string>
     <string name="prefs_busylight_on_call">Busylight on active call</string>
     <string name="prefs_busylight_on_call_summary">Illuminate the busylight LED when a call is active</string>
     <string name="prefs_busylight">Busylight</string>
@@ -4112,7 +4145,7 @@
     <string name="prefs_active_noise_cancelling_indoor">Indoor</string>
     <string name="prefs_active_noise_cancelling_outdoor">Outdoor</string>
     <string name="prefs_pressure_relief">Pressure relief with ambient sound</string>
-    <string name="pressure_relief_summary">Prevent feeling of pressure in ears when not using Active Noise Cancelling</string>
+    <string name="pressure_relief_summary">Prevent a feeling of pressure in your ears when not using Active Noise Canceling.</string>
     <string name="prefs_left">Left</string>
     <string name="prefs_right">Right</string>
     <string name="prefs_switch_control_left">Switch control left</string>
@@ -4139,7 +4172,7 @@
     <string name="both_earbuds">Both earbuds</string>
     <string name="audio_codec">Audio Codec</string>
     <string name="pref_title_touch_voice_assistant">Voice Assistant</string>
-    <string name="pref_title_touch_anc">Active Noise Cancelling</string>
+    <string name="pref_title_touch_anc">Active Noise Canceling</string>
     <string name="pref_title_touch_quick_ambient">Quick Ambient Sound</string>
     <string name="pref_title_touch_volume">Volume</string>
     <string name="pref_title_touch_ambient">Ambient Sound</string>
@@ -4152,15 +4185,15 @@
     <string name="pref_ambient_sound_tone">Ambient Sound Tone</string>
     <string name="pref_ambient_sound_tone_summary">From Soft to Clear</string>
     <string name="pref_balance">Balance</string>
-    <string name="pref_switch_controls_anc_ambient">Noise cancelling ↔ Ambient</string>
-    <string name="pref_switch_controls_anc_off">Noise cancelling ↔ Off</string>
+    <string name="pref_switch_controls_anc_ambient">Noise canceling ↔ Ambient</string>
+    <string name="pref_switch_controls_anc_off">Noise canceling ↔ Off</string>
     <string name="pref_switch_controls_ambient_off">Ambient ↔ Off</string>
-    <string name="pref_switch_controls_anc_ambient_off">Noise cancelling ↔ Ambient ↔ Off</string>
+    <string name="pref_switch_controls_anc_ambient_off">Noise canceling ↔ Ambient ↔ Off</string>
     <string name="prefs_noise_control">Noise control</string>
     <string name="prefs_voice_detect">Voice detect</string>
     <string name="prefs_voice_detect_summary">Enable Ambient sound and lower playback automatically after voice has been detected</string>
     <string name="prefs_double_tap_edge">Double tap edge</string>
-    <string name="prefs_double_tap_edge_summary">Detect double tap even when not tapped on touch pad</string>
+    <string name="prefs_double_tap_edge_summary">Detect double taps even when the touchpad is not tapped directly.</string>
     <string name="prefs_voice_detect_duration">End after quiet for:</string>
     <string name="pref_voice_detect_duration_5">5 seconds</string>
     <string name="pref_voice_detect_duration_10">10 seconds</string>
@@ -4298,7 +4331,7 @@
     <string name="redmi_buds_6_active_equalizer_preset_volume">Boost Volume</string>
     <string name="sony_ambient_sound">Mode</string>
     <string name="sony_ambient_sound_off">Off</string>
-    <string name="sony_ambient_sound_noise_cancelling">Noise Cancelling</string>
+    <string name="sony_ambient_sound_noise_cancelling">Noise Canceling</string>
     <string name="sony_ambient_sound_wind_noise_reduction">Wind Noise Reduction</string>
     <string name="sony_ambient_sound_ambient_sound">Ambient Sound</string>
     <string name="sony_ambient_sound_focus_voice">Focus on Voice</string>
@@ -4306,11 +4339,11 @@
     <string name="sony_ambient_sound_noise_cancelling_short">ANC</string>
     <string name="sony_ambient_sound_wind_noise_reduction_short">Wind</string>
     <string name="sony_ambient_sound_ambient_sound_short">Ambient</string>
-    <string name="pref_header_sony_anc_optimizer">Noise Cancelling Optimizer</string>
+    <string name="pref_header_sony_anc_optimizer">Noise Canceling Optimizer</string>
     <string name="sony_anc_optimize_title">Optimize</string>
-    <string name="sony_anc_optimize_description">Click to start the noise-cancelling optimizer.</string>
-    <string name="sony_anc_optimize_confirmation_title">Noise Cancelling Optimizer</string>
-    <string name="sony_anc_optimize_confirmation_description">Use the headphones as you normally would. If the wearing condition or atmospheric pressure change, run the optimizer again.</string>
+    <string name="sony_anc_optimize_description">Click to start the noise-canceling optimizer.</string>
+    <string name="sony_anc_optimize_confirmation_title">Noise Canceling Optimizer</string>
+    <string name="sony_anc_optimize_confirmation_description">Use the headphones as you normally would. If the way you wear the headphones or the atmospheric pressure changes, run the optimizer again.</string>
     <string name="pref_anc_optimizer_state_pressure">Atmospheric pressure</string>
     <string name="sony_sound_position">Sound Position</string>
     <string name="sony_sound_position_off">Off</string>
@@ -4407,9 +4440,9 @@
     <string name="sony_service_link">Service link</string>
     <string name="sony_service_link_summary">Allow integration with other services, including Spotify and Endel</string>
     <!--    <string name="pref_personalized_noise_cancelling_title">Personalized ANC</string>-->
-    <!--    <string name="pref_personalized_noise_cancelling_summary">Set whether to use personalized active noise-cancelling</string>-->
+    <!--    <string name="pref_personalized_noise_cancelling_summary">Set whether to use personalized active noise-canceling</string>-->
     <string name="sony_speak_to_chat">Speak-to-chat</string>
-    <string name="sony_speak_to_chat_summary">Turn off noise-cancelling automatically when you start talking.</string>
+    <string name="sony_speak_to_chat_summary">Turn off noise-canceling automatically when you start talking.</string>
     <string name="sony_speak_to_chat_sensitivity">Voice Detection Sensitivity</string>
     <string name="sony_speak_to_chat_sensitivity_auto">Automatic</string>
     <string name="sony_speak_to_chat_sensitivity_high">High</string>
@@ -4441,9 +4474,9 @@
     <string name="sony_button_mode_playback_control">Playback Control</string>
     <string name="sony_button_mode_volume_control">Volume Control</string>
     <string name="sony_ambient_sound_control_button_modes">Ambient Sound Control Button Modes</string>
-    <string name="sony_ambient_sound_control_button_mode_nc_as_off">Noise Cancelling, Ambient Sound, Off</string>
-    <string name="sony_ambient_sound_control_button_mode_nc_as">Noise Cancelling, Ambient Sound</string>
-    <string name="sony_ambient_sound_control_button_mode_nc_off">Noise Cancelling, Off</string>
+    <string name="sony_ambient_sound_control_button_mode_nc_as_off">Noise Canceling, Ambient Sound, Off</string>
+    <string name="sony_ambient_sound_control_button_mode_nc_as">Noise Canceling, Ambient Sound</string>
+    <string name="sony_ambient_sound_control_button_mode_nc_off">Noise Canceling, Off</string>
     <string name="sony_ambient_sound_control_button_mode_as_off">Ambient Sound, Off</string>
     <string name="sony_quick_access_double_tap">Quick Access (Double Tap)</string>
     <string name="sony_quick_access_triple_tap">Quick Access (Triple Tap)</string>
@@ -4462,7 +4495,7 @@
     <string name="moondrop_touch_action_call_pick_hang">Pick/Hang Call</string>
     <string name="moondrop_touch_action_call_start">Start Call</string>
     <string name="moondrop_touch_action_assistant">Trigger Voice Assistant</string>
-    <string name="moondrop_touch_action_anc_mode">Switch Active Noise Cancelling Mode</string>
+    <string name="moondrop_touch_action_anc_mode">Switch Active Noise Canceling Mode</string>
     <string name="moondrop_touch_trigger_long_press_1s">Long Press (1s)</string>
     <string name="moondrop_touch_trigger_long_press_3s">Long Press (3s)</string>
     <string name="soundbrenner_category_control">Control</string>
@@ -4499,16 +4532,16 @@
     <string name="soundcore_voice_prompts">Voice Prompts</string>
     <string name="soundcore_button_brightness">Button Brightness</string>
     <string name="soundcore_ldac_mode_title">LDAC Mode</string>
-    <string name="soundcore_ldac_mode_summary">Enabling LDAC will decrease the battery life and might lead to connection instability</string>
+    <string name="soundcore_ldac_mode_summary">Enabling LDAC reduces battery life and may make the connection unstable.</string>
     <string name="soundcore_auto_power_off_title">Auto Power Off</string>
-    <string name="soundcore_auto_power_off_summary">When disconnecting from the phone, the device will power off after the specified timeout</string>
+    <string name="soundcore_auto_power_off_summary">When the device disconnects from the phone, it will power off after the specified timeout.</string>
     <string name="soundcore_3d_surround_title">3D Surround Sound</string>
-    <string name="soundcore_3d_surround_summary">Enable 3D surrounding sound</string>
+    <string name="soundcore_3d_surround_summary">Enable 3D surround sound</string>
     <string name="soundcore_enable_pairing_mode_summary">Enable discovery/pairing mode to connect a new device</string>
     <string name="soundcore_battery_low_tone_title">Low Battery Tone</string>
     <string name="soundcore_battery_low_tone_summary">Hear the prompt tone when the battery level is below 20% and 10%</string>
     <string name="soundcore_gaming_mode_title">Gaming Mode</string>
-    <string name="soundcore_gaming_mode_summary">Reduce Latency and enhance sounds of footsteps and voices. May reduce connection stability.</string>
+    <string name="soundcore_gaming_mode_summary">Reduce latency and enhance the sounds of footsteps and voices. May reduce connection stability.</string>
     <string name="soundcore_adaptive_direction_title">Adaptive Direction</string>
     <string name="soundcore_adaptive_direction_summary">Adjust equalizer preset automatically based on device direction</string>
     <string name="soundcore_colorful_lights">Colorful lights</string>
@@ -4590,7 +4623,7 @@
     <string name="watchface_dialog_widget_timeout_hide_text">Hide text on timeout</string>
     <string name="watchface_dialog_widget_timeout_show_circle">Show circle on timeout</string>
     <string name="qhybrid_title_on_device_confirmation">Enable on-device pairing confirmation</string>
-    <string name="qhybrid_summary_on_device_confirmation">On-device pairing confirmations can get annoying. Disabling them might lose you functionality.</string>
+    <string name="qhybrid_summary_on_device_confirmation">On-device pairing confirmations can get annoying. Disabling them may cause you to lose some functionality.</string>
     <string name="devicetype_vesc" translatable="false">VESC</string>
     <string name="devicetype_bose_qc35" translatable="false">Bose QC35</string>
     <string name="devicetype_bose_nc700" translatable="false">Bose NC 700</string>
@@ -4632,13 +4665,13 @@
     <string name="idasen_pref_stand_height">Stand position height (in centimeters)</string>
     <string name="idasen_pref_value_warning">The value must be between 62 – 126 cm</string>
     <string name="prefs_workmode">Work Mode</string>
-    <string name="huawei_alarm_smart_description">Do not uncheck smart wakeup checkbox.</string>
-    <string name="huawei_alarm_event_description">Do not check smart wakeup checkbox.</string>
+    <string name="huawei_alarm_smart_description">Keep the Smart wake-up checkbox selected.</string>
+    <string name="huawei_alarm_event_description">Leave the Smart wake-up checkbox unselected.</string>
     <string name="huawei_trusleep_title">HUAWEI TruSleep&#8482;</string>
     <string name="huawei_trusleep_summary">Monitor your sleep quality in real time.</string>
     <string name="huawei_trusleep_summary_light">Improved sleep monitoring</string>
     <string name="huawei_trusleep_warning">Warning: TruSleep&#8482; is not fully implemented. Enabling it on some devices will cause all sleep data to show up as light sleep in Gadgetbridge!</string>
-    <string name="huawei_sleep_breath_summary">Assess your breathing in a quiet environment. May affect battery life.\nWarning: Not synced to the Gadgetbridge yet.</string>
+    <string name="huawei_sleep_breath_summary">Assess your breathing in a quiet environment. May affect battery life.\nWarning: Not synced to Gadgetbridge yet.</string>
     <string name="prefs_activity_recognition">Activity recognition settings</string>
     <string name="pref_activity_recognize_running">recognize running</string>
     <string name="pref_activity_recognize_biking">recognize biking</string>
@@ -4652,12 +4685,12 @@
     <string name="menuitem_menu">Menu</string>
     <string name="fossil_hr_button_config_info">Some buttons cannot be configured because their functions are hard-coded in the watch firmware.\n\nWarning: long-pressing the upper button when a watchface from the official Fossil app is installed will also toggle between showing/hiding widgets.</string>
     <string name="pref_title_opentracks_packagename">OpenTracks package name</string>
-    <string name="pref_summary_opentracks_packagename">Used for starting/stopping GPS track recording in external fitness app.</string>
+    <string name="pref_summary_opentracks_packagename">Used for starting/stopping GPS track recording in an external fitness app.</string>
     <string name="pref_summary_opentracks_packagename_not_installed">Install OpenTracks to start/stop GPS track recording from Gadgetbridge.</string>
     <string name="subtitle_list_custom_value_required">Value cannot be empty</string>
     <string name="pref_summary_navigation_forward">Forward instructions from navigation apps to the watch</string>
     <string name="pref_title_navigation_forward">Send navigation to watch</string>
-    <string name="pref_summary_supported_devices">This feature is not supported by all devices. Click here for more information.</string>
+    <string name="pref_summary_supported_devices">This feature is not supported by all devices. Tap here for more information.</string>
     <string name="pref_title_supported_devices">Supported devices</string>
     <string name="watchface_dialog_pre_setting_position">pre-setting position to %s</string>
     <string name="watchface_setting_light_up_on_notification">Light up on new notification</string>
@@ -4675,7 +4708,7 @@
     <string name="pref_spo_automatic_enable">Enable automatic SpO2 measuring</string>
 
     <string name="pref_heart_rate_realtime_mode">Real-time automatic heart rate measuring mode</string>
-    <string name="pref_heart_rate_realtime_mode_summary">If enabled, uses real-time mode, otherwise uses smart mode. This mode consume more power.</string>
+    <string name="pref_heart_rate_realtime_mode_summary">When enabled, this uses real-time mode; otherwise, it uses smart mode. Real-time mode consumes more power.</string>
 
     <string name="pref_heart_rate_high_alert">High heart rate alert</string>
     <string name="pref_heart_rate_low_alert">Low heart rate alert</string>
@@ -4703,7 +4736,10 @@
 
     <string name="info_no_devices_connected">No devices connected</string>
     <string name="info_no_devices_to_sync">Connected devices do not support data sync</string>
-    <string name="info_connected_count">%d devices connected</string>
+    <plurals name="info_connected_count">
+        <item quantity="one">%1$d device connected</item>
+        <item quantity="other">%1$d devices connected</item>
+    </plurals>
     <string name="controlcenter_test_new_function">Test new function</string>
     <string name="controlcenter_set_parent_folder">Set parent folder</string>
     <string name="controlcenter_set_preferences">Set preferences</string>
@@ -4728,7 +4764,7 @@
     <string name="autoconnect_from_device_summary">Establish a connection when connection is initiated by device, like headphones</string>
     <!-- related to steps streak view -->
     <string name="steps_streaks">Steps streaks</string>
-    <string name="steps_streaks_hint">Series of consecutive days without interruption with steps goal being reached</string>
+    <string name="steps_streaks_hint">A step streak is a series of consecutive days on which you reach your step goal.</string>
     <string name="step_streak_ongoing">Ongoing</string>
     <string name="step_streak_longest">Longest</string>
     <string name="step_streak_total">Total</string>
@@ -4739,7 +4775,7 @@
     <string name="steps_streaks_since_date">Since %s</string>
     <string name="step_streak_average_steps_hint">Average steps per day of the streak</string>
     <string name="steps_streaks_total_steps_hint_totals">Total number of steps ever recorded</string>
-    <string name="steps_streaks_total_days_hint_totals">Percentage of days with achieved goal in relation to all days with steps</string>
+    <string name="steps_streaks_total_days_hint_totals">Percentage of days with a goal reached among days with recorded steps</string>
     <string name="step_streak_days_hint">Number of consecutive days with steps goal being reached</string>
     <string name="steps_streaks_total_steps_hint">Total number of steps in the whole streak</string>
     <string name="steps_streaks_total_steps_average_hint">Total average %d steps per day</string>
@@ -4768,7 +4804,7 @@
     <string name="intent_api_allow_watch_app_messages_summary">Allow other apps to send messages to apps installed on the watch via Intent API</string>
     <string name="intent_api_allow_debug_commands_title">Allow Debug Commands</string>
     <string name="intent_api_allow_debug_commands_summary">Allow triggering debug menu commands via Intent API</string>
-    <string name="intent_api_allow_global_settings_summary">Allow 3rd party apps to set global Gadgetbridge settings through intents. Please restart Gadgetbridge in order to take effect.</string>
+    <string name="intent_api_allow_global_settings_summary">Allow 3rd party apps to set global Gadgetbridge settings through intents. Please restart Gadgetbridge for this change to take effect.</string>
     <string name="devicetype_super_cars" translatable="false">Shell Racing</string>
     <string name="supercars_turbo_speed_label">Turbo Speed</string>
     <string name="supercars_lights_label">Lights</string>
@@ -4793,7 +4829,7 @@
     <string name="xiaomi_scooter_ambient_light_title">Ambient light</string>
     <string name="xiaomi_scooter_ambient_light_summary">Turn on ambient light with the front and tail light.</string>
     <string name="xiaomi_scooter_smart_energy_recovery_title">Smart energy recovery</string>
-    <string name="xiaomi_scooter_smart_energy_recovery_summary">When the scooter is moving on a slope, automatically adjusts the energy recovery intensity to "low". After leaving the slope, it will be automatically restored to the previous setting.</string>
+    <string name="xiaomi_scooter_smart_energy_recovery_summary">On slopes, energy recovery intensity is automatically set to "low". When the scooter leaves the slope, the previous setting is restored.</string>
     <string name="xiaomi_scooter_slope_parking_title">Slope parking</string>
     <string name="xiaomi_scooter_slope_parking_summary">When stopping on a slope, squeeze the brake for 3s to lock the motor. Press the accelerator to unlock the motor.</string>
     <string name="xiaomi_scooter_tcs_anti_slip_title">Traction Control System</string>
@@ -4811,11 +4847,10 @@
     <string name="xiaomi_scooter_battery_serial">Battery serial number</string>
     <string name="xiaomi_scooter_bms_fw_version">BMS firmware version</string>
     <string name="xiaomi_scooter_keep_bluetooth_on_title">Bluetooth always on</string>
-    <string name="xiaomi_scooter_keep_bluetooth_on_summary">Allows to find scooter while turned off. Increases power usage. This function is automatically disabled if battery is under 10%. If the scooter is not used for a long time, please disable this function.
-</string>
+    <string name="xiaomi_scooter_keep_bluetooth_on_summary">Lets you find the scooter while it is turned off. This uses more power. The feature is automatically disabled when the battery is below 10%. If you will not use the scooter for a long time, please disable this feature.</string>
     <string name="xiaomi_scooter_tire_pressure_title">Tire pressure maintenance</string>
     <string name="xiaomi_scooter_tire_pressure_enabled_title">Reminder enabled</string>
-    <string name="xiaomi_scooter_tire_pressure_enabled_summary">Display an icon on the scooter\'s control panel to remind of tire pressure maintenance.</string>
+    <string name="xiaomi_scooter_tire_pressure_enabled_summary">Display an icon on the scooter\'s control panel as a reminder to check the tire pressure.</string>
     <string name="xiaomi_scooter_tire_pressure_interval_title">Reminder interval</string>
     <string name="xiaomi_scooter_tire_pressure_interval_14">14 days</string>
     <string name="xiaomi_scooter_tire_pressure_interval_30">30 days</string>
@@ -4823,7 +4858,7 @@
     <string name="xiaomi_scooter_tire_pressure_interval_180">180 days</string>
     <string name="xiaomi_scooter_tire_pressure_remaining_title">Days remaining</string>
     <string name="xiaomi_scooter_tire_pressure_reset_title">Reset reminder</string>
-    <string name="xiaomi_scooter_tire_pressure_reset_summary">Click this button to restart the tire pressure maintenance timer.</string>
+    <string name="xiaomi_scooter_tire_pressure_reset_summary">Tap this button to restart the tire pressure maintenance timer.</string>
     <string name="xiaomi_scooter_tire_pressure_reset_confirmation">Reset the tire pressure maintenance reminder?</string>
     <string name="ninebot_press_power_button">Press the power button on the scooter to confirm the pairing</string>
     <string name="ninebot_retrying">No answer from the scooter, trying again (%1$d/%2$d)</string>
@@ -4855,7 +4890,7 @@
     <string name="ninebot_mode_dynamic">Dynamic</string>
     <string name="ninebot_mode_sport">Sport</string>
     <string name="ninebot_search_title">Search for the scooter</string>
-    <string name="ninebot_search_summary">Looks for the scooter every 3 seconds and unlocks it as soon as it is found. Uses more battery of the phone.</string>
+    <string name="ninebot_search_summary">Looks for the scooter every 3 seconds and unlocks it as soon as it is found. Uses more of the phone\'s battery.</string>
     <string name="mi_hipee_p1_history">Raw posture history</string>
     <string name="mi_hipee_p1_position">Position</string>
     <string name="mi_hipee_p1_history_forward">Forward (humpback)</string>
@@ -4884,10 +4919,10 @@
     <string name="pref_roidmi_f8_standard_gear_title">Standard gear</string>
     <string name="pref_roidmi_f8_standard_gear_summary">Default power when starting to clean</string>
     <string name="pref_roidmi_f8_dust_reminder_title">Dust full reminder</string>
-    <string name="pref_roidmi_f8_dust_reminder_summary">When off, disables the dust indicator and dust sensor</string>
-    <string name="pref_roidmi_f8_reset_filter_title">Reset filter used time</string>
-    <string name="pref_roidmi_f8_reset_filter_confirm">Reset the filter used time to zero?</string>
-    <string name="pref_roidmi_f8_filter_used_time_title">Filter used time (estimated)</string>
+    <string name="pref_roidmi_f8_dust_reminder_summary">When this setting is off, the dust indicator and sensor are disabled.</string>
+    <string name="pref_roidmi_f8_reset_filter_title">Reset filter usage time</string>
+    <string name="pref_roidmi_f8_reset_filter_confirm">Reset the filter usage time to zero?</string>
+    <string name="pref_roidmi_f8_filter_used_time_title">Estimated filter usage time</string>
     <string name="pref_roidmi_f8_standard_cleaning_time_title">Standard-mode cleaning time</string>
     <string name="pref_roidmi_f8_high_cleaning_time_title">High-mode cleaning time</string>
     <string name="pref_roidmi_f8_cleaning_time_title">Cumulative cleaning time</string>
@@ -4965,16 +5000,19 @@
     <string name="install_app_name">Install %s</string>
     <string name="open_app">Open %s</string>
     <string name="install_app_fail">Failed to open app store to install %s</string>
-    <string name="loyalty_cards_app_not_installed">A loyalty cards app is needed to manage the loyalty cards. Please install one of the supported below.</string>
+    <string name="loyalty_cards_app_not_installed">A loyalty card app is needed to manage loyalty cards. Please install one of the supported apps below.</string>
     <string name="loyalty_cards_app_not_compatible">The installed %1$s version is not compatible with Gadgetbridge. Please update %1$s and Gadgetbridge to the latest versions.</string>
-    <string name="loyalty_cards_app_permissions_summary">Gadgetbridge needs read permissions on %1s cards to sync them. Tap this button to grant them.</string>
+    <string name="loyalty_cards_app_permissions_summary">Gadgetbridge needs permission to read cards in %1s to sync them. Tap this button to grant it.</string>
     <string name="loyalty_cards">Loyalty Cards</string>
-    <string name="loyalty_cards_syncing">Syncing %d loyalty cards to device</string>
-    <string name="withings_calibration_text_hours">Please use the dial below to align the hour hand to the 12.</string>
-    <string name="withings_calibration_text_minutes">Now use the dial to align the minute hand to the 12.</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="one">Syncing %1$d loyalty card to device</item>
+        <item quantity="other">Syncing %1$d loyalty cards to device</item>
+    </plurals>
+    <string name="withings_calibration_text_hours">Please use the dial below to align the hour hand to 12 o\'clock.</string>
+    <string name="withings_calibration_text_minutes">Now use the dial to align the minute hand to 12 o\'clock.</string>
     <string name="withings_calibration_text_activity_target">Finally, align the activity hand to 100%.</string>
-    <string name="withings_calibration_crown_text_hours">Use the crown on your watch to move the hour hand to the 12.</string>
-    <string name="withings_calibration_crown_text_minutes">Now use the crown to move the minute hand to the 12.</string>
+    <string name="withings_calibration_crown_text_hours">Use the crown on your watch to move the hour hand to 12 o\'clock.</string>
+    <string name="withings_calibration_crown_text_minutes">Now use the crown to move the minute hand to 12 o\'clock.</string>
     <string name="withings_calibration_crown_text_activity_target">Finally, use the crown to move the activity hand to 100%.</string>
     <string name="withings_calibration_mode_app">App dial</string>
     <string name="withings_calibration_mode_crown">Watch crown</string>
@@ -5003,8 +5041,8 @@ The result is the average of all the measurements.</string>
     <string name="withings_scanwatch_pref_afib_day_title">AFib Detection (Daytime)</string>
     <string name="withings_scanwatch_pref_afib_day_summary">Enable daytime atrial fibrillation detection</string>
     <string name="withings_scanwatch_pref_afib_night_title">AFib Detection (Night)</string>
-    <string name="withings_scanwatch_pref_afib_night_summary">Enable night-time atrial fibrillation detection</string>
-    <string name="withings_scanwatch_alarm_smart_wakeup_description">The watch will find the best moment to wake you up between the smart wakeup window start and your alarm time, based on your sleep cycle. Set the window to 0 to wake up exactly at the alarm time.</string>
+    <string name="withings_scanwatch_pref_afib_night_summary">Enable nighttime atrial fibrillation detection</string>
+    <string name="withings_scanwatch_alarm_smart_wakeup_description">The watch selects the best time to wake you based on your sleep cycle, within the smart-wake window before your alarm time. Set the window to 0 to wake up at the alarm time.</string>
 
     <!-- Quicklook / glance (raise-to-wake) -->
     <string name="withings_scanwatch_pref_quicklook_title">Quick look</string>
@@ -5013,7 +5051,7 @@ The result is the average of all the measurements.</string>
     <!-- Brightness / luminosity -->
     <string name="withings_scanwatch_pref_auto_brightness_summary">Automatically adjust screen brightness</string>
     <string name="withings_scanwatch_pref_brightness_level_title">Brightness level</string>
-    <string name="withings_scanwatch_pref_brightness_level_summary">Manual brightness level (0-100)</string>
+    <string name="withings_scanwatch_pref_brightness_level_summary">Manual brightness level (0–100)</string>
 
     <!-- Move hands (move hands to 10:10 when screen turns on) -->
     <string name="withings_scanwatch_pref_move_hands_summary">Move watch hands to 10:10 when the screen turns on to avoid blocking the display</string>
@@ -5039,8 +5077,8 @@ The result is the average of all the measurements.</string>
     <string name="pref_activity_full_sync_trigger_summary">Trigger a full sync of all activity data</string>
     <string name="pref_activity_full_sync_trigger_title">Full sync</string>
     <string name="pref_activity_full_sync_trigger_warning">This will trigger a full sync of all activity data from the device. It may take a few minutes to complete.</string>
-    <string name="pref_theme_dynamic_colors_not_available_warning">Dynamic colors are not available on your device, only Android 12+ supports this functionality. Gadgetbridge will use the default Material 3 colors.</string>
-    <string name="pref_theme_dynamic_colors_explanation">Note: for the dynamic colors theme you need to enable Wallpaper Colors or Color Palette in your Android 12+ appearance settings. If you don\'t, Gadgetbridge will use the default Material 3 colors.</string>
+    <string name="pref_theme_dynamic_colors_not_available_warning">Dynamic colors are not available on your device. This feature requires Android 12 or later. Gadgetbridge will use the default Material 3 colors.</string>
+    <string name="pref_theme_dynamic_colors_explanation">To use the dynamic color theme, enable Wallpaper Colors or Color Palette in your Android 12 or later appearance settings. Otherwise, Gadgetbridge will use the default Material 3 colors.</string>
     <string name="info_menu_structure_set">Menu structure JSON set in GB</string>
     <string name="error_invalid_menu_structure">Invalid menu structure JSON</string>
     <string name="button_open_menu_companion">Open menu companion app</string>
@@ -5069,7 +5107,7 @@ The result is the average of all the measurements.</string>
     <string name="dual_device_mode_summary">Allow connecting headphones to two devices simultaneously</string>
 
     <string name="pref_soundcore_fit_test_title">Fit test</string>
-    <string name="pref_soundcore_fit_test_summary">Evaluate noise cancelling effectiveness. Perform in a quiet place.</string>
+    <string name="pref_soundcore_fit_test_summary">Evaluate noise canceling effectiveness. Perform in a quiet place.</string>
     <string name="pref_soundcore_fit_test_result">Fit test – Left: %1$s, Right: %2$s</string>
     <string name="pref_soundcore_fit_test_excellent_seal">Excellent seal</string>
     <string name="pref_soundcore_fit_test_poor_seal">Adjust or try a different ear tip</string>
@@ -5083,7 +5121,7 @@ The result is the average of all the measurements.</string>
     <string name="prefs_wena3_hint_large_font">Increase the font size in calendar, notifications, etc.</string>
     <string name="prefs_wena3_item_rich_design">Use Rich Design</string>
     <string name="prefs_wena3_hint_rich_design">Adds rounded rectangles around home screen icons</string>
-    <string name="prefs_wena3_item_weather_statusbar">Weather In Status Bar</string>
+    <string name="prefs_wena3_item_weather_statusbar">Weather in Status Bar</string>
     <string name="prefs_wena3_hint_weather_statusbar">Show current conditions icon in the top left corner of the home screen</string>
     <string name="prefs_wena3_title_alarm">Alarm Settings</string>
     <string name="prefs_wena3_smart_alarm_margin_item">Smart Alarm Margin</string>
@@ -5146,11 +5184,11 @@ The result is the average of all the measurements.</string>
     <string name="prefs_wena3_vibration_short">Short</string>
     <string name="prefs_wena3_led_none">No LED</string>
     <string name="temperature_scale_cf">Temperature scale</string>
-    <string name="temperature_scale_cf_summary">Select whether device uses Celsius or Fahrenheit scale.</string>
+    <string name="temperature_scale_cf_summary">Select whether the device uses the Celsius or Fahrenheit scale.</string>
     <string name="temperature_scale_celsius">Celsius</string>
     <string name="temperature_scale_fahrenheit">Fahrenheit</string>
     <string name="fossil_hr_nav_app_not_installed_notify_title">Navigation app not installed on watch</string>
-    <string name="fossil_hr_nav_app_not_installed_notify_text">Navigation started but navigationApp not installed on watch. Please install it from the App Manager.</string>
+    <string name="fossil_hr_nav_app_not_installed_notify_text">Navigation started, but the navigation app is not installed on the watch. Please install it from the App Manager.</string>
     <string name="call_rejection_method_reject">Reject</string>
     <string name="call_rejection_method_ignore">Ignore (silence)</string>
     <string name="pref_call_rejection_method_title">Call rejection method</string>
@@ -5193,7 +5231,7 @@ The result is the average of all the measurements.</string>
     <string name="pref_vitality_score_7_day_title">7-day progress</string>
     <string name="pref_vitality_score_7_day_summary">Get a notification when your vitality score reaches 30, 60 or 100 in the past 7 days</string>
     <string name="pref_vitality_score_daily_title">Daily progress</string>
-    <string name="pref_vitality_score_daily_summary">Get a notification when you reached the maximum number of vitality points for the day</string>
+    <string name="pref_vitality_score_daily_summary">Get a notification when you reach the maximum number of vitality points for the day</string>
     <string name="widget">Widget</string>
     <string name="add_widget_screen">Add widget screen</string>
     <string name="widget_screen">Widget Screen</string>
@@ -5238,8 +5276,8 @@ The result is the average of all the measurements.</string>
     <string name="pref_force_connection_type_ble">Bluetooth LE</string>
     <string name="pref_force_connection_type_bt_classic">Bluetooth Classic</string>
     <string name="encryption">Encryption</string>
-    <string name="development_preference_do_not_change">Do not change unless instructed, or if you are developer</string>
-    <string name="developer_settings_warning_message">These settings are for developers. Do not change them unless a developer tells you to, or if you know what you are doing. A wrong value can cause the device to stop working correctly.</string>
+    <string name="development_preference_do_not_change">Do not change this unless instructed to do so or unless you are a developer.</string>
+    <string name="developer_settings_warning_message">These settings are for developers. Do not change them unless a developer instructs you to or you know what you are doing. A wrong value can cause the device to stop working correctly.</string>
     <string name="developer_settings_warning_understand">I understand</string>
     <string name="preference_force_enabled">Force enabled</string>
     <string name="preference_force_disabled">Force disabled</string>
@@ -5259,33 +5297,35 @@ The result is the average of all the measurements.</string>
     <string name="device_state_waiting_scan">Waiting for device scan</string>
     <string name="auto_reconnect_ble_scan_title">Reconnect by BLE scan</string>
     <string name="auto_reconnect_ble_scan_summary">Wait for device scan instead of blind connection attempts</string>
-    <string name="prompt_restart_gadgetbridge">Please restart GB in order to take effect.</string>
+    <string name="prompt_restart_gadgetbridge">Please restart Gadgetbridge for this change to take effect.</string>
     <string name="waiting_for_bluetooth">Waiting for Bluetooth…</string>
     <string name="error_scan_failed">Scan failed: %d</string>
     <string name="scan_not_scanning">Not scanning</string>
     <string name="scan_scanning_all_devices">Scanning all devices</string>
-    <string name="scan_scanning_single_device">Scanning 1 device</string>
-    <string name="scan_scanning_multiple_devices">Scanning %d devices</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Scanning %1$d device</item>
+        <item quantity="other">Scanning %1$d devices</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">Scan service</string>
     <string name="unbind_before_pair_title">Already bound</string>
     <string name="bond_before_pair_title">Pair in Android first</string>
     <string name="bond_before_pair_message">This device can only be added once it is paired and connected in the Android Bluetooth settings.\n\nPlease pair it there first, then add it again.</string>
     <string name="unbind_before_pair_message">This device is already bound in Android settings, which can make pairing fail for some devices.\n\nIf adding the device fails, please remove it in Android settings and try again.</string>
     <string name="companion_pairing_request_title">Companion device</string>
-    <string name="companion_pairing_hint">This device is not paired as companion device. Pair it to improve the connection stability, let Gadgetbridge reconnect, and to enable background functions.</string>
-    <string name="companion_pairing_request_description">Pair this device as companion?.\n\nThis is recommended for some functions such as find device, and provides a better connection.</string>
+    <string name="companion_pairing_hint">This device is not paired as a companion device. Pair it to improve connection stability, let Gadgetbridge reconnect, and enable background functions.</string>
+    <string name="companion_pairing_request_description">Pair this device as a companion?\n\nThis is recommended for some functions, such as finding the device, and provides a better connection.</string>
     <string name="devicetype_scannable">Scannable device</string>
     <string name="state_scanned">Scanned</string>
     <string name="devicesetting_scannable_debounce">Scannable debounce timeout (seconds)</string>
     <string name="devicesetting_scannable_minimum_unseen">Minimum unseen time (seconds)</string>
-    <string name="devicesetting_scannable_rssi">Minimal RSSI threshold</string>
-    <string name="devicesetting_scannable_debounce_summary">After being scanned, the device will stick as scanned and ignored for the specified amount of time</string>
-    <string name="devicesetting_scannable_minimum_unseen_summary">After being scanned, the device has to be unseen for this amount of time before being registered again</string>
+    <string name="devicesetting_scannable_rssi">Minimum RSSI threshold</string>
+    <string name="devicesetting_scannable_debounce_summary">After being scanned, the device remains marked as scanned and ignored for the specified time.</string>
+    <string name="devicesetting_scannable_minimum_unseen_summary">After being scanned, the device must remain undetected for this long before it is registered again.</string>
     <string name="devicesetting_scannable_rssi_summary">The minimum RSSI threshold for detection</string>
     <string name="error_showing_changelog">Error showing Changelog</string>
     <string name="activity_type_worn">Worn</string>
     <string name="activity_type_street_running">Street Running</string>
-    <string name="activity_type_stop_watch">Stop Watch</string>
+    <string name="activity_type_stop_watch">Stopwatch</string>
     <string name="activity_type_ccr_diving">Closed-Circuit Rebreather</string>
     <string name="dashboard_settings">Dashboard settings</string>
     <string name="bottom_nav_dashboard">Dashboard</string>
@@ -5309,7 +5349,7 @@ The result is the average of all the measurements.</string>
     <string name="pref_dashboard_all_devices_summary">Combine activity data from all added devices for the totals on the dashboard</string>
     <string name="pref_dashboard_select_devices_summary">Combine activity data from specific devices for the totals on the dashboard</string>
     <string name="pref_dashboard_widget_today_hr_interval_title">Heart rate interval</string>
-    <string name="pref_dashboard_widget_today_hr_interval_summary">The amount of minutes the chart shows \"worn\" after each successful heart rate measurement</string>
+    <string name="pref_dashboard_widget_today_hr_interval_summary">The number of minutes the chart marks the device as worn after each successful heart rate measurement.</string>
     <string name="pref_dashboard_manage_widgets_title">Manage widgets</string>
     <string name="pref_dashboard_manage_widgets_summary">Add, remove, reorder and configure individual dashboard widgets</string>
     <string name="widgets_add_widget">Add widget</string>
@@ -5455,7 +5495,7 @@ The result is the average of all the measurements.</string>
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
-    <string name="dashboard_calendar_month_goals_reached_title">% of steps goal reached</string>
+    <string name="dashboard_calendar_month_goals_reached_title">Steps goal completion percentage</string>
     <string name="pref_auto_reply_calls_summary">The phone will automatically pick up incoming phone calls</string>
     <string name="pref_auto_reply_calls_title">Automatically answer phone calls</string>
     <string name="pref_auto_reply_calls_delay_summary">Number of seconds after which the call is automatically picked up</string>
@@ -5471,7 +5511,7 @@ The result is the average of all the measurements.</string>
     <string name="pref_title_bottom_navigation_bar">Bottom navigation bar</string>
     <string name="pref_summary_bottom_navigation_bar_on">Switch between main screens using the navigation bar or horizontal swiping</string>
     <string name="pref_summary_bottom_navigation_bar_off">Switch between main screens only using horizontal swiping</string>
-    <string name="pref_summary_garmin_default_reply_suffix">Appended in addition to the suffix set in Gadgetbridge</string>
+    <string name="pref_summary_garmin_default_reply_suffix">This predefined suffix is added after the suffix set in Gadgetbridge.</string>
     <string name="pref_title_garmin_default_reply_suffix">Use predefined reply suffix</string>
     <string name="pref_dashboard_widget_today_upside_down_title">Midnight at bottom</string>
     <string name="pref_dashboard_widget_today_upside_down_summary">In 24h mode, draw midnight at the bottom, midday at the top of the chart</string>
@@ -5496,13 +5536,13 @@ The result is the average of all the measurements.</string>
     <string name="pref_sleepasandroid_spo2_autofetch">SpO2 Auto-fetch Settings</string>
     <string name="pref_sleepasandroid_spo2_autofetch_interval">Fetch interval (seconds)</string>
     <string name="pref_title_huawei_account">Huawei Account</string>
-    <string name="pref_summary_huawei_account">Huawei account used in pairing process. Setting it allows to pair without factory reset.</string>
-    <string name="watchface_resolution_doesnt_match">Watchface resolution doesn\'t match device screen. Watchface is %1$s device screen is %2$s</string>
+    <string name="pref_summary_huawei_account">Using a Huawei account during pairing lets you pair without a factory reset.</string>
+    <string name="watchface_resolution_doesnt_match">Watchface resolution (%1$s) does not match the device screen resolution (%2$s).</string>
     <string name="device_name_bicycle_sensor">Bicycle sensor</string>
     <string name="device_name_cycling_sensor">Cycling sensor</string>
     <string name="devicetype_cycling_sensor">Cycling speed sensor</string>
     <string name="title_cycling">Cycling</string>
-    <string name="pref_summary_wheel_diameter">Wheel diameter in inches. Typically 29, 27,5 or 26.</string>
+    <string name="pref_summary_wheel_diameter">Wheel diameter in inches. Typically 29, 27.5 or 26.</string>
     <string name="pref_title_wheel_diameter">Wheel diameter</string>
     <string name="pref_summary_cycling_persistence_interval">Interval in seconds when the current cycling data should be written to the database</string>
     <string name="pref_title_cycling_persistence_interval">Persistence interval</string>
@@ -5519,7 +5559,7 @@ The result is the average of all the measurements.</string>
 
     <!-- Battery polling preference strings -->
     <string name="pref_battery_polling_configuration">Battery polling configuration</string>
-    <string name="pref_battery_polling_summary">This is best-effort, and might be delayed for several reasons</string>
+    <string name="pref_battery_polling_summary">This is a best-effort feature and may be delayed for several reasons.</string>
     <string name="pref_battery_polling_enable">Enable battery polling</string>
     <string name="pref_battery_polling_interval">Battery polling interval</string>
     <string name="pref_battery_polling_interval_format">every %1$s minutes</string>
@@ -5557,7 +5597,7 @@ The result is the average of all the measurements.</string>
     <string name="pref_reprocess_activity_files_title">Reprocess activity files</string>
     <string name="pref_reprocess_activity_files_summary">Reprocess all activity files from the phone storage</string>
     <string name="pref_fetch_unknown_files_title">Fetch unknown files</string>
-    <string name="pref_fetch_unknown_files_summary">Fetch unknown activity files from the watch. They will not be processed, but will be saved in the phone.</string>
+    <string name="pref_fetch_unknown_files_summary">Fetch unknown activity files from the watch. They will not be processed, but will be saved on the phone.</string>
     <string name="pref_install_unsupported_files_title">Install unsupported files</string>
     <string name="pref_install_unsupported_files_summary">Allow upload of unsupported files to the device.</string>
     <string name="install_unsupported_files_warning">This file is not supported by the device, and might cause issues.\n\nYou are DISCOURAGED from installing it!</string>
@@ -5568,7 +5608,7 @@ The result is the average of all the measurements.</string>
     <string name="install_progress">%1$d/%2$d (%3$d%%)</string>
     <string name="pref_refresh_on_swipe_summary">Swipe down to fetch new data from connected devices.</string>
     <string name="pref_refresh_on_swipe_title">Refresh on swipe</string>
-    <string name="cannot_upload_watchface_too_many_watchfaces_installed">Cannot upload watchface, too many watchfaces installed</string>
+    <string name="cannot_upload_watchface_too_many_watchfaces_installed">Cannot upload the watchface because too many watchfaces are installed.</string>
     <string name="insufficient_space_for_upload">Insufficient space for upload</string>
     <string name="file_already_exists">File already exists</string>
     <string name="huawei_app_install_failed">The watch refused to install the app</string>
@@ -5585,17 +5625,17 @@ The result is the average of all the measurements.</string>
     <string name="prefs_title_gatt_client_notification_intents">Broadcast GATT notification Intents through BLE Intent API</string>
     <string name="prefs_summary_gatt_client_notification_intents">Receive BLE characteristic changes through Intents</string>
     <string name="prefs_title_gatt_client_allow_gatt_interactions">Allow GATT interaction through BLE Intent API</string>
-    <string name="prefs_summary_gatt_client_allow_gatt_interactions">Allow to send BLE characteristic read/write and connect commands</string>
+    <string name="prefs_summary_gatt_client_allow_gatt_interactions">Allow commands to read and write BLE characteristics and connect.</string>
     <string name="prefs_summary_gatt_client_device_state_updates">Receive BLE connection state changes via Intents</string>
     <string name="prefs_title_gatt_client_filter_char">BLE Characteristics</string>
     <string name="prefs_title_gatt_client_api_package">BLE API package</string>
-    <string name="prefs_summary_gatt_client_filter_char">Filter for specific BLE characteristics, split by a comma</string>
+    <string name="prefs_summary_gatt_client_filter_char">Filter for specific BLE characteristics. Separate multiple characteristics with commas.</string>
     <string name="prefs_summary_gatt_client_api_package">Restrict BLE Intent API communication to this package</string>
     <string name="prefs_title_ble_intent_api">BLE Intent API</string>
     <string name="activity_db_management_backup_restore_label">Backup and Restore</string>
     <string name="activity_db_management_export_to_zip">Export zip</string>
     <string name="activity_db_management_import_from_zip">Import zip</string>
-    <string name="activity_db_management_backup_restore_explanation">The import/export operations allows you to migrate or backup all Gadgetbridge settings, devices and data to and from a zip file.\n\nImporting a file will remove all existing data, devices, and preferences, completely replacing them with the backup.</string>
+    <string name="activity_db_management_backup_restore_explanation">The import/export operations allow you to migrate or back up all Gadgetbridge settings, devices and data to and from a zip file.\n\nImporting a file will remove all existing data, devices, and preferences, completely replacing them with the backup.</string>
     <string name="backup_restore_exporting">Exporting to zip…</string>
     <string name="backup_restore_exporting_preferences">Exporting preferences…</string>
     <string name="backup_restore_exporting_database">Exporting database…</string>
@@ -5609,7 +5649,10 @@ The result is the average of all the measurements.</string>
     <string name="backup_restore_importing_files_i_of_n">Importing files… %1$d of %2$d</string>
     <string name="backup_restore_importing_database">Importing database…</string>
     <string name="backup_restore_importing_preferences">Importing preferences…</string>
-    <string name="backup_restore_warning_files">%1$d files failed to be restored: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="one">%1$d file failed to be restored: \n%2$s</item>
+        <item quantity="other">%1$d files failed to be restored: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">Export complete</string>
     <string name="backup_restore_import_complete">Import complete</string>
     <string name="backup_restore_error_export">Export to zip failed</string>
@@ -5618,7 +5661,7 @@ The result is the average of all the measurements.</string>
     <string name="backup_restore_abort_title">Abort</string>
     <string name="backup_restore_abort_export_confirmation">Abort the export? The partial zip file will be deleted.</string>
     <string name="backup_restore_abort_import_confirmation">Abort the import? This may lead to a corrupted or inconsistent database.</string>
-    <string name="backup_restore_unknown_app_id">This backup was created by an unknown app (%1$s), its data might not be compatible with this version.\n\nImport the backup?</string>
+    <string name="backup_restore_unknown_app_id">This backup was created by an unknown app (%1$s); its data might not be compatible with this version.\n\nImport the backup?</string>
     <string name="backup_restore_restart_title">Restart</string>
     <string name="backup_restore_restart_summary">%1s will now restart.</string>
     <string name="label_distance_trip">Trip: %.1f km</string>
@@ -5633,24 +5676,27 @@ The result is the average of all the measurements.</string>
     <string name="pref_dashboard_widget_today_dim_yesterday_data_title">Show yesterday dimmed</string>
     <string name="pref_dashboard_widget_today_dim_yesterday_data_summary">Show data from yesterday with dimmed colors</string>
     <string name="pref_dashboard_widget_today_time_indicator_title">Current time indicator</string>
-    <string name="pref_dashboard_widget_today_time_indicator_summary">Show an indicator at the current time, to visually separate data from yesterday and today</string>
+    <string name="pref_dashboard_widget_today_time_indicator_summary">Show an indicator at the current time to visually separate data from yesterday and today.</string>
     <string name="pref_dnd_follow_phone_title">Follow phone DND setting</string>
     <string name="pref_dnd_follow_phone_summary">When DND is enabled or disabled on the phone, automatically toggle it on the device too</string>
-    <string name="inactivity_warnings_minimum_steps_title">Minimum amount of steps</string>
-    <string name="inactivity_warnings_minimum_steps_summary">Minimum amount of steps that need to be taken during the threshold minutes</string>
+    <string name="inactivity_warnings_minimum_steps_title">Minimum number of steps</string>
+    <string name="inactivity_warnings_minimum_steps_summary">Minimum number of steps that must be taken during the threshold period.</string>
     <string name="prefs_hrv_monitoring_title">HRV monitoring</string>
     <string name="prefs_hrv_monitoring_description">Automatically monitor heart rate variability throughout the day</string>
     <string name="pref_music_management_title">Manage Music</string>
     <string name="pref_music_management_summary">Manage music on the watch</string>
     <string name="music_delete_confirm_description">Are you sure you want to delete \"%1$s\"?</string>
-    <string name="music_delete_multiple_confirm_description">Are you sure you want to delete \"%1$d\" songs?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="one">Are you sure you want to delete %1$d song?</item>
+        <item quantity="other">Are you sure you want to delete %1$d songs?</item>
+    </plurals>
     <string name="music_add_to_playlist">Add to playlist</string>
     <string name="music_delete_from_playlist">Delete from playlist</string>
     <string name="music_delete">Delete song</string>
     <string name="music_all_songs">All songs</string>
     <string name="music_new_playlist">New playlist</string>
     <string name="music_rename_playlist">Rename playlist</string>
-    <string name="music_error">Error occurred</string>
+    <string name="music_error">An error occurred.</string>
     <string name="music_huawei_device_info">Supported formats: %1$s\nWatch storage: %2$d MB</string>
     <string name="music_multiselect_limit">Limit for selecting more than one item reached</string>
 
@@ -5659,11 +5705,11 @@ The result is the average of all the measurements.</string>
     <string name="first_start_intro_welcome_to">Welcome to</string>
     <string name="first_start_intro_tag_line">Break free from the proprietary apps and cloud services of gadget vendors.</string>
     <string name="first_start_overview_title">Overview</string>
-    <string name="first_start_overview_desc">Gadgetbridge has two main views, each with their own purpose.</string>
+    <string name="first_start_overview_desc">Gadgetbridge has two main views, each with its own purpose.</string>
     <string name="first_start_overview_dashboard">The dashboard allows you to get a quick idea of how you\'re doing today. The calendar view shows the status of your goals over a whole month.</string>
-    <string name="first_start_overview_devices">The devices view shows all devices you have configured and their status, and gives access to device specific functions such as detailed charts, settings, apps and alarms.</string>
+    <string name="first_start_overview_devices">The devices view shows all devices you have configured and their status, and gives access to device-specific functions such as detailed charts, settings, apps and alarms.</string>
     <string name="first_start_open_source_title">Open Source</string>
-    <string name="first_start_open_source_text">Gadgetbridge is an open source app. It is developed by the community, for the community.\n\nAnyone is welcome to contribute via code, documentation, testing and donations.\n\nGadgetbridge contains no ads and no tracking. It keeps your data locally on your Android device, so it is 100% privacy friendly.\n\nVisit our website for more information, documentation and links to our communication channels.</string>
+    <string name="first_start_open_source_text">Gadgetbridge is an open source app. It is developed by the community, for the community.\n\nAnyone is welcome to contribute via code, documentation, testing and donations.\n\nGadgetbridge contains no ads and no tracking. It keeps your data locally on your Android device, so it is 100% privacy-friendly.\n\nVisit our website for more information, documentation and links to our communication channels.</string>
     <string name="first_start_permissions_title">Permissions</string>
     <string name="first_start_permissions_desc">Gadgetbridge needs a lot of permissions to perform all its functions. Review the permissions and their purposes below.</string>
     <string name="first_start_permissions_request_all_button">Request all permissions</string>
@@ -5686,7 +5732,7 @@ The result is the average of all the measurements.</string>
     <string name="permission_bluetooth_title">Bluetooth</string>
     <string name="permission_bluetooth_summary">Connecting to Bluetooth devices</string>
     <string name="permission_post_notification_title">Post notifications</string>
-    <string name="permission_post_notification_summary">Posting ongoing notification which keeps the service running</string>
+    <string name="permission_post_notification_summary">Posting an ongoing notification that keeps the service running</string>
     <string name="permission_internet_access_title">Internet access</string>
     <string name="permission_contacts_title">Contacts</string>
     <string name="permission_contacts_summary">Sending contacts to gadgets</string>
@@ -5720,7 +5766,7 @@ The result is the average of all the measurements.</string>
     <string name="discharge_interval_5">Discharge interval 5</string>
     <string name="power_w">Power in W</string>
     <string name="output_power_grid">Output power to grid in W</string>
-    <string name="manual_discharge_summary">when disabled, this assumes intelligent discharge controlled by an external power meter (not supported by Gadgetbridge)</string>
+    <string name="manual_discharge_summary">When disabled, intelligent discharge controlled by an external power meter is assumed (not supported by Gadgetbridge).</string>
     <string name="manual_discharge">Manual discharge intervals</string>
     <string name="summary_battery_discharge_intervals_set">Send configuration below to device</string>
     <string name="battery_minimum_charge">Minimum battery charge in %</string>
@@ -5740,16 +5786,16 @@ The result is the average of all the measurements.</string>
     <string name="pref_garmin_fake_oauth_summary">Fixes some functions such as weather and AGPS updates without connecting to the official app every 90 days.</string>
     <string name="gree_controller_host">Host</string>
     <string name="gree_pair_info">You are about to pair with %1$s (%2$s). Please enter the Wi-Fi and host server information for pairing. See the website for more information.</string>
-    <string name="gree_pair_status_success">Pairing success.\n\nBind key: %s</string>
+    <string name="gree_pair_status_success">Pairing succeeded.\n\nBind key: %s</string>
     <string name="gree_pair_status_failure">Pairing failed: %s</string>
-    <string name="gree_pair_clipboard">Device name: %1$s\nMac address: %2$s\nBind key: %3$s</string>
+    <string name="gree_pair_clipboard">Device name: %1$s\nMAC address: %2$s\nBind key: %3$s</string>
     <string name="earfun_transparency_mode">Transparency mode</string>
     <string name="earfun_anc_mode">ANC mode</string>
     <string name="earfun_anc_mode_strong">Strong ANC</string>
     <string name="earfun_anc_mode_balanced">Balanced ANC</string>
     <string name="earfun_anc_mode_ai_environment_adaptive">AI Environment Adaptive ANC</string>
     <string name="earfun_anc_mode_ai_ear_adaptive">AI Ear Adaptive ANC</string>
-    <string name="earfun_anc_mode_wind_noise_cancelling">Wind Noise Cancelling</string>
+    <string name="earfun_anc_mode_wind_noise_cancelling">Wind Noise Canceling</string>
     <string name="earfun_tap_action_noise_control_all_modes">Noise Control (All Modes)</string>
     <string name="earfun_tap_action_noise_control_normal_wind">Noise Control (Normal, Wind Noise)</string>
     <string name="earfun_tap_action_noise_control_normal_ambient">Noise Control (Normal, Ambient Sound)</string>
@@ -5788,12 +5834,12 @@ The result is the average of all the measurements.</string>
     <string name="ultrahuman_breathing_start">Start</string>
     <string name="ultrahuman_breathing_stop">Stop</string>
     <string name="ultrahuman_unhandled_error_response">unhandled response %2$#02x %3$#02x for operation %1$#02x</string>
-    <string name="ultrahuman_unhandled_operation_response">unhandled operation response %s</string>
+    <string name="ultrahuman_unhandled_operation_response">unhandled operation response %1$s</string>
     <string name="ultrahuman_exercise_time_format" translatable="false">%1$02d:%2$02d:%3$02d</string>
-    <string name="ultrahuman_exercise_hr_format" translatable="false">%d</string>
+    <string name="ultrahuman_exercise_hr_format" translatable="false">%1$d</string>
     <string name="ultrahuman_exercise_temperature_format" translatable="false">%.3f</string>
-    <string name="ultrahuman_exercise_hrv_format" translatable="false">%d</string>
-    <string name="ultrahuman_exercise_charge" translatable="false">%d%%</string>
+    <string name="ultrahuman_exercise_hrv_format" translatable="false">%1$d</string>
+    <string name="ultrahuman_exercise_charge" translatable="false">%1$d%%</string>
     <string name="unit_celsius">℃</string>
     <string name="unit_fahrenheit">℉</string>
     <string name="unit_hours">h</string>
@@ -5823,7 +5869,7 @@ The result is the average of all the measurements.</string>
     <string name="huawei_stress_calibrate_in_progress">Stress calibration already in progress</string>
     <string name="huawei_stress_calibrate_done">Stress calibration is done</string>
     <string name="huawei_stress_calibrate_error">Stress calibration error</string>
-    <string name="huawei_stress_calibrate_information">For optimal results rest for a while before starting a test and keep still during the test. \n Fasten the device tightly, with the screen facing up and the sensor in direct contact with your skin.</string>
+    <string name="huawei_stress_calibrate_information">For optimal results, rest for a while before starting the test and keep still during it.\nFasten the device tightly, with the screen facing up and the sensor in direct contact with your skin.</string>
     <string name="huawei_stress_calibrate_start">Start</string>
     <string name="huawei_stress_calibrate_finish">Finish</string>
     <string name="huawei_stress_calibrate_again">Calibrate again</string>
@@ -5832,12 +5878,12 @@ The result is the average of all the measurements.</string>
     <string name="banglejs_notification_missed_call_source">Incoming call</string>
     <string name="banglejs_notification_missed_call_suppressed_caller_id">Unknown caller. ID is suppressed</string>
     <string name="huawei_voice_boost">Voice Boost</string>
-    <string name="huawei_better_audio_quality_title">Prioritise better audio quality.</string>
+    <string name="huawei_better_audio_quality_title">Prioritize better audio quality.</string>
     <string name="huawei_better_audio_quality_summary">Enable better audio codecs (LDAC). This should improve sound quality, but it increases power consumption and can cause delays.</string>
     <string name="huawei_adaptive_volume_title">Adaptive Volume</string>
     <string name="huawei_adaptive_volume_summary">Automatically adjust volume based on your environment. (Increases power usage)</string>
     <string name="huawei_extra_media_volume_title">Extra media volume</string>
-    <string name="huawei_extra_media_volume_summary">Increase the maximum media volume. This may affect audio quality. May damage hearing.</string>
+    <string name="huawei_extra_media_volume_summary">Increasing the maximum media volume may affect audio quality and damage your hearing.</string>
     <string name="maps">Maps</string>
     <string name="map">Map</string>
     <string name="workout_charts">Workout Charts</string>
@@ -5846,7 +5892,7 @@ The result is the average of all the measurements.</string>
     <string name="workout_tab_details">Details</string>
     <string name="maps_settings">Maps settings</string>
     <string name="maps_download_title">Download Maps</string>
-    <string name="maps_download_summary">Click here to download map files. They should be saved to the folder selected in the preference below.</string>
+    <string name="maps_download_summary">Tap here to download map files. They will be saved in the folder selected in the preference below.</string>
     <string name="maps_track_color_title">Track color</string>
     <string name="maps_files">Map files</string>
     <string name="maps_folder_empty">No files found in the selected folder</string>
@@ -5854,12 +5900,12 @@ The result is the average of all the measurements.</string>
     <string name="elevation_correction">Elevation correction</string>
     <string name="elevation_correction_summary">Replace the altitude of workouts with values from SRTM elevation tiles stored on this phone. This fixes a drifting barometer or noisy GPS altitude, and the ascent is recomputed from the corrected profile.</string>
     <string name="pref_elevation_correction_enabled_title">Correct altitude from tiles</string>
-    <string name="pref_elevation_correction_enabled_summary">Workouts of this device take their altitude and ascent from the elevation tiles. A workout the tiles do not fully cover, on terrain too steep for its GPS accuracy, or on water, in the air or on stairs keeps its own altitudes</string>
-    <string name="elevation_correction_per_device_summary">Switched on per device, under its settings › Workout. A device with a barometer usually records a better profile than the tiles</string>
+    <string name="pref_elevation_correction_enabled_summary">This setting uses elevation tiles for a device\'s recorded altitude and ascent. If the tiles do not fully cover a workout, or if GPS data is too imprecise (for example, on steep terrain, water, in the air, or on stairs), the device\'s recorded altitudes are used instead.</string>
+    <string name="elevation_correction_per_device_summary">Enable this separately for each device under its settings › Workout. Devices with a barometer usually record a more accurate elevation profile than the tiles.</string>
     <string name="elevation_tiles_download_title">Where to get tiles</string>
     <string name="elevation_tiles_download_summary">SRTM .hgt tiles of 1 or 3 arc-seconds, one per one-degree cell, named like N45E007.hgt</string>
     <string name="elevation_tiles_import_title">Import elevation tile</string>
-    <string name="elevation_tiles_import_summary">An .hgt file, or a .zip holding one or more</string>
+    <string name="elevation_tiles_import_summary">Select an .hgt file or a .zip file containing one or more .hgt files.</string>
     <string name="elevation_tiles">Elevation tiles</string>
     <string name="elevation_tiles_empty">No elevation tiles yet. Gadgetbridge does not download them: get the tiles for your area and import them here.</string>
     <string name="elevation_tile_details">%1$s • %2$s</string>
@@ -5878,17 +5924,20 @@ The result is the average of all the measurements.</string>
     <string name="pref_display_enabled_all_day_title">Enabled all day</string>
     <string name="pref_display_enabled_all_day_summary">Enable the display the whole day. Disable to select specific times below</string>
     <string name="notifications_app_icon_upload">Upload Notification App Icon</string>
-    <string name="notifications_app_icon_info">Select applications and press Upload to device. Any previously uploaded icons may be replaced. Current device limitations unknown.</string>
+    <string name="notifications_app_icon_info">Select applications and press Upload to device. Any previously uploaded icons may be replaced. Current device limitations are unknown.</string>
     <string name="notifications_app_icon_upload_to_device">Upload to device</string>
     <string name="notifications_app_icon_nothing_selected">Select at least one app to upload</string>
-    <string name="notifications_app_icon_uploading">The icons will be uploaded in the background. You can close this activity</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Are you sure you want to upload %1$d app icons?</string>
+    <string name="notifications_app_icon_uploading">The icons will be uploaded in the background. You can close this activity.</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="one">Are you sure you want to upload %1$d app icon?</item>
+        <item quantity="other">Are you sure you want to upload %1$d app icons?</item>
+    </plurals>
     <string name="notifications_app_icon_uploading_limit_reached">The limit for uploading app icons has been reached.</string>
     <string name="pref_notifications_app_icon_upload_title">Upload notification app icons</string>
     <string name="pref_notifications_app_icon_upload_summary">Upload notification app icons to device</string>
     <string name="pref_huawei_activity_reminders">Activity reminders</string>
     <string name="pref_huawei_activity_reminder_stand_title">Stand</string>
-    <string name="pref_huawei_activity_reminder_stand_summary">Get a reminder to get up if you haven\'t gotten up in 1 hour</string>
+    <string name="pref_huawei_activity_reminder_stand_summary">Get a reminder to stand if you have not stood for an hour.</string>
     <string name="pref_huawei_activity_reminder_progress_title">Progress</string>
     <string name="pref_huawei_activity_reminder_progress_summary">Get reminders about Activity Ring progress</string>
     <string name="pref_huawei_activity_reminder_goal_reached_title">Goal Reached</string>
@@ -5899,22 +5948,22 @@ The result is the average of all the measurements.</string>
     <string name="pref_even_realities_g1_screen_depth_title">Screen Depth</string>
     <string name="pref_even_realities_g1_screen_depth_summary">Changes the binocular separation and apparent depth of the display</string>
     <string name="pref_even_realities_g1_screen_activation_angle_enable_title">Show on Head Up</string>
-    <string name="pref_even_realities_g1_screen_activation_angle_enable_summary">Enable auto showing the dashboard when the wearer looks up</string>
+    <string name="pref_even_realities_g1_screen_activation_angle_enable_summary">Automatically show the dashboard when the wearer looks up</string>
     <string name="pref_even_realities_g1_screen_activation_angle_title">Activation Angle</string>
     <string name="pref_even_realities_g1_screen_activation_angle_summary">Changes how high the wearer needs to lift their head for the dashboard to be shown</string>
     <string name="pref_even_realities_g1_screen_calibrate_angle_title">Calibrate Angle</string>
-    <string name="pref_even_realities_g1_screen_calibrate_angle_summary">Zeroes the angle of the glasses, look straight ahead and tap here</string>
+    <string name="pref_even_realities_g1_screen_calibrate_angle_summary">Zero the glasses\' angle: look straight ahead and tap here.</string>
     <string name="pref_even_realities_g1_touch_double_left_title">Double tap left</string>
-    <string name="pref_even_realities_g1_touch_double_left_summary">When the left touchpad is double tapped, take this action: %s</string>
+    <string name="pref_even_realities_g1_touch_double_left_summary">Double-tap the left touchpad to: %1$s</string>
     <string name="pref_even_realities_g1_touch_double_right_title">Double tap right</string>
-    <string name="pref_even_realities_g1_touch_double_right_summary">When the right pad is double tapped, take this action: %s</string>
+    <string name="pref_even_realities_g1_touch_double_right_summary">Double-tap the right touchpad to: %1$s</string>
     <string name="pref_even_realities_g1_touch_long_left_title">Long press left</string>
-    <string name="pref_even_realities_g1_touch_long_left_summary">When the left touchpad is long pressed, take this action: %s</string>
+    <string name="pref_even_realities_g1_touch_long_left_summary">Long-press the left touchpad to: %1$s</string>
     <string name="pref_even_realities_g1_touch_long_right_title">Long press right</string>
-    <string name="pref_even_realities_g1_touch_long_right_summary">When the right pad is long pressed, take this action: %s</string>
+    <string name="pref_even_realities_g1_touch_long_right_summary">Long-press the right touchpad to: %1$s</string>
     <string name="even_realities_frame_shape_G1A">G1A/Round</string>
     <string name="even_realities_frame_shape_G1B">G1B/Square</string>
-    <string name="even_realities_frame_color_grey">Grey</string>
+    <string name="even_realities_frame_color_grey">Gray</string>
     <string name="even_realities_frame_color_brown">Brown</string>
     <string name="even_realities_frame_color_green">Green</string>
     <string name="even_realities_frame_description">%1$s %2$s (%3$s: %4$s)</string>
@@ -5943,12 +5992,12 @@ The result is the average of all the measurements.</string>
     <string name="pref_aawireless_auto_standby_enabled">Auto standby enabled</string>
     <string name="pref_aawireless_auto_standby_device">Auto standby device</string>
     <string name="pref_aawireless_auto_standby_summary">Automatically enable standby mode when the selected device is not connected to the phone. Enable this if the USB port in your car has power when the car is off.</string>
-    <string name="pref_aawireless_auto_video_focus_summary">Automatically open Android Auto when connected, skipping the manual screen prompt. Might not work on all cars.</string>
+    <string name="pref_aawireless_auto_video_focus_summary">Automatically open Android Auto when connected, skipping the manual screen prompt. This may not work on all cars.</string>
     <string name="pref_aawireless_auto_video_focus_title">Auto-start Android Auto</string>
     <string name="pref_aawireless_developer_mode_summary">Enable for app development</string>
     <string name="pref_aawireless_disable_media_sink_summary">Allow media playback through a different Bluetooth device</string>
     <string name="pref_aawireless_disable_media_sink_title">Disable media sink</string>
-    <string name="pref_aawireless_disable_tts_sink_summary">Allow speech instructions to through a different Bluetooth device</string>
+    <string name="pref_aawireless_disable_tts_sink_summary">Allow speech instructions to be played through a different Bluetooth device</string>
     <string name="pref_aawireless_disable_tts_sink_title">Disable TTS sink</string>
     <string name="pref_aawireless_dongle_mode_summary">Use the native dongle logic for Android Auto. This may help with Bluetooth hands-free connectivity issues. When enabled, manual phone switching is not possible.</string>
     <string name="pref_aawireless_dongle_mode_title">Dongle mode</string>
@@ -5960,7 +6009,7 @@ The result is the average of all the measurements.</string>
     <string name="pref_aawireless_remove_tap_restriction_title">Remove tap restriction</string>
     <string name="pref_aawireless_start_fix_summary">Workaround - enable this if the LED is solid blue, but Android Auto is not starting</string>
     <string name="pref_aawireless_start_fix_title">Start fix</string>
-    <string name="pref_aawireless_vag_crash_fix_summary">Fix crash on VAG Technisat units during song skip/pause. Do not enable on other cars, may cause glitches.</string>
+    <string name="pref_aawireless_vag_crash_fix_summary">Fix crashes on VAG Technisat units when skipping or pausing songs. Do not enable this for other cars; it may cause glitches.</string>
     <string name="pref_aawireless_vag_crash_fix_title">VAG crash fix</string>
     <string name="single_click">Single click</string>
     <string name="switch_to_phone">Switch to %1$s</string>
@@ -5970,7 +6019,7 @@ The result is the average of all the measurements.</string>
     <string name="wifi_frequency_2_4_ghz">2.4 GHz</string>
     <string name="wifi_frequency_5_ghz">5 GHz</string>
     <string name="wifi_frequency">Wi-Fi Frequency</string>
-    <string name="pref_calendar_amount_events_to_sync_title">Amount of calendar events to synchronize</string>
+    <string name="pref_calendar_amount_events_to_sync_title">Number of calendar events to synchronize</string>
     <string name="pref_calendar_maximum_title_characters_title">Maximum characters in event title</string>
     <string name="pref_calendar_maximum_description_characters_title">Maximum characters in event description</string>
     <string name="pref_calendar_target_app_title">Target app on watch for calendar events</string>
@@ -6010,7 +6059,7 @@ The result is the average of all the measurements.</string>
     <string name="pref_title_time_interval">Time interval</string>
     <string name="pref_summary_time_interval">Restrict to specific intervals</string>
     <string name="prefs_key_enable_deprecated_notificationcollectormonitor_title">Enable the deprecated Notification Collector Monitor Service</string>
-    <string name="prefs_key_enable_deprecated_notificationcollectormonitor_summary">Forces the usage of a second foreground service to keep the Notification monitor alive, activate this option if Gadgetbridge stops receiving notifications.\nPlease note that it might cause a second persistent notification to be shown.\nRestart the application after toggling.</string>
+    <string name="prefs_key_enable_deprecated_notificationcollectormonitor_summary">Force the use of a second foreground service to keep the Notification Monitor alive. Enable this if Gadgetbridge stops receiving notifications. This may cause a second persistent notification to appear.\nRestart the app after changing this setting.</string>
     <string name="pref_printer_print_received_text">Print text shared to Gadgetbridge</string>
     <string name="error_queue_is_dead">GB\'s processing queue is dead</string>
     <string name="error_sender_is_dead">GB\'s sender thread is dead</string>
@@ -6101,7 +6150,7 @@ The result is the average of all the measurements.</string>
     <string name="bluetooth_paired_devices">Paired Devices</string>
     <string name="connect">Connect</string>
     <string name="pref_new_sync_protocol_title">New sync protocol</string>
-    <string name="pref_new_sync_protocol_summary">Enable this if some information is not being fetched. Experimental and potentially unstable.</string>
+    <string name="pref_new_sync_protocol_summary">Enable this if some information is not being fetched. This feature is experimental and may be unstable.</string>
     <string name="auto_export_last_execution">Last execution</string>
     <string name="auto_export_next_execution">Next execution</string>
     <string name="work_info_status_running">Running</string>
@@ -6109,15 +6158,15 @@ The result is the average of all the measurements.</string>
     <string name="work_info_status_succeeded">Succeeded</string>
     <string name="work_info_status_failed">Failed</string>
     <string name="work_info_status_blocked">Blocked</string>
-    <string name="work_info_status_cancelled">Cancelled</string>
+    <string name="work_info_status_cancelled">Canceled</string>
     <string name="work_info_running_percentage">%1$s (%2$d%%)</string>
     <string name="datetime_in_the_future">%1$s (in %2$s)</string>
     <string name="datetime_in_the_past">%1$s (%2$s ago)</string>
     <string name="rotate_screen">Rotate screen</string>
     <string name="filter_charts">Filter charts</string>
-    <string name="recovery_heart_rate">Recovery Heart rate</string>
+    <string name="recovery_heart_rate">Recovery heart rate</string>
     <string name="huawei_send_gps_and_time_title">Send GPS and Time to device</string>
-    <string name="huawei_send_gps_and_time_summary">Send GPS and Time to device for weather and search stars optimization. Location should be set in the settings</string>
+    <string name="huawei_send_gps_and_time_summary">Send GPS coordinates and time to the device to improve weather and star-search functions. Set your location in Settings.</string>
     <string name="garmin_mlr_protocol">Multi-Link Reliable Protocol</string>
     <string name="garmin_prg_transfer_mlr_title">Install PRG files using MLR</string>
     <string name="garmin_prg_transfer_mlr_summary">Faster file transfer, but might be unstable.</string>
@@ -6143,21 +6192,21 @@ The result is the average of all the measurements.</string>
     <string name="pref_huawei_health_features_config_title">Health features config</string>
     <string name="pref_huawei_health_features_config_summary">Configure extended health features.</string>
     <string name="pref_huawei_features_config_info_title">Enable additional health features</string>
-    <string name="pref_huawei_features_config_info_summary">Enabling the settings below will activate additional health features on your device. For example, emotional or ECG.\nNOTE: The available features depend on the device.</string>
+    <string name="pref_huawei_features_config_info_summary">Enabling the settings below will activate additional health features on your device, such as emotional health monitoring or ECG measurements.\nNOTE: The available features depend on the device.</string>
     <string name="pref_huawei_features_config_warning_title">Send country code and features config to the device.</string>
-    <string name="pref_huawei_features_config_warning_summary">Warning: Enabling these settings when both Gadgetbridge and the vendor app are in use can cause issues with the vendor app and device functionality or can not affect current device abilities at all. Setting incorrect country can affect other device settings, such as the region-based frequency configuration etc. Enable at your own risk.\nDevice reconnect is required.</string>
+    <string name="pref_huawei_features_config_warning_summary">Warning: If you use both Gadgetbridge and the vendor app, enabling these settings may cause issues with the vendor app or affect device functionality. Some settings may have no effect on your device. An incorrect country code can affect other device settings, such as region-specific frequency settings. Enable at your own risk.\nA device reconnect is required.</string>
     <string name="pref_huawei_send_country_code_title">Send country code</string>
-    <string name="pref_huawei_send_country_code_summary">Send country code to the device.\n Attention: country code should be set</string>
+    <string name="pref_huawei_send_country_code_summary">Send the country code to the device.\nNote: Make sure the country code is set.</string>
     <string name="pref_huawei_country_code_title">Country code</string>
     <string name="pref_huawei_force_features_settings_title">Force to show country-restricted settings</string>
-    <string name="pref_huawei_force_features_settings_summary">Force to show the country specific settings in the Gadgetbridge app.\n Warning: Gadgetbridge will display the settings reported by your device as supported. Please note that some settings may be restricted by the vendor app on your device and may not work, or may work incorrect.</string>
+    <string name="pref_huawei_force_features_settings_summary">Force the app to show country-specific settings.\nWarning: Gadgetbridge will display the settings your device reports as supported. Some settings may be restricted by the vendor app and may not work, or may work incorrectly.</string>
     <string name="pref_huawei_pulse_wave_arrhythmia">Pulse wave arrhythmia</string>
     <string name="pref_huawei_pulse_wave_arrhythmia_enable_title">Enable pulse wave arrhythmia</string>
     <string name="pref_huawei_pulse_wave_arrhythmia_enable_summary">Activate Pulse wave arrhythmia on the device</string>
     <string name="pref_huawei_pulse_wave_arrhythmia_automatic_title">Automatic arrhythmia detection</string>
     <string name="pref_huawei_pulse_wave_arrhythmia_automatic_summary">The device will automatically monitor your heart rate.</string>
     <string name="pref_huawei_pulse_wave_arrhythmia_alert_title">Arrhythmia alert</string>
-    <string name="pref_huawei_pulse_wave_arrhythmia_alert_summary">Receive alert when your heart rate is abnormal</string>
+    <string name="pref_huawei_pulse_wave_arrhythmia_alert_summary">Receive an alert when your heart rate is abnormal</string>
     <string name="pref_screen_ecg">ECG</string>
     <string name="pref_huawei_ecg_activate_title">Activate ECG</string>
     <string name="pref_huawei_ecg_activate_summary">Activate or deactivate ECG on the device</string>
@@ -6196,7 +6245,7 @@ The result is the average of all the measurements.</string>
     <string name="internet_firewall_action">Action</string>
     <string name="internet_firewall_allow">Allow</string>
     <string name="internet_firewall_block">Block</string>
-    <string name="internet_firewall_no_domains">No domain rules found. Default action: %s</string>
+    <string name="internet_firewall_no_domains">No domain rules found. Default action: %1$s</string>
     <string name="internet_firewall_add_domain">Add domain</string>
     <string name="internet_firewall_note_subdomain">Domains must include the full subdomain, without protocol. For example: \"subdomain.example.org\".</string>
     <string name="internet_firewall_edit_domain">Edit domain</string>
@@ -6240,11 +6289,11 @@ The result is the average of all the measurements.</string>
     <string name="wifi_ftp_state_starting_ftp_server">Starting the FTP file server on the device…</string>
     <string name="wifi_ftp_state_connected">Connected</string>
     <string name="wifi_ftp_explainer_title">Wi-Fi file transfer</string>
-    <string name="wifi_ftp_explainer">To transfer files, Gadgetbridge starts a Wi-Fi hotspot on the device, and the Internet Helper connects the phone to it. Android asks you to confirm this connection.\n\nWhile the connection is open, the phone can disconnect from other Wi-Fi networks, and the device uses more battery. The connection will be closed automatically when you leave the screen. You can also close it from the notification.</string>
+    <string name="wifi_ftp_explainer">To transfer files, Gadgetbridge starts a Wi-Fi hotspot on the device, and the Internet Helper connects the phone to it. Android asks you to confirm the connection.\n\nWhile connected, the phone may disconnect from other Wi-Fi networks, and the device uses more battery. The connection closes automatically when you leave this screen. You can also close it from the notification.</string>
     <string name="wifi_ftp_turn_on_wifi">Turn on Wi-Fi</string>
     <string name="wifi_ftp_progress_step">%1$s (%2$d/%3$d)</string>
     <string name="dji_wifi_state_opening_control_channel">Connecting to the camera…</string>
-    <string name="dji_wifi_error_credentials">The camera did not send the name and password for its Wi-Fi</string>
+    <string name="dji_wifi_error_credentials">The camera did not send its Wi-Fi network name and password.</string>
     <string name="dji_wifi_error_control_channel">The camera did not answer over Wi-Fi</string>
     <string name="photo_gallery">Gallery</string>
     <string name="gallery_filter_all">All</string>
@@ -6331,24 +6380,24 @@ The result is the average of all the measurements.</string>
 
     <string name="activity_send_waypoint_device">Device</string>
     <string name="activity_send_waypoint_elevation">Elevation</string>
-    <string name="activity_send_waypoint_elevation_label">Elevation (%s)</string>
-    <string name="activity_send_waypoint_elevation_number">elevation must be empty or a number</string>
-    <string name="activity_send_waypoint_elevation_range_imperial">elevation must be between -1\'600 ft and +38\'713 ft</string>
-    <string name="activity_send_waypoint_elevation_range_metric">elevation must be between -500m and +11\'800m</string>
+    <string name="activity_send_waypoint_elevation_label">Elevation (%1$s)</string>
+    <string name="activity_send_waypoint_elevation_number">Elevation must be empty or a number</string>
+    <string name="activity_send_waypoint_elevation_range_imperial">Elevation must be between -1,600 ft and +38,713 ft</string>
+    <string name="activity_send_waypoint_elevation_range_metric">Elevation must be between -500 m and +11,800 m</string>
     <string name="activity_send_waypoint_feet">feet</string>
-    <string name="activity_send_waypoint_latitude_missing">latitude is empty</string>
-    <string name="activity_send_waypoint_latitude_number">latitude must be a number</string>
-    <string name="activity_send_waypoint_latitude_range">latitude must be between -90° and +90°</string>
-    <string name="activity_send_waypoint_longitude_missing">longitude is empty</string>
-    <string name="activity_send_waypoint_longitude_number">longitude must be a number</string>
-    <string name="activity_send_waypoint_longitude_range">longitude must be between -180° and +180°</string>
+    <string name="activity_send_waypoint_latitude_missing">Latitude is empty</string>
+    <string name="activity_send_waypoint_latitude_number">Latitude must be a number</string>
+    <string name="activity_send_waypoint_latitude_range">Latitude must be between -90° and +90°</string>
+    <string name="activity_send_waypoint_longitude_missing">Longitude is empty</string>
+    <string name="activity_send_waypoint_longitude_number">Longitude must be a number</string>
+    <string name="activity_send_waypoint_longitude_range">Longitude must be between -180° and +180°</string>
     <string name="activity_send_waypoint_meter">meter</string>
     <string name="activity_send_waypoint_name">Name</string>
     <plurals name="activity_send_waypoint_name_length">
-                <item quantity="one">name is %d character too long</item>
-                <item quantity="other">name is %d characters too long</item>
+                <item quantity="one">The name is %d character too long</item>
+                <item quantity="other">The name is %d characters too long</item>
     </plurals>
-    <string name="activity_send_waypoint_name_missing">name is empty</string>
+    <string name="activity_send_waypoint_name_missing">Name is empty</string>
     <string name="activity_send_waypoint_paste">Paste</string>
     <string name="activity_send_waypoint_paste_hint">Paste or share coordinates, a geo: link or a Plus Code (8FVC9G8F+6X).</string>
     <string name="activity_send_waypoint_titel">Send Waypoint</string>
@@ -6367,11 +6416,11 @@ The result is the average of all the measurements.</string>
     <string name="pref_health_connect_settings">Health Connect Settings</string>
     <string name="pref_health_connect_settings_summary">Open Android Health Connect settings</string>
     <string name="pref_health_connect_request_permissions_summary">Some permissions are not granted. Tap to request them.</string>
-    <string name="pref_health_connect_disable_notice">To disable Health Connect Export, remove all permissions of Gadgetbridge from the Health Connect App</string>
+    <string name="pref_health_connect_disable_notice">To disable Health Connect export, remove all Gadgetbridge permissions in the Health Connect app.</string>
     <string name="pref_health_connect_sync_notice">Depending on the amount of data, a Health Connect sync might take several minutes.</string>
     <string name="pref_health_connect_device_selection">Select devices</string>
-    <string name="pref_health_connect_device_selection_summary">Select which devices to include the data from for sharing with Health Connect</string>
-    <string name="health_connect_unsupported">Health Connect not supported on this Android Version</string>
+    <string name="pref_health_connect_device_selection_summary">Choose which devices\' data to share with Health Connect.</string>
+    <string name="health_connect_unsupported">Health Connect not supported on this Android version</string>
     <string name="health_connect_update_required">Health Connect Provider Update Required</string>
     <string name="health_connect_settings_open_error">Could not open Health Connect\'s settings screen. Please try opening the Health Connect app manually.</string>
     <string name="pref_health_connect_sync_on_event_title">Sync after device sync</string>
@@ -6388,10 +6437,10 @@ The result is the average of all the measurements.</string>
     <string name="health_connect_permission_changed">Health Connect permissions changed.</string>
     <string name="health_connect_no_devices_selected">No devices selected for Health Connect sync.</string>
     <string name="health_connect_no_permissions">No Health Connect permissions granted. Cannot sync.</string>
-    <string name="health_connect_finished">Finished Health Connect Data Sync for all selected devices.</string>
-    <string name="health_connect_finished_no_data">Finished Health Connect Data Sync (No data available to sync)</string>
-    <string name="health_connect_finished_with_stats">Finished Health Connect Data Sync (%1$s)</string>
-    <string name="health_connect_finished_with_stats_and_errors">Finished Health Connect Data Sync (%1$s) [Errors: %2$s]</string>
+    <string name="health_connect_finished">Health Connect data sync finished for all selected devices.</string>
+    <string name="health_connect_finished_no_data">Health Connect data sync finished (no data available to sync).</string>
+    <string name="health_connect_finished_with_stats">Health Connect data sync finished (%1$s).</string>
+    <string name="health_connect_finished_with_stats_and_errors">Health Connect data sync finished (%1$s) [errors: %2$s].</string>
     <string name="health_connect_finished_with_errors">Health Connect Sync experienced errors, some data will not be available.</string>
     <string name="health_connect_syncing">Syncing…</string>
     <string name="notification_channel_health_connect_sync_name">Health Connect Sync</string>
@@ -6415,7 +6464,7 @@ The result is the average of all the measurements.</string>
     <string name="health_connect_sync_now_message">Do you want to start synchronizing your data to Health Connect now?</string>
     <string name="health_connect_sync_now">Sync Now</string>
     <string name="health_connect_sync_later">Sync Later</string>
-    <string name="health_connect_prompt_full_dao_reset">All Health Connect permissions for Gadgetbridge have been revoked. Did you also remove all Data? If yes, resetting the sync history will allow to re-sync all old data if you give permissions again.</string>
+    <string name="health_connect_prompt_full_dao_reset">All Health Connect permissions for Gadgetbridge have been revoked. Did you also delete all data from Health Connect? If so, resetting the sync history will allow you to sync old data again if you grant permissions.</string>
     <string name="health_connect_reset_sync_history">Reset Sync History</string>
     <string name="health_connect_keep_sync_history">Keep Sync History</string>
     <string name="health_connect_exception">Health Connect Data Sync: </string>
@@ -6502,7 +6551,7 @@ The result is the average of all the measurements.</string>
     <string name="prefs_online_fitness_trackers_title">Online fitness trackers</string>
     <string name="prefs_online_fitness_trackers_summary">Configure how to reach and use online fitness trackers</string>
     <string name="warning_network_required_title">Network required</string>
-    <string name="warning_network_required_summary">These integrations requires network connectivity. Please install and enable the internet helper add-on app.</string>
+    <string name="warning_network_required_summary">These integrations require network connectivity. Please install and enable the Internet Helper add-on app.</string>
     <!-- %1$s in the pref_service_* strings is the name of an online fitness tracker -->
     <string name="pref_service_status_title">%1$s status</string>
     <string name="pref_service_log_in_title">Log in to %1$s</string>
@@ -6512,7 +6561,7 @@ The result is the average of all the measurements.</string>
     <string name="pref_service_log_out_title">Log out of %1$s</string>
     <string name="pref_service_auto_upload_title">Auto-upload to %1$s</string>
     <string name="pref_service_auto_upload_summary">Automatically upload newly synced workouts to %1$s</string>
-    <string name="pref_service_log_out_summary">Tap here to log out, this disables the integration</string>
+    <string name="pref_service_log_out_summary">Tap here to log out. This will disable the integration.</string>
     <string name="pref_info_endurain_status_title">Endurain status</string>
     <string name="pref_endurain_log_in_title">Log in to Endurain</string>
     <string name="pref_endurain_log_in_summary">Tap here to enter the Endurain server and log in</string>
@@ -6526,8 +6575,8 @@ The result is the average of all the measurements.</string>
     <string name="service_setup_mfa_code">MFA code</string>
     <string name="service_setup_next">Next</string>
     <string name="service_logged_in">Logged in</string>
-    <string name="service_logged_in_to">Logged in to %s</string>
-    <string name="service_setup_missing_information">Please fill both fields</string>
+    <string name="service_logged_in_to">Logged in to %1$s</string>
+    <string name="service_setup_missing_information">Please fill in both fields.</string>
     <string name="service_name_endurain" translatable="false">Endurain</string>
     <string name="service_name_wanderer" translatable="false">Wanderer</string>
     <string name="endurain_uploading_started">Uploading to Endurain…</string>
@@ -6544,7 +6593,10 @@ The result is the average of all the measurements.</string>
     <string name="pref_category_endurain" translatable="false">Endurain</string>
     <string name="pref_category_wanderer" translatable="false">Wanderer</string>
     <string name="activity_detail_upload_to_wanderer">Upload GPX to Wanderer</string>
-    <string name="select_at_least_option">Please select at least %1$d option</string>
+    <plurals name="select_at_least_option">
+        <item quantity="one">Please select at least %1$d option</item>
+        <item quantity="other">Please select at least %1$d options</item>
+    </plurals>
 
     <!-- Auto-upload to online fitness trackers -->
     <string name="pref_endurain_auto_upload_title">Auto-upload to Endurain</string>
@@ -6555,7 +6607,7 @@ The result is the average of all the measurements.</string>
     <string name="auto_upload_timed_out">Upload timed out</string>
     <string name="auto_upload_failed_endurain">Endurain upload failed: %1$s</string>
     <string name="auto_upload_failed_wanderer">Wanderer upload failed: %1$s</string>
-    <string name="auto_upload_endurain_remote_edited">The workout changed, but the activity on Endurain was edited there and was left untouched</string>
+    <string name="auto_upload_endurain_remote_edited">The workout changed, but the activity edited on Endurain was left untouched.</string>
     <string name="auto_upload_endurain_remote_merged">The workout changed, but the activity on Endurain also holds data from another source and was left untouched</string>
     <string name="workout_upload_status_title">Upload status</string>
     <string name="workout_upload_status_uploaded">Uploaded</string>
@@ -6641,7 +6693,7 @@ The result is the average of all the measurements.</string>
     <string name="xiaomi_vibration_segment_add">Add segment</string>
     <string name="xiaomi_vibration_segment_on">Vibrate</string>
     <string name="xiaomi_vibration_segment_ms_hint">Duration (ms)</string>
-    <string name="xiaomi_vibration_segment_strength_hint">Strength (1-100)</string>
+    <string name="xiaomi_vibration_segment_strength_hint">Strength (1–100)</string>
     <string name="xiaomi_vibration_segment_remove">Remove segment</string>
     <string name="xiaomi_vibration_no_segments">Add at least one segment</string>
 
@@ -6656,7 +6708,7 @@ The result is the average of all the measurements.</string>
     <string name="qs_tile_setting">Setting</string>
     <string name="qs_tile_no_device_selected">None</string>
     <string name="qs_tile_no_preferences_supported">This device has no preferences supported by quick settings</string>
-    <string name="qs_tile_not_connected">%s not connected</string>
+    <string name="qs_tile_not_connected">%1$s not connected</string>
     <string name="qs_tile_allow_lockscreen">Allow from lock screen</string>
     <string name="qs_tile_allow_lockscreen_summary">Toggle this setting without unlocking the device</string>
     <string name="qs_tile_add_to_quick_settings">Add to Quick Settings</string>
@@ -6690,7 +6742,7 @@ The result is the average of all the measurements.</string>
     <string name="title_activity_cardo_control">Cardo Control</string>
     <string name="cardo_card_fm_radio">FM Radio</string>
     <string name="cardo_control_enable_radio">Enable Radio</string>
-    <string name="cardo_control_fm_autotune">Auto tune stations to presets</string>
+    <string name="cardo_control_fm_autotune">Auto-tune stations to presets</string>
     <string name="cardo_control_fm_confirm_autotune">Do you really want to proceed? Previously set stations will be overwritten.</string>
     <string name="cardo_control_fm_preset_title">Tune Presets</string>
     <string name="cardo_control_fm_preset_not_set">Empty Preset %1$d</string>
@@ -6742,7 +6794,7 @@ The result is the average of all the measurements.</string>
     <string name="ugreen_anc_mode_medium">Medium</string>
     <string name="ugreen_equalizer_treble">Treble</string>
     <string name="ugreen_game_mode_summary">Reduce audio latency for gaming and video</string>
-    <string name="ugreen_spatial_audio_summary">Enable immersive spatial sound effect</string>
+    <string name="ugreen_spatial_audio_summary">Enable immersive spatial sound effects</string>
     <string name="ugreen_high_quality">Hi-Res Audio Decoding</string>
     <string name="ugreen_high_quality_summary">Enable high-resolution audio decoding (LDAC)</string>
 
@@ -6835,7 +6887,7 @@ The result is the average of all the measurements.</string>
     <string name="workout_duration_power_above">Power above</string>
     <string name="workout_duration_power_below">Power below</string>
     <string name="workout_duration_button_press">Button press</string>
-    <string name="workout_duration_reps_plus">Extra Reps</string>
+    <string name="workout_duration_reps_plus">Extra reps</string>
     <string name="workout_duration_reps_plus_summary">Show a \"+\" after the target rep count - go beyond the target reps if you can.</string>
     <string name="workout_duration_swimming_send_off_time">Send-off time</string>
     <string name="workout_duration_swimming_css_send_off_time">CSS send-off time</string>
@@ -6911,8 +6963,8 @@ The result is the average of all the measurements.</string>
     <string name="workout_pool_length_25m">25 m</string>
     <string name="workout_pool_length_25yd">25 yd</string>
     <string name="workout_pool_length_50m">50 m</string>
-    <string name="workout_pool_length_33_1_3m">33 1/3 m</string>
-    <string name="workout_pool_length_33_1_3yd">33 1/3 yd</string>
+    <string name="workout_pool_length_33_1_3m">33 ⅓ m</string>
+    <string name="workout_pool_length_33_1_3yd">33 ⅓ yd</string>
 
     <string name="workout_field_step_type">Step type</string>
     <string name="workout_field_secondary_target">Secondary target</string>
@@ -7002,7 +7054,10 @@ The result is the average of all the measurements.</string>
     <string name="vendor_data_import_scanning">Reading the export file…</string>
     <string name="vendor_data_import_scan_failed">Failed to read the file. Make sure that you selected the zip file from the vendor, and that you did not extract it.</string>
     <string name="vendor_data_import_no_devices">The file contains no data that Gadgetbridge can import.</string>
-    <string name="vendor_data_import_select_device">The vendor data export contains %1$d devices, select the device whose data you want to import into %2$s.</string>
+    <plurals name="vendor_data_import_select_device">
+        <item quantity="one">The vendor data export contains %1$d device. Select the device whose data you want to import into %2$s.</item>
+        <item quantity="other">The vendor data export contains %1$d devices. Select the device whose data you want to import into %2$s.</item>
+    </plurals>
     <string name="vendor_data_import_running_other">An import into %1$s is already running.</string>
     <string name="vendor_data_import_model_mismatch">%1$s is not the same model as %2$s.</string>
     <string name="vendor_data_import_categories">Data to import</string>
@@ -7012,10 +7067,10 @@ The result is the average of all the measurements.</string>
     <string name="vendor_data_import_notification_title">Importing vendor data</string>
     <string name="vendor_data_import_finished">Import finished</string>
     <string name="vendor_data_import_failed">Import failed</string>
-    <string name="vendor_data_import_cancelled">Import cancelled</string>
+    <string name="vendor_data_import_cancelled">Import canceled</string>
     <string name="vendor_data_import_result">%1$s: %2$d imported, %3$d skipped, %4$d failed</string>
     <string name="vendor_data_import_garmin_step_1">Sign in to your Garmin account on the Garmin website.</string>
-    <string name="vendor_data_import_garmin_step_2">Go to Account › Data Management › Export Your Data, and select \"Request Data Export\"".</string>
+    <string name="vendor_data_import_garmin_step_2">Go to Account › Data Management › Export Your Data, and select \"Request Data Export\".</string>
     <string name="vendor_data_import_garmin_step_3">Your request will be submitted, and you will receive an email with a download link. The link usually arrives within 48 hours, but it can take up to 30 days to be sent.</string>
     <string name="vendor_data_import_garmin_step_4">Download the zip file to this phone. Do not extract it.</string>
     <string name="vendor_data_import_garmin_step_5">Select the zip file.</string>

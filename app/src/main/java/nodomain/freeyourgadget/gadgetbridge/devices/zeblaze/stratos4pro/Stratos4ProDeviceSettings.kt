@@ -225,7 +225,12 @@ internal fun stratos4ProDeviceSettings(
                 prefs.getString(Stratos4ProSettings.PREF_SCREEN_TIMEOUT_OPTIONS, "5,10,15,30,60")
                     .split(",")
                     .mapNotNull { it.trim().toIntOrNull() }
-                    .map { ListEntry.Text(it.toString(), GBApplication.getContext().getString(R.string.seconds_value_unit, it)) }
+                    .map {
+                        ListEntry.Text(
+                            it.toString(),
+                            GBApplication.getContext().resources.getQuantityString(R.plurals.seconds_value_unit, it, it)
+                        )
+                    }
             },
             defaultValue = "5",
         )

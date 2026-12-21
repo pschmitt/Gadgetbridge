@@ -423,7 +423,9 @@
     <string name="pref_title_auto_export_enabled">Esportazione automatica abilitata</string>
     <string name="pref_title_auto_export_location">Posizione di esportazione</string>
     <string name="pref_title_auto_export_interval">Intervallo di esportazione</string>
-    <string name="pref_summary_auto_export_interval">Esporta ogni %d ora/e</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Esporta ogni %d ora/e</item>
+    </plurals>
     <string name="unknown_state">Stato sconosciuto</string>
     <string name="prefs_title_heartrate_measurement_interval">Misurazione battito continua</string>
     <string name="interval_one_minute">ogni minuto</string>
@@ -522,7 +524,9 @@
     <string name="vertical">Verticale</string>
     <string name="watch9_pairing_tap_hint">Quando il tuo orologio vibra, scuotilo o premi il tasto.</string>
     <string name="notif_battery_low">%1$s batteria scarica</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Sincronizza ogni %d minuti</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Sincronizza ogni %d minuti</item>
+    </plurals>
     <string name="no_limit">Nessun limite</string>
     <string name="seconds_5">5 secondi</string>
     <string name="seconds_10">10 secondi</string>
@@ -1176,7 +1180,9 @@
     <string name="prefs_activity_monitoring_description">Aumenta automaticamente la cadenza di rilevamento della frequenza cardiaca quando la band rileva l\'esercizio fisico, per aumentare la precisione della cattura della frequenza cardiaca.</string>
     <string name="seconds_6">6 secondi</string>
     <string name="seconds_7">7 secondi</string>
-    <string name="info_connected_count">%d dispositivi connessi</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d dispositivi connessi</item>
+    </plurals>
     <string name="menuitem_personal_activity_intelligence">Intelligenza Attività Personale</string>
     <string name="menuitem_workout_history">Storico Allenamenti</string>
     <string name="menuitem_female_health">Salute femminile</string>
@@ -1286,7 +1292,9 @@
     <string name="prefs_ambient_volume">Volume ambiente</string>
     <string name="prefs_ambient_volume_left">Volume Ambiente Sinistra</string>
     <string name="prefs_ambient_volume_right">Volume Ambiente Destra</string>
-    <string name="gpx_receiver_files_received">File GPX ricevuto(i):</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">File GPX ricevuto(i): %1$d</item>
+    </plurals>
     <string name="fossil_hr_edit_action_delete">cancella</string>
     <string name="fossil_hr_new_action_cancel">annulla</string>
     <string name="fossil_hr_new_action">Nuova azione</string>
@@ -1310,7 +1318,9 @@
     <string name="nothing_prefs_inear_summary">Riproduci/pausa la musica a seconda che si indossino gli auricolari</string>
     <string name="activity_summary_detail_clear_gpx_track">Cancella traccia GPX</string>
     <string name="activity_summary_detail_editing_gpx_track">Modifica traccia GPX collegata</string>
-    <string name="notification_gps_text">Invio posizione GPS a %1$d dispositivi</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Invio posizione GPS a %1$d dispositivi</item>
+    </plurals>
     <string name="menuitem_nothing">Niente</string>
     <string name="fossil_hr_edit_action">Modifica azione</string>
     <string name="pref_title_equalizer_bass_boost">Potenziamento bassi</string>
@@ -1760,8 +1770,12 @@
     <string name="function_enabled">Attivata</string>
     <string name="activity_type_core_training">Allenamento Core</string>
     <string name="menuitem_volume">Volume</string>
-    <string name="sports_activity_confirm_delete_title">Elimina %d attività</string>
-    <string name="sports_activity_confirm_delete_description">Sei sicuro di voler eliminare %d attività\?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Elimina %d attività</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Sei sicuro di voler eliminare %d attività\?</item>
+    </plurals>
     <string name="accuracy">Precisione</string>
     <string name="balanced">Equilibrato</string>
     <string name="power_saving">Risparmio energetico</string>
@@ -2049,7 +2063,9 @@
     <string name="stress_relaxed">Rilassato</string>
     <string name="stress_high">Elevato</string>
     <string name="loyalty_cards_catima_permissions_title">Permessi mancanti</string>
-    <string name="loyalty_cards_syncing">Sincronizzando %d carte con il dispositivo</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">Sincronizzando %d carte con il dispositivo</item>
+    </plurals>
     <string name="title">Titolo</string>
     <string name="pref_summary_banglejs_phone_gps_network_only">Usa solo il fornitore di rete per determinare la posizione. Questo riduce il consumo di energia al costo della precisione. È necessaria una riconnessione.</string>
     <string name="pref_title_banglejs_phone_gps_update_interval">Intervallo di aggiornamento dati GPS</string>
@@ -2743,7 +2759,9 @@
     <string name="steps_distance_unit">%1$,.2f km</string>
     <string name="body_energy_legend_level">Livello Energia del Corpo</string>
     <string name="pref_title_calendar_lookahead">Numero di giorni di anticipo</string>
-    <string name="pref_summary_calendar_lookahead">Sincronizza fino a %1s giorni di eventi del calendario</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Sincronizza fino a %1s giorni di eventi del calendario</item>
+    </plurals>
     <string name="sleep_colored_stats_deep_avg">AVG Profonda</string>
     <string name="sleep_colored_stats_light_avg">AVG Leggera</string>
     <string name="transition">Transizione</string>
@@ -2886,7 +2904,10 @@
     <string name="soundcore_button_brightness">Luminosità dei pulsanti</string>
     <string name="button_open_menu_companion">Apri menu della app del companion</string>
     <string name="widget_name_colored_tile">%1$s (tessera colorata)</string>
-    <string name="scan_scanning_multiple_devices">Scansione di %d dispositivi</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Scansione di 1 dispositivo</item>
+        <item quantity="other">Scansione di %d dispositivi</item>
+    </plurals>
     <string name="pref_app_connection_duration">Durata connessione app</string>
     <string name="widget_missing_parts">Seleziona tutti i widget</string>
     <string name="pref_title_fossil_hr_nav_vibrate">Vibra con nuove istruzioni</string>
@@ -2926,7 +2947,6 @@
     <string name="notification_channel_scan_service_name">Servizio di scansione</string>
     <string name="pref_sleep_mode_schedule_summary">Invia un promemoria e attiva la modalità di riposo al momento di coricarsi. All\'ora di sveglia programmata, la sveglia suonerà.</string>
     <string name="scan_scanning_all_devices">Scansione di tutti i dispositivi</string>
-    <string name="scan_scanning_single_device">Scansione di 1 dispositivo</string>
     <string name="soundcore_equalizer_frequency">Frequenza</string>
     <string name="soundcore_equalizer_value">Valore</string>
     <string name="miscale_weight_unit_title">Unità di Peso</string>
@@ -3125,7 +3145,9 @@
     <string name="label_distance_trip_mph">Parziale: %.1f mi</string>
     <string name="smart_ring_measurement_error_unknown">Errore di misura sconosciuto %d ricevuto dall\'anello</string>
     <string name="prefs_title_gatt_client_allow_gatt_interactions">Consentire l\'interazione con il GATT attraverso l\'API Intenti BLE</string>
-    <string name="backup_restore_warning_files">%1$d file non ripristinati:\n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d file non ripristinati:\n%2$s</item>
+    </plurals>
     <string name="pref_dashboard_widget_today_time_indicator_summary">Mostra un indicatore all\'ora corrente, per separare visivamente i dati di ieri e di oggi</string>
     <string name="backup_restore_exporting">Esportazione in formato zip…</string>
     <string name="pref_voice_passthrough_enabled_summary">Consenti ai suoni esterni di trapassare alle tue orecchie</string>
@@ -3229,7 +3251,9 @@
     <string name="lowest">Minimo</string>
     <string name="highest">Massimo</string>
     <string name="first_start_intro_welcome_to">Benvenuto in</string>
-    <string name="music_delete_multiple_confirm_description">Siete sicuri di voler eliminare \'%1$d\' brani?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Siete sicuri di voler eliminare \'%1$d\' brani?</item>
+    </plurals>
     <string name="music_multiselect_limit">Limite di selezione di più elementi raggiunto</string>
     <string name="first_start_open_source_text">Gadgetbridge è un\'applicazione open source. È sviluppata dalla comunità, per la comunità.\n\nChiunque può contribuire con codice, documentazione, test e donazioni.\n\nGadgetbridge non contiene pubblicità né traccianti. Conserva i tuoi dati localmente sul tuo dispositivo Android, quindi è al 100% rispettoso della privacy.\n\nVisita il nostro sito web per ulteriori informazioni, documentazione e link ai nostri canali di comunicazione.</string>
     <string name="first_start_intro_tag_line">Liberatevi dalle applicazioni proprietarie e dai servizi cloud dei fornitori di dispositivi.</string>
@@ -3789,7 +3813,9 @@
     <string name="casio_location_indicator_use_current">Usa posizione attuale</string>
     <string name="casio_location_indicator_import_gpx">Importa GPX</string>
     <string name="casio_location_indicator_export_gpx">Esporta GPX</string>
-    <string name="casio_location_indicator_imported">Importati %1$d punti</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="other">Importati %1$d punti</item>
+    </plurals>
     <string name="casio_location_indicator_import_no_waypoints">Nessun punto trovato nel file</string>
     <string name="casio_location_indicator_import_failed">Impossibile importare il file GPX</string>
     <string name="casio_location_indicator_exported">GPX esportato</string>

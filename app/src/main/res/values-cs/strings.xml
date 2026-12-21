@@ -432,7 +432,9 @@
     <string name="pref_title_auto_export_enabled">Zapnout automatický export</string>
     <string name="pref_title_auto_export_location">Složka pro uložení</string>
     <string name="pref_title_auto_export_interval">Exportovat interval</string>
-    <string name="pref_summary_auto_export_interval">Exportovat každou %d. hodinu</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Exportovat každou %d. hodinu</item>
+    </plurals>
     <string name="prefs_title_heartrate_measurement_interval">Celodenní měření tepu</string>
     <string name="interval_one_minute">Jednou za minutu</string>
     <string name="interval_five_minutes">Každých 5 minut</string>
@@ -506,7 +508,9 @@
     <string name="pref_auto_fetch">Synchronizovat automaticky</string>
     <string name="pref_auto_fetch_summary">Synchronizovat při odemčení obrazovky. Musí být nastaven zámek obrazovky!</string>
     <string name="pref_auto_fetch_limit_fetches">Minimální doba mezi synchronizacemi</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Synchronizovat každých %d minut</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Synchronizovat každých %d minut</item>
+    </plurals>
     <string name="horizontal">Na šířku</string>
     <string name="vertical">Na výšku</string>
     <string name="watch9_pairing_tap_hint">Po zavibrování stiskněte tlačítko, nebo se zařízením zatřeste.</string>
@@ -1120,7 +1124,9 @@
     <string name="notification_channel_transfer_name">Přenos dat</string>
     <string name="pref_theme_black_background">Ve tmavém motivu použít černé pozadí</string>
     <string name="gpx_receiver_overwrite_some_files">Některé soubory již existují. Přepsat\?</string>
-    <string name="gpx_receiver_files_received">GPX soubor(ů) přijato:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">GPX soubor(ů) přijato: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_activity_title">GPX přijímač Gadgetbridge</string>
     <string name="activity_summary_detail_editing_gpx_track">Úprava propojené trasy GPX</string>
     <string name="activity_summary_detail_clear_gpx_track">Vymazat trasu GPX</string>
@@ -1542,7 +1548,9 @@
     <string name="pref_workout_start_on_phone_summary">Spuštění/zastavení sledování fitness aplikací v telefonu při spuštění tréninku na náramku/hodinkách</string>
     <string name="pref_workout_send_gps_title">Během cvičení posílat GPS do náramku</string>
     <string name="pref_workout_send_gps_summary">Během tréninku odesílat do náramku aktuální GPS polohu</string>
-    <string name="notification_gps_text">Odesílání polohy GPS do %1$d zařízení</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Odesílání polohy GPS do %1$d zařízení</item>
+    </plurals>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
     <string name="quick_alarm">Rychlý budík</string>
     <string name="pref_title_banglejs_webview_url">Adresa URL zavaděče aplikací</string>
@@ -1551,7 +1559,9 @@
     <string name="portuguese_pt">Portugalština (Portugalsko)</string>
     <string name="permission_location">Aplikace %1$s potřebuje přístup k poloze na pozadí z důvodu zajištění udržení spojení s vašimi hodinkami i v době, kdy je obrazovka telefonu zhasnutá.\n\nNa následující obrazovce prosím vyberte „%2$s“ a poté klepněte na „Zpět“ pro návrat do aplikace %1$s.</string>
     <string name="info_no_devices_connected">Nejsou připojena žádná zařízení</string>
-    <string name="info_connected_count">Připojená zařízení: %d</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">Připojená zařízení: %d</item>
+    </plurals>
     <string name="czech">Čeština</string>
     <string name="pref_device_action_phone_gps_location_listener_stop">Ukončit službu GPS polohy</string>
     <string name="prefs_password">Heslo</string>
@@ -1804,7 +1814,9 @@
     <string name="wifi_ssid">SSID</string>
     <string name="menuitem_cards">Karty</string>
     <string name="activity_type_pilates">Pilates</string>
-    <string name="sports_activity_confirm_delete_title">Odstranit %d aktivit</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Odstranit %d aktivit</item>
+    </plurals>
     <string name="fwapp_install_device_not_supported">Soubor nemůže být nainstalován, zařízení není podporováno.</string>
     <string name="menuitem_volume">Hlasitost</string>
     <string name="action_changelog">Seznam změn</string>
@@ -2005,7 +2017,9 @@
     <string name="menuitem_todo">Úkoly</string>
     <string name="zepp_os_watchface_minimalist">Minimalista</string>
     <string name="zepp_os_watchface_simplicity_data">Simplicity Data</string>
-    <string name="sports_activity_confirm_delete_description">Opravdu chcete odstranit %d aktivit?</string>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Opravdu chcete odstranit %d aktivit?</item>
+    </plurals>
     <string name="watchface_widget_type_uv_index">UV Index</string>
     <string name="pref_switch_controls_anc_ambient_off">Potlačení Hluku ↔ Zvuky Okolí ↔ Vypnuto</string>
     <string name="sony_quick_access_double_tap">Rychlý Přístup (dvojité ťuknutí)</string>
@@ -2031,7 +2045,9 @@
     <string name="loyalty_cards_sync_starred">Synchronizovat pouze oblíbení karty</string>
     <string name="loyalty_cards_sync_title">Synchronizace Věrnostních Karet</string>
     <string name="loyalty_cards_catima">Catima</string>
-    <string name="loyalty_cards_syncing">Synchronizace %d věrnostních karet do hodinek</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">Synchronizace %d věrnostních karet do hodinek</item>
+    </plurals>
     <string name="prefs_always_on_display_follow_watchface">Styl podle ciferníku</string>
     <string name="menuitem_screen_always_lit">Obrazovka Vždy Rozsvícena</string>
     <string name="menuitem_eject_water">Odstranit vodu</string>
@@ -2326,7 +2342,10 @@
     <string name="prefs_wena3_home_icon_name_clock">Aktuální čas</string>
     <string name="prefs_wena3_home_icon_name_qrio">Qrio</string>
     <string name="prefs_wena3_home_icon_name_pedometer">Počet kroků</string>
-    <string name="scan_scanning_multiple_devices">Skenování %d zařízení</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Skenování 1 zařízení</item>
+        <item quantity="other">Skenování %d zařízení</item>
+    </plurals>
     <string name="degrees">stupňů</string>
     <string name="button_open_menu_companion">Otevřít nabídku doprovodné aplikace</string>
     <string name="yellow">Žlutá</string>
@@ -2548,7 +2567,6 @@
     <string name="widget_name_untitled">Nepojmenovaný widget (%1$s)</string>
     <string name="prompt_restart_gadgetbridge">Pro projevení změny prosím restartujte GB.</string>
     <string name="scan_scanning_all_devices">Skenování všech zařízení</string>
-    <string name="scan_scanning_single_device">Skenování 1 zařízení</string>
     <string name="prefs_wena3_home_icon_title">Ikony na domovské obrazovce</string>
     <string name="prefs_wena3_home_icon_name_energy">Tělesná energie</string>
     <string name="prefs_wena3_home_icon_name_riiiver">Riiiver</string>
@@ -3052,7 +3070,9 @@
     <string name="backup_restore_importing_preferences">Importování předvoleb…</string>
     <string name="backup_restore_restart_title">Restartovat</string>
     <string name="backup_restore_importing_database">Importování databáze…</string>
-    <string name="backup_restore_warning_files">Nepodařilo se obnovit %1$d souborů: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">Nepodařilo se obnovit %1$d souborů: \n%2$s</item>
+    </plurals>
     <string name="menuitem_map">Mapa</string>
     <string name="menuitem_night_display">Noční zobrazení</string>
     <string name="menuitem_heart_rate_push">Odeslat srdeční tep</string>
@@ -3082,7 +3102,9 @@
     <string name="pref_dashboard_widget_today_time_indicator_title">Ukazatel aktuálního času</string>
     <string name="pref_dashboard_widget_today_time_indicator_summary">Zobrazit ukazatel aktuálního času pro vizuální oddělení údajů ze včerejška a dneška</string>
     <string name="pref_title_calendar_lookahead">Počet dnů vpřed</string>
-    <string name="pref_summary_calendar_lookahead">Synchronizovat do %1s dní událostí v kalendáři</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Synchronizovat do %1s dní událostí v kalendáři</item>
+    </plurals>
     <string name="workout_set_reps">Opakování</string>
     <string name="hrZoneEasy">Nízká</string>
     <string name="hrZoneThreshold">Prahová hodnota</string>
@@ -3258,7 +3280,9 @@
     <string name="respiratoryrate">Rychlost dýchání</string>
     <string name="lowest">Nejnižší</string>
     <string name="sleep_avg">Prům. spánku</string>
-    <string name="music_delete_multiple_confirm_description">Opravdu chcete odstranit „%1$d“ skladeb?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Opravdu chcete odstranit „%1$d“ skladeb?</item>
+    </plurals>
     <string name="highest">Nejvyšší</string>
     <string name="sleep_score">Spánkové skóre</string>
     <string name="sleep_score_value">Skóre: %1d</string>
@@ -3600,7 +3624,9 @@
     <string name="metabolic_rate">Rychlost metabolismu</string>
     <string name="ultrahuman_breathing_title">Dýchání</string>
     <string name="notifications_app_icon_nothing_selected">Vyberte alespoň jednu aplikaci k nahrání</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Opravdu chcete nahrát %1$d ikon aplikací?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Opravdu chcete nahrát %1$d ikon aplikací?</item>
+    </plurals>
     <string name="notifications_app_icon_upload">Nahrát ikonu notifikační aplikace</string>
     <string name="notifications_app_icon_upload_to_device">Nahrát do zařízení</string>
     <string name="notifications_app_icon_uploading">Ikony budou nahrány na pozadí. Tuto aktivitu můžete uzavřít</string>
@@ -4269,7 +4295,9 @@
     <string name="uploadrpkoperation_failed">Instalace rpk selhala</string>
     <string name="kind_waypoints">Značky</string>
     <string name="kind_segments">Úseky</string>
-    <string name="waypoint_count">%d značek</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d značek</item>
+    </plurals>
     <string name="pref_title_qhybrid_top_button_function">Funkce horního tlačítka</string>
     <string name="pref_title_qhybrid_middle_button_function">Funkce prostředního tlačítka</string>
     <string name="pref_title_qhybrid_bottom_button_function">Funkce spodního tlačítka</string>
@@ -4568,7 +4596,9 @@
     <string name="pref_wanderer_enter_api_token_summary">Klepněte sem pro zadání serveru a tokenu API Wanderer</string>
     <string name="pref_wanderer_log_out_title">Odhlásit se ze služby Wanderer</string>
     <string name="activity_detail_upload_to_wanderer">Nahrát GPX na Wanderer</string>
-    <string name="select_at_least_option">Vyberte prosím alespoň %1$d možnost</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">Vyberte prosím alespoň %1$d možnost</item>
+    </plurals>
     <string name="workout_throws_count">Hody</string>
     <string name="workout_throws_low">Hody nízké intenzity</string>
     <string name="workout_throws_medium">Hody střední intenzity</string>

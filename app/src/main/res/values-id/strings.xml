@@ -515,7 +515,9 @@
     <string name="addto_filter">Tambahkan ke saringan</string>
     <string name="pref_workout_start_on_phone_title">Pelacakan aplikasi kebugaran</string>
     <string name="pref_workout_start_on_phone_summary">Mulai/hentikan pelacakan aplikasi kebugaran pada ponsel ketika sebuah olahraga GPS dimulai dari gelang</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Mendapatkan setiap %d menit</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Mendapatkan setiap %d menit</item>
+    </plurals>
     <string name="appinstaller_install">Pasang</string>
     <string name="discovery_note">Catatan:</string>
     <string name="alarm_smart_wakeup">Pembangunan pintar</string>
@@ -788,8 +790,12 @@
     <string name="pref_qhybrid_save_raw_activity_files">Simpan berkas aktivitas mentah</string>
     <string name="gpx_receiver_overwrite_some_files">Beberapa berkas sudah ada. Timpa\?</string>
     <string name="error_retrieving_devices_database">Kesalahan mendapatkan perangkat dari basis data</string>
-    <string name="sports_activity_confirm_delete_title">Hapus %d aktivitas</string>
-    <string name="sports_activity_confirm_delete_description">Apakah Anda yakin ingin menghapus %d aktivitas\?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Hapus %d aktivitas</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Apakah Anda yakin ingin menghapus %d aktivitas\?</item>
+    </plurals>
     <string name="watchface_dialog_widget_background">Latar belakang</string>
     <string name="hybridhr_widget_bg_thin_circle">Lingkaran tipis</string>
     <string name="watchface_widget_type_2nd_tz">Zona waktu kedua</string>
@@ -880,7 +886,9 @@
     <string name="menuitem_cycles">Pelacakan Siklus</string>
     <string name="menuitem_timer">Hitungan Mundur</string>
     <string name="menuitem_breathing">Bernapas</string>
-    <string name="notification_gps_text">Mengirim lokasi GPS ke %1$d perangkat</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Mengirim lokasi GPS ke %1$d perangkat</item>
+    </plurals>
     <string name="pref_invalid_frequency_title">Frekuensi tidak absah</string>
     <string name="filter_mode_none">Jangan saring</string>
     <string name="pref_summary_contextual_arabic">Aktifkan ini untuk mendukung Arab kontekstual</string>
@@ -1078,7 +1086,9 @@
     <string name="pref_cache_weather_summary">Informasi cuaca akan disimpan di semua pemulaian ulang aplikasi.</string>
     <string name="spo2_perc_80">80%</string>
     <string name="heartrate_bpm_125">125 bpm</string>
-    <string name="pref_summary_auto_export_interval">Ekspor setiap %d jam</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Ekspor setiap %d jam</item>
+    </plurals>
     <string name="prefs_heartrate_alert_high_threshold">Ambang tinggi peringatan detak jantung</string>
     <string name="prefs_heartrate_alert_low_threshold">Ambang rendah peringatan detak jantung</string>
     <string name="dbaccess_error_executing">Kesalahan saat menjalankan \"%1$s\"</string>
@@ -1278,7 +1288,9 @@
     <string name="sony_anc_optimizer_status_wearing_condition">Mengukur kondisi pemakaian…</string>
     <string name="pref_activity_recognize_running">mengenal berlari</string>
     <string name="info_no_devices_connected">Tidak ada perangkat yang terhubung</string>
-    <string name="info_connected_count">%d perangkat terhubung</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d perangkat terhubung</item>
+    </plurals>
     <string name="watchface_setting_light_up_on_notification">Nyalakan pada notifikasi baru</string>
     <string name="connection_over_ble">Koneksi melalui BLE</string>
     <string name="supercars_lights_label">Lampu</string>
@@ -1808,7 +1820,9 @@
     <string name="error_background_service_reason_truncated">Pemulaian layanan latar belakang gagal karena…</string>
     <string name="pref_check_permission_status_summary">Periksa dan tanya untuk izin yang belum ada bahkan ketika mereka belum dibutuhkan secara langsung. Hanya nonaktifkan ini jika perangkat Anda sebenarnya mendukung fitur apa pun. Tidak memberikan izin mungkin akan mengalami masalah!</string>
     <string name="kind_gps_almanac">GPS Almanac</string>
-    <string name="gpx_receiver_files_received">Berkas GPX yang diterima:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Berkas GPX yang diterima: %1$d</item>
+    </plurals>
     <string name="activity_summaries">Aktivitas Olahraga</string>
     <string name="menuitem_eject_water">Keluarkan Air</string>
     <string name="prefs_autolight">Lampu otomatis</string>
@@ -2078,7 +2092,9 @@
     <string name="loyalty_cards_catima">Catima</string>
     <string name="loyalty_cards">Kartu Loyalitas</string>
     <string name="loyalty_cards_sync_starred">Hanya sinkronkan kartu yang dibintangi</string>
-    <string name="loyalty_cards_syncing">Menyinkronkan %d kartu loyalitas ke perangkat</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">Menyinkronkan %d kartu loyalitas ke perangkat</item>
+    </plurals>
     <string name="loyalty_cards_sync">Sinkronkan</string>
     <string name="loyalty_cards_sync_options">Opsi Sinkronisasi</string>
     <string name="loyalty_cards_catima_permissions_title">Izin dibutuhkan</string>
@@ -2532,8 +2548,10 @@
     <string name="waiting_for_bluetooth">Menunggu Bluetooth…</string>
     <string name="error_scan_failed">Pemindaian gagal: %d</string>
     <string name="scan_not_scanning">Tidak memindai</string>
-    <string name="scan_scanning_single_device">Memindai 1 perangkat</string>
-    <string name="scan_scanning_multiple_devices">Memindai %d perangkat</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Memindai 1 perangkat</item>
+        <item quantity="other">Memindai %d perangkat</item>
+    </plurals>
     <string name="pref_adaptive_volume_control_title">Kontrol volume adaptif</string>
     <string name="pref_wide_area_tap_title">Ketukan area luas</string>
     <string name="pref_header_sony_sound_control">Kontrol Suara</string>
@@ -2755,7 +2773,9 @@
     <string name="minutes_20">20 menit</string>
     <string name="minutes_240">240 menit</string>
     <string name="pref_title_calendar_lookahead">Jumlah hari berikut</string>
-    <string name="pref_summary_calendar_lookahead">Sinkronkan sampai dengan %1s hari dari acara kalender</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Sinkronkan sampai dengan %1s hari dari acara kalender</item>
+    </plurals>
     <string name="minutes_255">255 menit</string>
     <string name="pref_time_sync">Sinkronisasi waktu otomatis</string>
     <string name="minutes_7">7 menit</string>
@@ -3355,7 +3375,9 @@
     <string name="sleep_restless_moments">Momen gelisah</string>
     <string name="kind_waypoints">Waypoint</string>
     <string name="kind_segments">Segmen</string>
-    <string name="waypoint_count">%d waypoint</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d waypoint</item>
+    </plurals>
     <string name="pref_crash_notification_title">Beri tahu saat crash</string>
     <string name="pref_crash_notification_summary">Saat aplikasi crash, tampilkan notifikasi dengan kesalahan</string>
     <string name="pref_log_level_trace_title">Logging jejak</string>
@@ -3894,7 +3916,9 @@
     <string name="backup_restore_importing_files_i_of_n">Mengimpor file… %1$d dari %2$d</string>
     <string name="backup_restore_importing_database">Mengimpor basis data…</string>
     <string name="backup_restore_importing_preferences">Mengimpor preferensi…</string>
-    <string name="backup_restore_warning_files">%1$d file gagal dipulihkan: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d file gagal dipulihkan: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">Ekspor selesai</string>
     <string name="backup_restore_import_complete">Impor selesai</string>
     <string name="backup_restore_error_export">Ekspor ke zip gagal</string>
@@ -3927,7 +3951,9 @@
     <string name="pref_music_management_title">Kelola Musik</string>
     <string name="pref_music_management_summary">Kelola musik di jam tangan</string>
     <string name="music_delete_confirm_description">Apakah Anda yakin ingin menghapus \"%1$s\"?</string>
-    <string name="music_delete_multiple_confirm_description">Apakah Anda yakin ingin menghapus \"%1$d\" lagu?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Apakah Anda yakin ingin menghapus \"%1$d\" lagu?</item>
+    </plurals>
     <string name="music_add_to_playlist">Tambahkan ke playlist</string>
     <string name="music_delete_from_playlist">Hapus dari playlist</string>
     <string name="music_delete">Hapus lagu</string>
@@ -4124,7 +4150,9 @@
     <string name="notifications_app_icon_upload_to_device">Unggah ke perangkat</string>
     <string name="notifications_app_icon_nothing_selected">Pilih setidaknya satu aplikasi untuk diunggah</string>
     <string name="notifications_app_icon_uploading">Ikon akan diunggah di latar belakang. Anda dapat menutup aktivitas ini</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Apakah Anda yakin ingin mengunggah %1$d ikon aplikasi?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Apakah Anda yakin ingin mengunggah %1$d ikon aplikasi?</item>
+    </plurals>
     <string name="notifications_app_icon_uploading_limit_reached">Batas untuk mengunggah ikon aplikasi telah tercapai.</string>
     <string name="pref_notifications_app_icon_upload_title">Unggah ikon aplikasi notifikasi</string>
     <string name="pref_notifications_app_icon_upload_summary">Unggah ikon aplikasi notifikasi ke perangkat</string>
@@ -4563,7 +4591,9 @@
     <string name="pref_wanderer_enter_api_token_summary">Ketuk di sini untuk memasukkan server Wanderer dan token API</string>
     <string name="pref_wanderer_log_out_title">Keluar dari Wanderer</string>
     <string name="activity_detail_upload_to_wanderer">Unggah GPX ke Wanderer</string>
-    <string name="select_at_least_option">Silakan pilih setidaknya %1$d opsi</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">Silakan pilih setidaknya %1$d opsi</item>
+    </plurals>
     <string name="appmanager_app_store">Toko aplikasi</string>
     <string name="refresh">Segarkan</string>
     <string name="pref_title_general_prefs_key_sort_by_last_connected_ts">Urutkan berdasarkan tanggal koneksi terakhir</string>
@@ -5409,8 +5439,12 @@
     <string name="calories_daily_active">Kalori Aktif Harian</string>
     <string name="race_prediction_trend">Tren Waktu Lomba</string>
     <string name="medium_amount">Sedang</string>
-    <string name="seconds_value_unit">%1$d detik</string>
-    <string name="number_of_generic_metrics">%1$d metrik</string>
+    <plurals name="seconds_value_unit">
+        <item quantity="other">%1$d detik</item>
+    </plurals>
+    <plurals name="number_of_generic_metrics">
+        <item quantity="other">%1$d metrik</item>
+    </plurals>
     <string name="workout_ascent">Kenaikan Elevasi</string>
     <string name="workout_descent">Penurunan Elevasi</string>
     <string name="avg_speed">Kecepatan Rata-rata</string>

@@ -214,7 +214,7 @@ abstract class AbstractYawellRingCoordinator : AbstractBLEDeviceCoordinator() {
         if (hasButton(device)) {
             xmlScreen(
                 screen = DeviceSpecificSettingsScreen.GENERIC,
-                subScreens = intArrayOf(R.xml.devicesettings_buttonactions),
+                R.xml.devicesettings_buttonactions,
             )
         }
         screen(

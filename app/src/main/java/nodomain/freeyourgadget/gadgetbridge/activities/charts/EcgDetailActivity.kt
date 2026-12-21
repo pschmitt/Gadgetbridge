@@ -191,10 +191,13 @@ class EcgDetailActivity : AbstractGBActivity() {
             record.averageHeartRate?.let { context.getString(R.string.bpm_value_unit, it) }
                 ?: context.getString(R.string.stats_empty_value)
 
-        fun formatDuration(context: Context, record: EcgRecord): String =
-            context.getString(
-                R.string.seconds_value_unit,
-                ((record.endTimestamp - record.startTimestamp) / 1000).toInt()
+        fun formatDuration(context: Context, record: EcgRecord): String {
+            val seconds = ((record.endTimestamp - record.startTimestamp) / 1000).toInt()
+            return context.resources.getQuantityString(
+                R.plurals.seconds_value_unit,
+                seconds,
+                seconds
             )
+        }
     }
 }

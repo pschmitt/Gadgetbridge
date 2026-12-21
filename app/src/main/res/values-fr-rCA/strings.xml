@@ -234,7 +234,9 @@
     <string name="horizontal">Horizontal</string>
     <string name="prefs_screen_orientation">Orientation de l\'écran</string>
     <string name="russian">Russe</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Synchronisation toutes les %d minutes</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Synchronisation toutes les %d minutes</item>
+    </plurals>
     <string name="pref_auto_fetch_limit_fetches">Temps minimum entre synchronisations</string>
     <string name="pref_auto_fetch">Récupérer automatiquement les données d\'activité</string>
     <string name="whitelist_all_for_notifications">Mettre toutes les notifications en liste blanche</string>
@@ -276,7 +278,9 @@
     <string name="notification_channel_name">Notifications de Gadgetbridge</string>
     <string name="spanish">Espagnol</string>
     <string name="choose_auto_export_location">Choisissez l\'emplacement d\'exportation</string>
-    <string name="pref_summary_auto_export_interval">Exporter toutes les %d heures</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Exporter toutes les %d heures</item>
+    </plurals>
     <string name="pref_title_auto_export_interval">Intervalle d\'exportation</string>
     <string name="pref_title_auto_export_location">Emplacement de l\'exportation</string>
     <string name="pref_title_auto_export_enabled">Exportation automatique activée</string>

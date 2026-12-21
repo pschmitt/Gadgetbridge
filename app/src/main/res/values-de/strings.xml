@@ -429,7 +429,9 @@
     <string name="pref_title_auto_export_enabled">Automatisch exportieren aktiviert</string>
     <string name="pref_title_auto_export_location">Speicherort für den Export</string>
     <string name="pref_title_auto_export_interval">Intervall des Exports</string>
-    <string name="pref_summary_auto_export_interval">Alle %d Stunden exportieren</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Alle %d Stunden exportieren</item>
+    </plurals>
     <string name="notif_export_failed_title">Datenbankexport fehlgeschlagen! Bitte überprüfe deine Einstellungen.</string>
     <string name="mi2_prefs_button_press_broadcast_summary">Broadcast-Nachricht, die mit der Aktion gesendet wird. Der Parameter „button_id“ wird automatisch zu jeder Nachricht hinzugefügt.</string>
     <string name="spanish">Spanisch</string>
@@ -502,7 +504,9 @@
     <string name="pref_title_pebble_gatt_clientonly">Nur GATT-Client</string>
     <string name="prefs_screen_orientation">Bildschirmausrichtung</string>
     <string name="pref_auto_fetch_limit_fetches">Minimale Zeit zwischen Abfragen</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Alle %d Minuten abrufen</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Alle %d Minuten abrufen</item>
+    </plurals>
     <string name="notif_battery_low">Der Akku von %1$s ist schwach</string>
     <string name="no_limit">Kein Limit</string>
     <string name="seconds_5">5 Sekunden</string>
@@ -1066,7 +1070,9 @@
     <string name="button_watchface_select_image">Hintergrundbild ändern</string>
     <string name="button_watchface_edit_name">Name bearbeiten</string>
     <string name="gpx_receiver_overwrite_some_files">Einige Dateien sind bereits vorhanden. Möchtest du sie überschreiben?</string>
-    <string name="gpx_receiver_files_received">GPX-Datei(en) empfangen:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">GPX-Datei(en) empfangen: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_activity_title">GPX-Empfänger Gadgetbridge</string>
     <string name="activity_summary_detail_editing_gpx_track">Verknüpften GPX-Track bearbeiten</string>
     <string name="activity_summary_detail_clear_gpx_track">GPX-Track löschen</string>
@@ -1448,13 +1454,17 @@
     <string name="notification_channel_gps">GPS-Ortung</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
     <string name="portuguese_pt">Portugiesisch (Portugal)</string>
-    <string name="notification_gps_text">Senden des GPS-Standorts an %1$d Geräte</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Senden des GPS-Standorts an %1$d Geräte</item>
+    </plurals>
     <string name="controlcenter_set_parent_folder">Überordner setzen</string>
     <string name="controlcenter_toggle_details">Details umschalten</string>
     <string name="controlcenter_connected_fraction">Verbunden: %1$d/%2$d</string>
     <string name="ukranian">Ukrainisch</string>
     <string name="info_no_devices_connected">Keine Geräte verbunden</string>
-    <string name="info_connected_count">%d Geräte verbunden</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d Geräte verbunden</item>
+    </plurals>
     <string name="estonian">Estnisch</string>
     <string name="extended_ascii">Erweitertes ASCII</string>
     <string name="czech">Tschechisch</string>
@@ -1634,10 +1644,14 @@
     <string name="abstract_chart_fragment_kind_rem_sleep">REM-Schlaf</string>
     <string name="supercars_lights_label">Lichter</string>
     <string name="supercars_lights_blinking_label">Blinken</string>
-    <string name="sports_activity_confirm_delete_title">%d Aktivitäten löschen</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">%d Aktivitäten löschen</item>
+    </plurals>
     <string name="supercars_turbo_speed_label">Turbo-Geschwindigkeit</string>
     <string name="pref_header_authentication">Authentifizierung</string>
-    <string name="sports_activity_confirm_delete_description">Bist du sicher, dass du %d Aktivitäten löschen möchtest?</string>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Bist du sicher, dass du %d Aktivitäten löschen möchtest?</item>
+    </plurals>
     <string name="watchface_setting_button_move_hands">Zeiger bewegen</string>
     <string name="aerobicTrainingEffect">Aerober Effekt</string>
     <string name="HeartRateZones">Herzfrequenzbereiche</string>
@@ -1944,7 +1958,9 @@
     <string name="loyalty_cards_sync">Synchronisieren</string>
     <string name="loyalty_cards_catima_permissions_title">Fehlende Berechtigungen</string>
     <string name="loyalty_cards">Treuekarten</string>
-    <string name="loyalty_cards_syncing">Synchronisierung von %d Treuekarten auf das Gerät</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">Synchronisierung von %d Treuekarten auf das Gerät</item>
+    </plurals>
     <string name="loyalty_cards_catima">Catima</string>
     <string name="busy_task_fetch_sports_details">Abrufen der Sportdetails</string>
     <string name="busy_task_fetch_sports_summaries">Abrufen der Sportzusammenfassungen</string>
@@ -2378,8 +2394,10 @@
     <string name="scan_scanning_all_devices">Scannen aller Geräte</string>
     <string name="scan_not_scanning">Kein Scan</string>
     <string name="error_scan_failed">Scan fehlgeschlagen: %d</string>
-    <string name="scan_scanning_single_device">Scannen von 1 Gerät</string>
-    <string name="scan_scanning_multiple_devices">Scannen von %d Geräten</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Scannen von 1 Gerät</item>
+        <item quantity="other">Scannen von %d Geräten</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">Scan-Dienst</string>
     <string name="auto_reconnect_ble_scan_title">Wiederverbindung per BLE Scan</string>
     <string name="prompt_restart_gadgetbridge">Bitte Gadgetbridge neu starten, damit es wirksam wird.</string>
@@ -2807,7 +2825,9 @@
     <string name="date_placeholders__date__time">%1$s, %2$s</string>
     <string name="date_placeholders__start_time__end_time">%1$s – %2$s</string>
     <string name="pref_title_calendar_lookahead">Anzahl der Tage im Voraus</string>
-    <string name="pref_summary_calendar_lookahead">Kalenderereignisse bis zu %1s Tagen synchronisieren</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Kalenderereignisse bis zu %1s Tagen synchronisieren</item>
+    </plurals>
     <string name="activity_type_racquetball">Racquetball</string>
     <string name="music_upload_info">Du bist dabei, die folgende Musikdatei hochzuladen:\n\n%1$s\nTitel: %2$s\nAlbum: %3$s\n</string>
     <string name="activity_type_racket">Schlägersport</string>
@@ -2955,13 +2975,17 @@
     <string name="pref_dnd_follow_phone_summary">Wenn „Nicht stören“ auf dem Telefon aktiviert oder deaktiviert wird, wird es auch auf dem Gerät umgeschaltet</string>
     <string name="music_delete_confirm_description">Bist du sicher, dass du \"%1$s\" löschen möchtest?</string>
     <string name="label_distance_total_mph">Gesamt: %.1f mi</string>
-    <string name="music_delete_multiple_confirm_description">Bist du sicher, dass du \"%1$d\" Songs löschen möchtest?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Bist du sicher, dass du \"%1$d\" Songs löschen möchtest?</item>
+    </plurals>
     <string name="first_start_get_started_add_first_device_button">Erstes Gerät hinzufügen</string>
     <string name="prefs_title_ble_intent_api">BLE-Intent-API</string>
     <string name="music_delete_from_playlist">Aus der Playlist löschen</string>
     <string name="music_add_to_playlist">Zur Playlist hinzufügen</string>
     <string name="permission_bluetooth_summary">Verbindung mit Bluetooth-Geräten herstellen</string>
-    <string name="backup_restore_warning_files">%1$d Dateien konnten nicht wiederhergestellt werden:\n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d Dateien konnten nicht wiederhergestellt werden:\n%2$s</item>
+    </plurals>
     <string name="label_distance_trip_mph">Strecke: %.1f mi</string>
     <string name="permission_contacts_summary">Kontakte an Geräte senden</string>
     <string name="permission_bluetooth_scan_title">Bluetooth-Scan</string>
@@ -3425,7 +3449,9 @@
     <string name="pref_display_enabled_all_day_summary">Anzeige den ganzen Tag aktivieren. Zum Auswählen bestimmter Zeiten unten deaktivieren</string>
     <string name="pref_display_enabled_title">Anzeige aktiviert</string>
     <string name="pref_display_enabled_all_day_title">Den ganzen Tag aktiviert</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Bist du sicher, dass du %1$d Anwendungssymbole hochladen möchtest?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Bist du sicher, dass du %1$d Anwendungssymbole hochladen möchtest?</item>
+    </plurals>
     <string name="ultrahuman_breathing_title">Atmung</string>
     <string name="ultrahuman_breathing_start">Start</string>
     <string name="ultrahuman_breathing_stop">Stopp</string>
@@ -4104,7 +4130,9 @@
     <string name="pref_summary_nautical_units">Geschwindigkeit und Entfernung für nautische Aktivitäten in Knoten bzw. Seemeilen anzeigen</string>
     <string name="kind_waypoints">Wegpunkte</string>
     <string name="kind_segments">Segmente</string>
-    <string name="waypoint_count">%d Wegpunkte</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d Wegpunkte</item>
+    </plurals>
     <string name="redmi_buds_6_active_equalizer_preset_volume">Lautstärke erhöhen</string>
     <string name="pref_title_qhybrid_bottom_button_function">Funktion der unteren Taste</string>
     <string name="pref_title_qhybrid_middle_button_function">Funktion der mittleren Taste</string>
@@ -4425,7 +4453,9 @@
     <string name="casio_location_indicator_use_current">Aktuellen Standort benutzen</string>
     <string name="casio_location_indicator_import_gpx">GPX importieren</string>
     <string name="casio_location_indicator_export_gpx">GPX exportieren</string>
-    <string name="casio_location_indicator_imported">%1$d Wegpunkte importiert</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="other">%1$d Wegpunkte importiert</item>
+    </plurals>
     <string name="casio_location_indicator_import_no_waypoints">Keine Wegpunkte in der Datei gefunden</string>
     <string name="casio_location_indicator_import_failed">GPX-Datei konnte nicht importiert werden</string>
     <string name="casio_location_indicator_exported">GPX exportiert</string>
@@ -4653,7 +4683,9 @@
     <string name="hrv_status_daily_range_legend">Tagesbereich</string>
     <string name="training_optimal_load">Optimale Belastung</string>
     <string name="medium_amount">Mittel</string>
-    <string name="seconds_value_unit">%1$d Sekunden</string>
+    <plurals name="seconds_value_unit">
+        <item quantity="other">%1$d Sekunden</item>
+    </plurals>
     <string name="solar_charging_lux_hours">Lux-Stunden</string>
     <string name="solar_charging_peak_intensity">Spitzenintensität</string>
     <string name="solar_charging_battery_gain">Akkugewinn</string>
@@ -4669,7 +4701,9 @@
     <string name="devicetype_ls2_4x">LS2-4X</string>
     <string name="vo2max_any_sport">Jede Sportart</string>
     <string name="generic_watch_measured_metrics">Messwerte</string>
-    <string name="number_of_generic_metrics">%1$d Messwerte</string>
+    <plurals name="number_of_generic_metrics">
+        <item quantity="other">%1$d Messwerte</item>
+    </plurals>
     <string name="generic_metric_samples">Messpunkte</string>
     <string name="generic_metric_chart_label_with_unit">%1$s (%2$s)</string>
     <string name="metric_garmin_functional_threshold_power">Funktionelle Schwellenleistung (FTP)</string>
@@ -5626,7 +5660,9 @@
     <string name="pref_wanderer_enter_api_token_summary">Tippe hier, um den Wanderer-Server und das API-Token einzugeben</string>
     <string name="pref_wanderer_log_out_title">Von Wanderer abmelden</string>
     <string name="activity_detail_upload_to_wanderer">GPX zu Wanderer hochladen</string>
-    <string name="select_at_least_option">Bitte wähle mindestens %1$d Option aus</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">Bitte wähle mindestens %1$d Option aus</item>
+    </plurals>
     <string name="pref_endurain_auto_upload_title">Automatischer Upload zu Endurain</string>
     <string name="pref_endurain_auto_upload_summary">Neu synchronisierte Trainings automatisch zu Endurain hochladen</string>
     <string name="pref_wanderer_auto_upload_title">Automatischer Upload zu Wanderer</string>
@@ -6012,7 +6048,9 @@
     <string name="vendor_data_import_scanning">Exportdatei wird gelesen…</string>
     <string name="vendor_data_import_scan_failed">Datei konnte nicht gelesen werden. Stelle sicher, dass du die ZIP-Datei des Herstellers ausgewählt und nicht entpackt hast.</string>
     <string name="vendor_data_import_no_devices">Die Datei enthält keine Daten, die Gadgetbridge importieren kann.</string>
-    <string name="vendor_data_import_select_device">Der Hersteller-Datenexport enthält %1$d Geräte. Wähle das Gerät aus, dessen Daten du in %2$s importieren möchtest.</string>
+    <plurals name="vendor_data_import_select_device">
+        <item quantity="other">Der Hersteller-Datenexport enthält %1$d Geräte. Wähle das Gerät aus, dessen Daten du in %2$s importieren möchtest.</item>
+    </plurals>
     <string name="vendor_data_import_running_other">Ein Import in %1$s wird bereits ausgeführt.</string>
     <string name="vendor_data_import_model_mismatch">%1$s ist nicht dasselbe Modell wie %2$s.</string>
     <string name="vendor_data_import_categories">Zu importierende Daten</string>

@@ -37,8 +37,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.TimeZone;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEvent;
+import nodomain.freeyourgadget.gadgetbridge.proto.garmin.GdiFileAccess;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.garmin.deviceevents.IncomingFitDefinitionDeviceEvent;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.garmin.fit.FieldDefinition;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.garmin.fit.FitFile;
@@ -69,6 +71,35 @@ public class GarminSupportTest extends TestBase {
         // FIXME this is hacky, but we need the timestamps to match in the toString comparisons below
         // Robolectric restores the default time zone after each test, so this must run before each test
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
+    }
+
+    @Test
+    public void shouldOnlyArchiveMonitorAndMetricsFilesWhenAtLeast25HoursOld() {
+        final long nowMillis = 2_000_000_000_000L;
+        final long recentTimeMillis = nowMillis - TimeUnit.HOURS.toMillis(24);
+        final long oldTimeMillis = nowMillis - TimeUnit.HOURS.toMillis(26);
+
+
+        Assert.assertFalse(GarminSupport.shouldArchiveFile(createItemReference(FileType.FILETYPE.METRICS, recentTimeMillis), nowMillis));
+        Assert.assertFalse(GarminSupport.shouldArchiveFile(createItemReference(FileType.FILETYPE.MONITOR, recentTimeMillis), nowMillis));
+        Assert.assertTrue(GarminSupport.shouldArchiveFile(createItemReference(FileType.FILETYPE.METRICS, oldTimeMillis), nowMillis));
+        Assert.assertTrue(GarminSupport.shouldArchiveFile(createItemReference(FileType.FILETYPE.MONITOR, oldTimeMillis), nowMillis));
+        Assert.assertTrue(GarminSupport.shouldArchiveFile(createItemReference(FileType.FILETYPE.ACTIVITY, recentTimeMillis), nowMillis));
+        Assert.assertFalse(GarminSupport.shouldArchiveFile(createItemReference(FileType.FILETYPE.METRICS, null), nowMillis));
+        Assert.assertFalse(GarminSupport.shouldArchiveFile(createItemReference(FileType.FILETYPE.MONITOR, null), nowMillis));
+    }
+
+    private static GdiFileAccess.ItemReference createItemReference(final FileType.FILETYPE type, final Long modifiedTimeMillis) {
+        final GdiFileAccess.DataType dataType = GdiFileAccess.DataType.newBuilder()
+                .setFormat(GdiFileAccess.DataType.Format.GDXML_DATA_TYPE)
+                .setGdxmlString(type.typeName)
+                .build();
+        final GdiFileAccess.ItemReference.Builder itemReference = GdiFileAccess.ItemReference.newBuilder()
+                .setDataType(dataType);
+        if (modifiedTimeMillis != null) {
+            itemReference.setModifiedTime(GarminTimeUtils.javaMillisToGarminTimestamp(modifiedTimeMillis));
+        }
+        return itemReference.build();
     }
 
     @Test

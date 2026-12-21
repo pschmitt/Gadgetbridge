@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="dual_connection"
+        android:layout="@layout/preference_checkbox"
+        android:summary="@string/dual_connection_summary"
+        android:title="@string/dual_connection_title" />
+</androidx.preference.PreferenceScreen>

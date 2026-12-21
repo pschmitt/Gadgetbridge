@@ -127,8 +127,9 @@ class VendorDataImportActivity : AbstractGBActivity() {
                 scan is VendorDataImportViewModel.ScanState.Scanning -> getString(R.string.vendor_data_import_scanning)
                 scan is VendorDataImportViewModel.ScanState.Failed -> getString(R.string.vendor_data_import_scan_failed)
                 scanned != null && export == null -> getString(R.string.vendor_data_import_no_devices)
-                export != null -> getString(
-                    R.string.vendor_data_import_select_device,
+                export != null -> resources.getQuantityString(
+                    R.plurals.vendor_data_import_select_device,
+                    export.devices.size,
                     export.devices.size,
                     viewModel.device.aliasOrName
                 )

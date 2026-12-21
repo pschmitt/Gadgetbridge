@@ -160,7 +160,9 @@
     <string name="pref_title_auto_export_enabled">Zapnutý/Vypnutý</string>
     <string name="pref_title_auto_export_location">Priečinok pre uloženie</string>
     <string name="pref_title_auto_export_interval">Časový interval</string>
-    <string name="pref_summary_auto_export_interval">Exportovať každé %d hodiny</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Exportovať každé %d hodiny</item>
+    </plurals>
     <string name="not_connected">Nepripojené</string>
     <string name="connecting">Pripájanie</string>
     <string name="connected">Pripojené</string>
@@ -485,7 +487,9 @@
     <string name="devicesetting_scannable_rssi">Minimálna hranica RSSI</string>
     <string name="bottom_nav_devices">Zariadenia</string>
     <string name="info_no_devices_connected">Nie sú pripojené žiadne zariadenia</string>
-    <string name="info_connected_count">Pripojené zariadenia: %d</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">Pripojené zariadenia: %d</item>
+    </plurals>
     <string name="devicestatus_disconnecting">Zariadenie sa odpája!</string>
     <string name="devicestatus_upload_starting">Nahrávanie začína</string>
     <string name="devicestatus_upload_aborted">Nahrávanie bolo prerušené!</string>

@@ -18,6 +18,7 @@ package nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.activity.imp
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
@@ -482,6 +483,43 @@ public class WorkoutSummaryParserTest {
         assertEquals(298.4, num(data, ActivitySummaryEntries.ALTITUDE_MIN), 0.1);
         assertEquals(0.3, num(data, ActivitySummaryEntries.TRAINING_EFFECT_AEROBIC), 0.01);
         assertEquals(127, num(data, ActivitySummaryEntries.CALORIES_TOTAL), 0.001);
+    }
+
+    /** Outdoor walking v1 v4 (Redmi Watch 2 Lite), 7 Dec 2026, 1.22 km walk (#7422). */
+    private static final String OUTDOOR_WALKING_V1_V4_07DEC =
+            "ok4WawwEiQD/+AP/+KJOFmuEURZr2gIAAMAEAABnAEgCAAAAAAAA3RAaQdUFAACuAIScagAAAAAAAAAAAAAA"
+                    + "AAAAAAAAAAAAAABIQgAyAQAAAAAAOAAAAK0BAADTAAAAIQAAAHUAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                    + "AAAAAACo8V7Y";
+
+    /** The values the watch and the official app show for this walk: 12:10, 1.22 km, 103 active
+     *  and 117 total kcal, 1493 steps, HR 132 avg and 156 max, 9'45" best km, cadence peak 174,
+     *  zones 33 s, 3:31, 7:09, 56 s, 0 s. */
+    @Test
+    public void outdoorWalkingV1V4_matchesWatch() {
+        final BaseActivitySummary summary = new BaseActivitySummary();
+        summary.setRawSummaryData(Base64.getDecoder().decode(OUTDOOR_WALKING_V1_V4_07DEC));
+        new WorkoutSummaryParser(mock(Context.class, RETURNS_DEEP_STUBS)).parseBinaryData(summary, true);
+        assertEquals(ActivityKind.WALKING.getCode(), summary.getActivityKind());
+        assertEquals(1796624772000L, summary.getEndTime().getTime());
+
+        final ActivitySummaryData data = ActivitySummaryData.fromJson(summary.getSummaryData());
+        assertEquals(730, num(data, ActivitySummaryEntries.ACTIVE_SECONDS), 0.001);
+        assertEquals(1216, num(data, ActivitySummaryEntries.DISTANCE_METERS), 0.001);
+        assertEquals(103, num(data, ActivitySummaryEntries.CALORIES_BURNT), 0.001);
+        assertEquals(117, num(data, ActivitySummaryEntries.CALORIES_TOTAL), 0.001);
+        assertEquals(584, num(data, ActivitySummaryEntries.PACE_MAX), 0.001);
+        assertEquals(1493, num(data, ActivitySummaryEntries.STEPS), 0.001);
+        assertEquals(174, num(data, ActivitySummaryEntries.CADENCE_MAX), 0.001);
+        assertEquals(132, num(data, ActivitySummaryEntries.HR_AVG), 0.001);
+        assertEquals(156, num(data, ActivitySummaryEntries.HR_MAX), 0.001);
+        assertEquals(106, num(data, ActivitySummaryEntries.HR_MIN), 0.001);
+        assertEquals(0, num(data, ActivitySummaryEntries.HR_ZONE_EXTREME), 0.001);
+        assertEquals(56, num(data, ActivitySummaryEntries.HR_ZONE_ANAEROBIC), 0.001);
+        assertEquals(429, num(data, ActivitySummaryEntries.HR_ZONE_AEROBIC), 0.001);
+        assertEquals(211, num(data, ActivitySummaryEntries.HR_ZONE_FAT_BURN), 0.001);
+        assertEquals(33, num(data, ActivitySummaryEntries.HR_ZONE_WARM_UP), 0.001);
+        assertNull(data.getNumber(ActivitySummaryEntries.TRAINING_EFFECT_AEROBIC, null));
+        assertNull(data.getNumber(ActivitySummaryEntries.RECOVERY_TIME, null));
     }
 
     /** Freestyle v11 (Smart Band 10 Pro), 14 Nov 2026, weightlifting, paused between sets. */

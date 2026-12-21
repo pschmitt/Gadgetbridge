@@ -39,6 +39,7 @@
 * Charts: Use material dropdown for generic metric selector
 * CMF Buds 2 Plus: Enable LDAC support
 * CMF Buds 2 Plus: Find individual earbuds
+* CMF Buds Pro 2: Enable dual connection
 * CMF Buds Pro 2: Enable LDAC support
 * CMF Buds Pro 2: Enable low latency, ANC medium/adaptive
 * CMF Buds Pro 2: Enable spatial audio support

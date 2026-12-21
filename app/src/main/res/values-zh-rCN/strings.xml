@@ -446,7 +446,9 @@
     <string name="pref_title_auto_export_enabled">启用自动导出</string>
     <string name="pref_title_auto_export_location">导出位置</string>
     <string name="pref_title_auto_export_interval">导出间隔</string>
-    <string name="pref_summary_auto_export_interval">每%d小时导出一次</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">每%d小时导出一次</item>
+    </plurals>
     <string name="tap_connected_device_for_app_mananger">点按为已连接的设备管理应用</string>
     <string name="notif_export_failed_title">数据库导出失败！ 请检查您的设置。</string>
     <string name="miband_prefs_reserve_alarm_calendar">预警未来事件</string>
@@ -481,7 +483,9 @@
     <string name="pref_auto_fetch">自动获取活动数据</string>
     <string name="pref_auto_fetch_summary">屏幕解锁时会自动获取。仅在设置了锁定机制才会有效！</string>
     <string name="pref_auto_fetch_limit_fetches">刷新最小间隔</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">每隔 %d 分钟刷新</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">每隔 %d 分钟刷新</item>
+    </plurals>
     <string name="horizontal">横向</string>
     <string name="vertical">纵向</string>
     <string name="watch9_pairing_tap_hint">当您的手环震动时，晃动设备或者按下按钮。</string>
@@ -1121,7 +1125,9 @@
     <string name="menuitem_barometer">气压计</string>
     <string name="pref_theme_black_background">在深色主题中使用黑色背景</string>
     <string name="gpx_receiver_overwrite_some_files">某些文件已经存在，覆盖吗？</string>
-    <string name="gpx_receiver_files_received">已收到的 GPX 文件：</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">已收到的 GPX 文件：%1$d</item>
+    </plurals>
     <string name="gpx_receiver_activity_title">Gadgetbridge GPX 接收器</string>
     <string name="activity_summary_detail_editing_gpx_track">编辑已连接的 GPX 轨迹</string>
     <string name="activity_summary_detail_clear_gpx_track">清除 GPX 轨迹</string>
@@ -1533,14 +1539,18 @@
     <string name="pref_workout_send_gps_title">在锻炼期间发送 GPS</string>
     <string name="pref_workout_send_gps_summary">锻炼时将当前的GPS位置发送到手环上</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="notification_gps_text">将 GPS 位置发送到 %1$d 设备</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">将 GPS 位置发送到 %1$d 设备</item>
+    </plurals>
     <string name="pref_device_action_phone_gps_location_listener_stop">GPS 位置监听器停止</string>
     <string name="portuguese_br">葡萄牙语(巴西)</string>
     <string name="quick_alarm">快速闹钟</string>
     <string name="portuguese_pt">葡萄牙语 (葡萄牙)</string>
     <string name="quick_alarm_description">从小工具发出的闹钟</string>
     <string name="info_no_devices_connected">未连接任何设备</string>
-    <string name="info_connected_count">%d 设备已连接</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d 设备已连接</item>
+    </plurals>
     <string name="pref_title_banglejs_webview_url">应用加载程序网址</string>
     <string name="pref_summary_banglejs_webview_url">如果您想要一个自定义的应用程序加载器，请将您的 https://…/android.html 网址放在这里。留空的话则为： https://banglejs.com/apps</string>
     <string name="permission_location">%1$s 需要在后台访问您的位置，以使其即使在屏幕关闭时也能与您的手表保持连接。 \n \n请在之后的屏幕中选择 %2$s ，然后点击返回回到 %1$s 。</string>
@@ -1744,8 +1754,12 @@
     <string name="supercars_lights_label">灯光</string>
     <string name="abstract_chart_fragment_kind_rem_sleep">快速眼动睡眠</string>
     <string name="pref_header_authentication">认证</string>
-    <string name="sports_activity_confirm_delete_title">删除 %d 活动</string>
-    <string name="sports_activity_confirm_delete_description">确定要删除 %d 活动吗？</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">删除 %d 活动</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">确定要删除 %d 活动吗？</item>
+    </plurals>
     <string name="supercars_lights_blinking_label">闪烁</string>
     <string name="HeartRateZones">心率区</string>
     <string name="hrZoneWarmUp">热身运动</string>
@@ -2074,7 +2088,9 @@
     <string name="loyalty_cards_sync">同步</string>
     <string name="loyalty_cards_catima">Catima</string>
     <string name="loyalty_cards_catima_permissions_title">缺少权限</string>
-    <string name="loyalty_cards_syncing">正在将 %d 张会员卡同步到设备</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">正在将 %d 张会员卡同步到设备</item>
+    </plurals>
     <string name="loyalty_cards">会员卡</string>
     <string name="pref_title_mb_intents">广播媒体按钮直接广播意图</string>
     <string name="pref_summary_mb_intents">如果设备媒体控制对某些应用程序不起作用，则可以启用</string>
@@ -2525,8 +2541,10 @@
     <string name="error_scan_failed">扫描失败： %d</string>
     <string name="scan_not_scanning">不扫描</string>
     <string name="scan_scanning_all_devices">扫描所有设备</string>
-    <string name="scan_scanning_single_device">正在扫描一个设备</string>
-    <string name="scan_scanning_multiple_devices">正在扫描 %d 个设备</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">正在扫描一个设备</item>
+        <item quantity="other">正在扫描 %d 个设备</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">扫描服务</string>
     <string name="pref_wide_area_tap_summary">识别脸颊和耳朵之间的轻拍</string>
     <string name="pref_wide_area_tap_title">大范围触击</string>
@@ -3032,7 +3050,9 @@
     <string name="backup_restore_importing">正在导入 zip …</string>
     <string name="backup_restore_do_not_exit">%s 请确保屏幕一直开启直至操作结束。</string>
     <string name="backup_restore_importing_loading">读取文件…</string>
-    <string name="backup_restore_warning_files">%1$d 个文件恢复失败： \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d 个文件恢复失败： \n%2$s</item>
+    </plurals>
     <string name="backup_restore_import_complete">导入完成</string>
     <string name="backup_restore_error_import">导入 zip 失败</string>
     <string name="backup_restore_abort_title">放弃</string>
@@ -3077,7 +3097,9 @@
     <string name="pref_dashboard_widget_today_time_indicator_summary">显示当前时间的指标，以直观地区分昨天和今天的数据</string>
     <string name="pref_dashboard_widget_today_time_indicator_title">当前时间指示器</string>
     <string name="pref_title_calendar_lookahead">提前天数</string>
-    <string name="pref_summary_calendar_lookahead">同步最多 %1s 天的日历事件</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">同步最多 %1s 天的日历事件</item>
+    </plurals>
     <string name="workout_set_reps">重复次数</string>
     <string name="hrZoneEasy">容易</string>
     <string name="hrZoneThreshold">临界点</string>
@@ -3254,7 +3276,9 @@
     <string name="respiratoryrate">呼吸频率</string>
     <string name="lowest">最低</string>
     <string name="highest">最高</string>
-    <string name="music_delete_multiple_confirm_description">您确定要删除 %1$d 首歌曲吗？</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">您确定要删除 %1$d 首歌曲吗？</item>
+    </plurals>
     <string name="sleep_score">睡眠评分</string>
     <string name="sleep_score_value">评分：%1d</string>
     <string name="watchface_widget_type_sp02">SpO2</string>
@@ -3595,7 +3619,9 @@
     <string name="metabolic_rate">代谢率</string>
     <string name="notifications_app_icon_upload_to_device">上传至设备</string>
     <string name="notifications_app_icon_nothing_selected">请选择至少一个要上传的应用</string>
-    <string name="notifications_app_icon_uploading_confirm_description">您确定要上传 %1$d 个应用程序图标吗？</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">您确定要上传 %1$d 个应用程序图标吗？</item>
+    </plurals>
     <string name="pref_notifications_app_icon_upload_title">上传通知应用图标</string>
     <string name="pref_notifications_app_icon_upload_summary">将通知应用程序图标上传到设备</string>
     <string name="notifications_app_icon_info">选择应用程序并点击“上传至设备”。之前上传的任何图标都可能被替换。当前设备限制未知。</string>
@@ -4263,7 +4289,9 @@
     <string name="knots">节</string>
     <string name="redmi_buds_6_active_equalizer_preset_volume">提高音量</string>
     <string name="kind_waypoints">停留处</string>
-    <string name="waypoint_count">%d 个停留处</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d 个停留处</item>
+    </plurals>
     <string name="kind_segments">段</string>
     <string name="pref_title_qhybrid_top_button_function">顶部按钮功能</string>
     <string name="pref_title_qhybrid_middle_button_function">中间按钮功能</string>
@@ -4550,7 +4578,9 @@
     <string name="metric_garmin_running_lactate_threshold_power">跑步乳酸阈值功率</string>
     <string name="metric_garmin_training_readiness">训练准备程度</string>
     <string name="metric_generic_resting_metabolic_rate">静息代谢率</string>
-    <string name="select_at_least_option">请至少选 %1$d 个选项</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">请至少选 %1$d 个选项</item>
+    </plurals>
     <string name="pref_header_auto_export_fit">自动导出 FIT 轨迹</string>
     <string name="pref_auto_export_fit_summary">同步活动轨迹时自动导出 FIT 文件</string>
     <string name="pref_auto_export_fit_all_devices_summary">导出所有设备的 FIT 轨迹</string>
@@ -5464,7 +5494,9 @@
     <string name="band_index">频段 %d</string>
     <string name="pref_sleep_respiratory_rate_monitoring">睡眠呼吸速率监测</string>
     <string name="pref_heartrate_alert_irregular_rhythm">心律不齐警报</string>
-    <string name="number_of_generic_metrics">%1$d 个指标</string>
+    <plurals name="number_of_generic_metrics">
+        <item quantity="other">%1$d 个指标</item>
+    </plurals>
     <string name="pref_title_do_not_archive_activity_data">不存档活动数据</string>
     <string name="pref_summary_do_not_archive_activity_data">不在设备上将活动数据标记为已同步。对 Gadgetbridge 和其他应用一起使用的情况有用。这可能导致手表空间用尽和/或不再正确地同步。</string>
     <string name="stratos4pro_pref_audio_on_call_title">仅为通话连接通话音频</string>
@@ -5500,7 +5532,9 @@
     <string name="stratos4pro_pref_brightness_max_at">最高亮度时间</string>
     <string name="stratos4pro_pref_brightness_min_at">最低亮度时间</string>
     <string name="stratos4pro_route_exists">该路线已在手表上</string>
-    <string name="seconds_value_unit">%1$d 秒</string>
+    <plurals name="seconds_value_unit">
+        <item quantity="other">%1$d 秒</item>
+    </plurals>
     <string name="developer_settings_warning_message">这些设置面向开发者。除非开发者告诉你要改或者你知道自己在做什么，否则不要更改它们。错误的值可能导致设备停止正确运转。</string>
     <string name="developer_settings_warning_understand">我理解</string>
     <string name="install_files_not_supported">无法安装这些文件：%s</string>
@@ -5884,7 +5918,9 @@
     <string name="vendor_data_import_scanning">正在读取导出文件…</string>
     <string name="vendor_data_import_scan_failed">文件读取失败。确保选择了来自厂商的 zip 文件且你没有解压缩。</string>
     <string name="vendor_data_import_no_devices">文件不含本应用可导入的数据。</string>
-    <string name="vendor_data_import_select_device">厂商数据导出包含 %1$d 台设备，选择要把数据导入 %2$s 的设备。</string>
+    <plurals name="vendor_data_import_select_device">
+        <item quantity="other">厂商数据导出包含 %1$d 台设备，选择要把数据导入 %2$s 的设备。</item>
+    </plurals>
     <string name="vendor_data_import_running_other">已在运行到 %1$s 的数据导入。</string>
     <string name="vendor_data_import_model_mismatch">%1$s 和 %2$s 型号不同。</string>
     <string name="vendor_data_import_categories">要导入的数据</string>
@@ -5924,7 +5960,9 @@
     <string name="casio_location_indicator_use_current">使用当前位置</string>
     <string name="casio_location_indicator_import_gpx">导入 GPX</string>
     <string name="casio_location_indicator_export_gpx">导出 GPX</string>
-    <string name="casio_location_indicator_imported">导入了 %1$d 个路径点</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="other">导入了 %1$d 个路径点</item>
+    </plurals>
     <string name="casio_location_indicator_import_no_waypoints">文件中未找到路径点</string>
     <string name="casio_location_indicator_import_failed">无法导入 GPX 文件</string>
     <string name="casio_location_indicator_exported">导出了 GPX</string>

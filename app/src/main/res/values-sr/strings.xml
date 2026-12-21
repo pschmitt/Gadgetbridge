@@ -397,7 +397,9 @@
     <string name="controlcenter_set_parent_folder">Постави родитељски омот</string>
     <string name="pref_summary_opentracks_packagename">Користи се за покретање/заустављање снимања стазе ГПС-а у спољњем програму вежбања.</string>
     <string name="pref_title_opentracks_packagename">Име пакета Опентрака</string>
-    <string name="info_connected_count">%d уређаја је повезано</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d уређаја је повезано</item>
+    </plurals>
     <string name="info_no_devices_connected">Нема повезаних уређаја</string>
     <string name="watchface_setting_light_up_on_notification">Осветли при новом обавештењу</string>
     <string name="watchface_dialog_pre_setting_position">претпостави положај на %s</string>
@@ -537,7 +539,9 @@
     <string name="pref_sleep_mode_smart_enable_title">Паметно укључивање</string>
     <string name="preferences_category_device_specific_settings">Нарочите поставке уређаја</string>
     <string name="pref_sleep_mode_smart_enable_summary">Самостално омогући спавање уређаја при ношењу уређаја током спавања</string>
-    <string name="pref_summary_auto_export_interval">Извези стваких %d часа/ова</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Извези стваких %d часа/ова</item>
+    </plurals>
     <string name="pref_auto_fetch_summary">Добавља се након откључавања заслона. Ради само ако је постављено закључавање!</string>
     <string name="pref_auto_fetch_limit_fetches">Најмање време између добављања</string>
     <string name="find_my_phone_notification">Пронађи мој уређај</string>
@@ -801,7 +805,9 @@
     <string name="activity_prefs_weight_kg">Тежина у кг</string>
     <string name="pref_workout_start_on_phone_summary">Покрени/заустави праћење програма за вежбање на телефону када се на уређају покрене вежбање уз ГПС</string>
     <string name="pref_workout_send_gps_title">Пошаљи ГПС током вежбања</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Добављање сваких %d минута</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Добављање сваких %d минута</item>
+    </plurals>
     <string name="pref_enable_unsupported_settings_summary">Ово ће омогућити пристуо свим доступним поставкама, чак уколико нису подржане од уређаја. Може узроковати непостојаност и отказе на уређају.</string>
     <string name="live_activity_steps_history">Повест корака</string>
     <string name="live_activity_current_steps_per_minute">Тренутни кораци по минуту</string>
@@ -1102,7 +1108,9 @@
     <string name="Steps">Кораци</string>
     <string name="prefs_events_forwarding_title">Дејства уређаја</string>
     <string name="sports_activity_quick_filter_last_week">Претходне седмице</string>
-    <string name="sports_activity_confirm_delete_title">Избриши %d дејства</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Избриши %d дејства</item>
+    </plurals>
     <string name="qhybrid_title_apps_management">Управљање програмима</string>
     <string name="qhybrid_title_calibration">Баждарење</string>
     <string name="qhybrid_title_file_management">Управљање подацима</string>
@@ -1116,7 +1124,9 @@
     <string name="menuitem_workout">Вежбање</string>
     <string name="prefs_button_single_press_action_selection_title">Радња догађаја 1</string>
     <string name="prefs_button_double_press_action_selection_title">Радња догађаја 2</string>
-    <string name="gpx_receiver_files_received">Примљена је датотека(е) ГПИкс-а:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Примљена је датотека(е) ГПИкс-а: %1$d</item>
+    </plurals>
     <string name="Speed">Брзина</string>
     <string name="prefs_fake_ring_duration">Лажно непрекидно звоњење</string>
     <string name="initialized">покренуто</string>
@@ -1276,13 +1286,17 @@
     <string name="activity_summaries_statistics">Статистика</string>
     <string name="sports_activity_quick_filter_this_week">Ове седмице</string>
     <string name="activity_filter_from_placeholder">пређени размак</string>
-    <string name="sports_activity_confirm_delete_description">Да ли сте сигурни да желите избрисати %d дејства\?</string>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Да ли сте сигурни да желите избрисати %d дејства\?</item>
+    </plurals>
     <string name="activity_filter_to_placeholder">данас</string>
     <string name="prefs_operating_sounds">Радни звуци</string>
     <string name="fossil_hr_commute_processing">Обрађујем захтев…</string>
     <string name="fossil_hr_synced_activity_data">Подаци усклађених дејстава</string>
     <string name="notification_channel_transfer_name">Пренос података</string>
-    <string name="notification_gps_text">Шаљем положај ГПИкс-а на уређај %1$d</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Шаљем положај ГПИкс-а на уређај %1$d</item>
+    </plurals>
     <string name="menuitem_eventreminder">Подсетник догађаја</string>
     <string name="menuitem_unknown">Непознато</string>
     <string name="appversion_by_creator">%1$s по %2$s</string>
@@ -1884,7 +1898,9 @@
     <string name="status">Стање</string>
     <string name="activity_prefs_date_birth">Дан рођења</string>
     <string name="pref_title_calendar_lookahead">Број надолазећих дана</string>
-    <string name="pref_summary_calendar_lookahead">Усклади до %1s</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Усклади до %1s</item>
+    </plurals>
     <string name="activity_type_back">Леђа</string>
     <string name="pref_vibration_intensity">Силина трешње</string>
     <string name="highest">Највише</string>
@@ -2327,12 +2343,14 @@
     <string name="pref_title_touch_quick_ambient">Брзи звуци околине</string>
     <string name="pref_title_touch_ambient">Звук околине</string>
     <string name="bottom_nav_devices">Уређаји</string>
-    <string name="scan_scanning_multiple_devices">Претражујем %d уређаја</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Претражујем %1$d уређај</item>
+        <item quantity="other">Претражујем %d уређаја</item>
+    </plurals>
     <string name="unbind_before_pair_message">Овај уређај је већ повезан у поставкама Андроида, што упаривање са неким уређајима може онемогућити.\n\nУколико додавање уређаја омане, молим, уклоните уређај у поставкама Андроида и покушајте поново.</string>
     <string name="activity_type_worn">Ношен</string>
     <string name="scan_scanning_all_devices">Претражујем све уређаје</string>
     <string name="scan_not_scanning">Не претражујем</string>
-    <string name="scan_scanning_single_device">Претражујем 1 уређај</string>
     <string name="notification_channel_scan_service_name">Служба претраге уређаја</string>
     <string name="unbind_before_pair_title">Већ је повезан</string>
     <string name="companion_pairing_request_title">Уређај пратилац</string>
@@ -2440,7 +2458,9 @@
     <string name="backup_restore_importing_files_i_of_n">Увозим датотеке… %1$d од %2$d</string>
     <string name="backup_restore_importing_database">Увозим складиште података…</string>
     <string name="backup_restore_importing_preferences">Поставке увоза…</string>
-    <string name="backup_restore_warning_files">Нисам успео повратити %1$d датотека: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">Нисам успео повратити %1$d датотека: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">Извоз је готов</string>
     <string name="backup_restore_import_complete">Увоз је готов</string>
     <string name="backup_restore_error_export">Неуспех извоза у зип</string>
@@ -2626,7 +2646,9 @@
     <string name="menuitem_golf">Голф</string>
     <string name="kind_waypoints">Пролазне тачке</string>
     <string name="kind_segments">Одсечци</string>
-    <string name="waypoint_count">%d пролазне тачке</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d пролазне тачке</item>
+    </plurals>
     <string name="swim_avg_cadence">Просечна учесталост пливања</string>
     <string name="average_ascent_velocity">Просечна брзина пењања</string>
     <string name="calories_consumed">Унесене калорије</string>

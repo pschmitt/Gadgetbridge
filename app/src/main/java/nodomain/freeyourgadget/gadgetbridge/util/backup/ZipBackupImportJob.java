@@ -283,7 +283,12 @@ public class ZipBackupImportJob extends AbstractZipBackupJob {
 
             if (!failedFiles.isEmpty()) {
                 final String failedFilesListMessage = "- " + String.join("\n- ", failedFiles);
-                onSuccess(getContext().getString(R.string.backup_restore_warning_files, failedFiles.size(), failedFilesListMessage));
+                onSuccess(getContext().getResources().getQuantityString(
+                        R.plurals.backup_restore_warning_files,
+                        failedFiles.size(),
+                        failedFiles.size(),
+                        failedFilesListMessage
+                ));
             } else {
                 onSuccess(null);
             }

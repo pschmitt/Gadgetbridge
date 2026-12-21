@@ -371,7 +371,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
         }
 
         if (getDevicePrefs().getBoolean(PREF_ALLOW_HIGH_MTU, true)) {
-            builder.requestMtu(515);
+            builder.requestMtu(517);
         }
 
         final CommunicatorV2 communicatorV2 = new CommunicatorV2(this);
@@ -695,6 +695,45 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
     private boolean getKeepActivityDataOnDevice() {
         return getDevicePrefs().getBoolean(PREF_KEEP_ACTIVITY_DATA_ON_DEVICE, false);
     }
+
+    /// Workaround for issue Freeyourgadget/Gadgetbridge#7635 until V2 sync is properly implemented (CutWellnessFilesRequest):
+    ///
+    /// Don't archive MONITOR or METRIC files if they are younger than 25 hours.
+    /// 24 hours might be insufficient due to DST cut-overs and international travel.
+    @VisibleForTesting
+    static boolean shouldArchiveFile(@Nullable GdiFileAccess.ItemReference gdiFile, final long currentTimeMillis) {
+        if (gdiFile == null) {
+            return false;
+        } else if (gdiFile.hasDataType()) {
+            final GdiFileAccess.DataType dataType = gdiFile.getDataType();
+            if (dataType.hasGdxmlString()) {
+                final String typeName = dataType.getGdxmlString();
+                final FileType.FILETYPE filetype = FileType.FILETYPE.findByTypeName(typeName);
+                if (filetype != null) {
+                    if (filetype == FileType.FILETYPE.DEVICE_XML) {
+                        return false;
+                    } else if (filetype == FileType.FILETYPE.MONITOR || filetype == FileType.FILETYPE.METRICS) {
+                        if (!gdiFile.hasModifiedTime()) {
+                            return false;
+                        }
+
+                        final int modifiedTime = gdiFile.getModifiedTime();
+                        if (modifiedTime == 0) {
+                            return false;
+                        }
+
+                        final long fileTimeMillis = GarminTimeUtils.garminTimestampToJavaMillis(modifiedTime);
+                        final long fileAgeMillis = currentTimeMillis - fileTimeMillis;
+                        final long minAge = TimeUnit.HOURS.toMillis(25);
+                        boolean archive = (fileAgeMillis >= minAge);
+                        return archive;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
 
     @Override
     public void onFetchRecordedData(final int dataTypes) {
@@ -2196,7 +2235,7 @@ public class GarminSupport extends AbstractBTLESingleDeviceSupport implements IC
                     }
                 }
 
-                if (gdiFile != null && !getKeepActivityDataOnDevice()) { // delete file from watch upon successful download
+                if (shouldArchiveFile(gdiFile, System.currentTimeMillis()) && !getKeepActivityDataOnDevice()) { // delete file from watch upon successful download
                     final GdiFileAccess.Service syncedCommand = protocolBufferHandler.getFileSyncServiceHandler()
                             .markSynced(gdiFile);
                     if (syncedCommand != null) {

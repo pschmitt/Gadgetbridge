@@ -1591,9 +1591,9 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
         final EditTextPreference calendarLookahead = findPreference(DeviceSettingsPreferenceConst.PREF_CALENDAR_LOOKAHEAD_DAYS);
         if (calendarLookahead != null) {
             setInputTypeFor(DeviceSettingsPreferenceConst.PREF_CALENDAR_LOOKAHEAD_DAYS, InputType.TYPE_CLASS_NUMBER);
-            calendarLookahead.setSummaryProvider(new GBSimpleSummaryProvider(
-                    requireContext().getString(R.string.pref_summary_calendar_lookahead, "7"),
-                    R.string.pref_summary_calendar_lookahead
+            calendarLookahead.setSummaryProvider(GBSimpleSummaryProvider.withPluralTemplate(
+                    requireContext().getResources().getQuantityString(R.plurals.pref_summary_calendar_lookahead, 7, 7),
+                    R.plurals.pref_summary_calendar_lookahead
             ));
         }
 

@@ -81,7 +81,9 @@
     <string name="pref_header_auto_export">自動匯出</string>
     <string name="pref_title_auto_export_enabled">啟用自動匯出</string>
     <string name="pref_title_auto_export_interval">匯出間隔</string>
-    <string name="pref_summary_auto_export_interval">每 %d 小時匯出一次</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">每 %d 小時匯出一次</item>
+    </plurals>
     <string name="not_connected">未連線</string>
     <string name="connected">已連線</string>
     <string name="action_discover">連接新裝置</string>
@@ -146,7 +148,9 @@
     <string name="pref_auto_fetch">自動提取活動資料</string>
     <string name="pref_auto_fetch_summary">在螢幕解鎖時提取。僅在已設定鎖定機制時才有效！</string>
     <string name="pref_auto_fetch_limit_fetches">最低提取間隔</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">每 %d 分鐘提取一次</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">每 %d 分鐘提取一次</item>
+    </plurals>
     <string name="connecting">連線中</string>
     <string name="unknown_state">未知狀態</string>
     <string name="bluetooth_is_disabled_">已停用藍牙。</string>
@@ -716,8 +720,12 @@
     <string name="dev_tools">開發工具</string>
     <string name="addto_filter">添加到篩選器</string>
     <string name="activity_summaries_statistics">統計</string>
-    <string name="sports_activity_confirm_delete_title">刪除 %d 個活動</string>
-    <string name="sports_activity_confirm_delete_description">您確定要刪除 %d 項活動嗎？</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">刪除 %d 個活動</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">您確定要刪除 %d 項活動嗎？</item>
+    </plurals>
     <string name="backstroke">仰泳</string>
     <string name="medley">混合曲</string>
     <string name="qhybrid_calibration_align_hint">使用下面的按鈕將鐘錶指針對齊到12:00。</string>
@@ -769,7 +777,9 @@
     <string name="ftp_server_status">FTP 伺服器狀態</string>
     <string name="loyalty_cards_sync_groups">同步的群組</string>
     <string name="loyalty_cards">忠誠卡</string>
-    <string name="loyalty_cards_syncing">正在將 %d 張忠誠卡同步到設備</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">正在將 %d 張忠誠卡同步到設備</item>
+    </plurals>
     <string name="withings_calibration_text_hours">請使用下面的刻度盤將時針對準12點。</string>
     <string name="purple">紫色</string>
     <string name="white">白色</string>
@@ -1420,7 +1430,9 @@
     <string name="hr_widget_last_notification">最後通知</string>
     <string name="gpx_receiver_activity_title">GPX 接收器 Gadgetbridge</string>
     <string name="text_receiver_activity_title">將文字發送到設備</string>
-    <string name="gpx_receiver_files_received">收到 GPX 檔案：</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">收到 GPX 檔案：%1$d</item>
+    </plurals>
     <string name="gpx_receiver_overwrite_some_files">某些檔案已經存在。要覆蓋嗎？</string>
     <string name="error_background_service">無法啟動背景服務</string>
     <string name="error_background_service_reason_truncated">啟動背景服務失敗，因為…</string>
@@ -1817,8 +1829,10 @@
     <string name="waiting_for_bluetooth">等待藍牙…</string>
     <string name="error_scan_failed">掃描失敗：%d</string>
     <string name="scan_not_scanning">未掃描</string>
-    <string name="scan_scanning_single_device">掃描 1 個設備</string>
-    <string name="scan_scanning_multiple_devices">掃描 %d 台設備</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">掃描 1 個設備</item>
+        <item quantity="other">掃描 %d 台設備</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">掃描服務</string>
     <string name="state_scanned">掃描</string>
     <string name="devicesetting_scannable_debounce">可掃描的去彈跳超時（秒）</string>
@@ -2360,7 +2374,9 @@
     <string name="pref_activity_recognize_rowing">認識划船</string>
     <string name="controlcenter_add_new_folder">新增資料夾</string>
     <string name="notification_channel_full_battery_name">滿電</string>
-    <string name="notification_gps_text">正在將 GPS 位置發送至 %1$d 台設備</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">正在將 GPS 位置發送至 %1$d 台設備</item>
+    </plurals>
     <string name="menuitem_aqi">空氣品質指數</string>
     <string name="menuitem_forecast">預測</string>
     <string name="menuitem_thermometer">溫度計</string>
@@ -2915,7 +2931,9 @@
     <string name="steps_distance_unit">%1$,.2f 公里</string>
     <string name="num_min">%d 分鐘</string>
     <string name="title_activity_musicmanager">音樂管理器</string>
-    <string name="pref_summary_calendar_lookahead">同步最多 %1s 天的日曆事件</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">同步最多 %1s 天的日曆事件</item>
+    </plurals>
     <string name="reminder_time_every_week">%1$s，每週</string>
     <string name="notif_battery_full">%1$s 電池已充飽</string>
     <string name="hrv_status_baseline">%1$d - %2$d 毫秒</string>

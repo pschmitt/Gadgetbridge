@@ -564,14 +564,14 @@ class DeviceSettingsScope {
 
     fun xmlScreen(
         screen: DeviceSpecificSettingsScreen,
-        vararg subScreens: Int,
+        vararg subScreens: Int?,
         connectedOnly: Boolean = false,
         childConnectedKeys: List<String> = emptyList(),
     ) {
         items.add(
             XmlScreenSetting(
                 screen = screen,
-                subScreens = subScreens.toList(),
+                subScreens = subScreens.filterNotNull(),
                 connectedOnly = connectedOnly,
                 childConnectedKeys = childConnectedKeys,
             )

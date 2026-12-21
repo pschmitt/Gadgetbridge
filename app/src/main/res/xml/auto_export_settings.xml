@@ -27,7 +27,6 @@
         android:inputType="number"
         android:key="auto_export_interval"
         android:maxLength="3"
-        android:summary="@string/pref_summary_auto_export_interval"
         android:title="@string/pref_title_auto_export_interval"
         app:iconSpaceReserved="false" />
 

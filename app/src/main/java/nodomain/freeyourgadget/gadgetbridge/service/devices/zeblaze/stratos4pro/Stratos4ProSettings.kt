@@ -402,7 +402,7 @@ internal class Stratos4ProSettings(support: Stratos4ProSupport) : Stratos4ProFea
         val ids = devicePrefs.getString(PREF_SPORT_MENU, "").split(",").mapNotNull { it.toIntOrNull() }
         val min = devicePrefs.getInt(PREF_SPORT_MENU_MIN, 3)
         if (ids.size < min) {
-            GB.toast(context.getString(R.string.select_at_least_option, min), 3, GB.WARN)
+            GB.toast(context.resources.getQuantityString(R.plurals.select_at_least_option, min, min), 3, GB.WARN)
         } else {
             queueFrames("set sport menu", sportMenuFrames(ids.take(devicePrefs.getInt(PREF_SPORT_MENU_MAX, 24))))
         }

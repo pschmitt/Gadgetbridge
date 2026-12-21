@@ -592,13 +592,17 @@
     <string name="reminder_every_year">Minden évben</string>
     <string name="sports_activity_quick_filter_last_week">Előző hét</string>
     <string name="sports_activity_quick_filter_this_month">Ez a hónap</string>
-    <string name="sports_activity_confirm_delete_title">%d tevékenység törlése</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">%d tevékenység törlése</item>
+    </plurals>
     <string name="sports_activity_quick_filter_last_month">Előző hónap</string>
     <string name="sports_activity_quick_filter_30days">30 nap</string>
     <string name="sports_activity_quick_filter_select">Időszak</string>
     <string name="activity_summary_detail">Sporttevékenység részletei</string>
     <string name="sports_activity_quick_filter_this_week">Ez a hét</string>
-    <string name="sports_activity_confirm_delete_description">Biztosan törölni szeretné a(z) %d tevékenységet?</string>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Biztosan törölni szeretné a(z) %d tevékenységet?</item>
+    </plurals>
     <string name="sports_activity_quick_filter_7days">7 nap</string>
     <string name="activity_summaries">Sporttevékenységek</string>
     <string name="pref_title_support_voip_calls">VoIP alkalmazás hívásainak engedélyezése</string>
@@ -776,7 +780,9 @@
     <string name="activity_DB_import_button">Adatok importálása</string>
     <string name="activity_type_treadmill">Futópad</string>
     <string name="prefs_sensors_button_bp_calibration">Kalibrálás</string>
-    <string name="pref_summary_auto_export_interval">Exportálás minden %d. órában</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Exportálás minden %d. órában</item>
+    </plurals>
     <string name="pref_theme_dynamic_colors_not_available_warning">A dinamikus színek nem érhetők el az eszközén, csak az Android 12+ verziók támogatják ezt a funkciót. A Gadgetbridge az alapértelmezett Material 3 színeket fogja használni.</string>
     <string name="hr_appname_commute">Ingázás</string>
     <string name="averageHR">Átlagos pulzusszám</string>
@@ -862,7 +868,9 @@
     <string name="pref_crown_vibration">Koronarezgés</string>
     <string name="mi3_prefs_night_mode">Éjszakai mód</string>
     <string name="busy_task_fetch_pai_data">PAI-adatok lekérdezése</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Minden %d. percben lekérdezi</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Minden %d. percben lekérdezi</item>
+    </plurals>
     <string name="pref_header_auto_fetch">Automatikus lekérdezés</string>
     <string name="world_clock_label">Címke</string>
     <string name="sony_speak_to_chat_sensitivity_high">Magas</string>
@@ -1169,7 +1177,9 @@
     <string name="heartrate_bpm_50">50 bpm</string>
     <string name="require_location_provider">A tartózkodási helynek engedélyezve kell lennie</string>
     <string name="pref_title_banglejs_phone_gps_network_only">Hálózat használata csak a helyszín meghatározásához</string>
-    <string name="notification_gps_text">GPS-helyzet küldése %1$d eszközökre</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">GPS-helyzet küldése %1$d eszközökre</item>
+    </plurals>
     <string name="zepp_os_watchface_pure_white">Pure white</string>
     <string name="charts_legend_heartrate_average">Átlagos pulzusszám</string>
     <string name="pref_summary_authkey">Módosítja a hitelesítési kulcsot egy közös kulcsra az összes olyan Android-eszközön, amelyről kapcsolódni szeretne. A korábbi alapértelmezett kulcs minden eszközön a következő: 0123456789@ABCDE</string>
@@ -1810,7 +1820,9 @@
     <string name="prefs_button_long_press_action_selection_title">Hosszú gombnyomás művelet</string>
     <string name="prefs_fm_presets_presets">Előbeállítások</string>
     <string name="filter_mode">Szűrő mód</string>
-    <string name="gpx_receiver_files_received">Beérkezett GPX-fájl(ok):</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Beérkezett GPX-fájl(ok): %1$d</item>
+    </plurals>
     <string name="pref_title_lower_button_function_short">Alsó gomb röviden</string>
     <string name="pref_title_upper_button_function_long">Felső gomb hosszan</string>
     <string name="pref_title_middle_button_function_long">Középső gomb hosszan</string>
@@ -2163,8 +2175,10 @@
     <string name="huawei_trusleep_summary">Alvásminőség valós idejű figyelése.</string>
     <string name="companion_pairing_request_title">Társeszköz</string>
     <string name="companion_pairing_request_description">Társeszközként párosítja ezt az eszközt?\n\nAjánlott néhány funkció használatához, mint például az eszköz megtalálása, illetve jobb kapcsolódást eredményez.</string>
-    <string name="scan_scanning_single_device">1 eszköz beolvasása</string>
-    <string name="scan_scanning_multiple_devices">%d eszköz beolvasása</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">1 eszköz beolvasása</item>
+        <item quantity="other">%d eszköz beolvasása</item>
+    </plurals>
     <string name="unbind_before_pair_message">Ezt az eszközt az Android beállításokon belül már összekapcsolta, amely párosítási hibához vezethet egyes eszközöknél.\n\nHa az eszköz hozzáadása sikertelen, törölje az Android beállításokon belül és próbálja meg újra.</string>
     <string name="devicesetting_scannable_debounce_summary">A beolvasás után az eszköz beolvasottként marad meg, és a megadott ideig mellőzi</string>
     <string name="pref_dashboard_all_devices_title">Minden eszköz</string>
@@ -2190,9 +2204,13 @@
     <string name="devicetype_scannable">Felderíthető eszköz</string>
     <string name="pref_dashboard_select_devices_title">Eszközök kiválasztása…</string>
     <string name="pref_dashboard_widget_goals_chart_title">Célok grafikonja</string>
-    <string name="info_connected_count">%d eszköz csatlakoztatva</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d eszköz csatlakoztatva</item>
+    </plurals>
     <string name="pref_title_calendar_lookahead">Hátralévő napok száma</string>
-    <string name="pref_summary_calendar_lookahead">Az elkövetkezendő %1s nap naptárbejegyzéseinek szinkronizálása</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Az elkövetkezendő %1s nap naptárbejegyzéseinek szinkronizálása</item>
+    </plurals>
     <string name="minutes_15">15 perc</string>
     <string name="minutes_240">240 perc</string>
     <string name="minutes_255">255 perc</string>
@@ -2510,7 +2528,9 @@
     <string name="debug_companion_show_associated">Társeszközök megjelenítése</string>
     <string name="contact_missing_name">A név üres</string>
     <string name="voice_service_class_title">Hangszolgáltatás-osztály</string>
-    <string name="loyalty_cards_syncing">%d hűségkártya szinkronizálása az eszközhöz</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">%d hűségkártya szinkronizálása az eszközhöz</item>
+    </plurals>
     <string name="withings_calibration_text_minutes">Most pedig a tárcsázó segítségével, igazítsa a percmutatót a 12 órához.</string>
     <string name="error_invalid_menu_structure">Érvénytelen menüelrendezési .json-fájl</string>
     <string name="button_reset_menu_structure">Menüszerkezet visszaállítása</string>
@@ -2905,7 +2925,9 @@
     <string name="copied_to_clipboard">Vágólapra másolva</string>
     <string name="backup_restore_importing_database">Adatbázis importálása…</string>
     <string name="backup_restore_importing_preferences">Beállítások importálása…</string>
-    <string name="backup_restore_warning_files">%1$d fájl helyreállítása nem sikerült: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d fájl helyreállítása nem sikerült: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">Exportálás befejeződött</string>
     <string name="backup_restore_import_complete">Importálás befejeződött</string>
     <string name="backup_restore_error_export">Nem sikerült exportálni a megadott ZIP-fájlba</string>
@@ -3023,7 +3045,9 @@
     <string name="prefs_summary_gatt_client_api_package">A BLE Intent API kommunikáció korlátozása erre a csomagra</string>
     <string name="backup_restore_exporting">Exportálás zip formátumba…</string>
     <string name="backup_restore_error_import">Nem sikerült importálni a megadott ZIP-fájlból</string>
-    <string name="music_delete_multiple_confirm_description">Biztosan törölni szeretné a(z) „%1$d” számot?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Biztosan törölni szeretné a(z) „%1$d” számot?</item>
+    </plurals>
     <string name="permission_internet_access_summary">Szinkronizálás online forrásokkal</string>
     <string name="permission_calendar_summary">Naptár küldése a kütyükre</string>
     <string name="permission_receive_sms_title">SMS fogadása</string>
@@ -3442,7 +3466,9 @@
     <string name="restingCalories">Nyugalmi kalóriák</string>
     <string name="metabolic_rate">Alapanyagcsere</string>
     <string name="notifications_app_icon_uploading">Az ikonok a háttérben kerülnek feltöltésre. Ezt a tevékenységet bezárhatja</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Biztos, hogy %1$d alkalmazás ikonokat szeretne feltölteni?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Biztos, hogy %1$d alkalmazás ikonokat szeretne feltölteni?</item>
+    </plurals>
     <string name="pref_notifications_app_icon_upload_title">Értesítési alkalmazások ikonjainak feltöltése</string>
     <string name="notifications_app_icon_upload">Értesítési alkalmazás ikonjának feltöltése</string>
     <string name="ultrahuman_breathing_start">Indítás</string>
@@ -4112,7 +4138,9 @@
     <string name="knots">kn</string>
     <string name="kind_waypoints">Útpontok</string>
     <string name="kind_segments">Szakaszok</string>
-    <string name="waypoint_count">%d útpont</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d útpont</item>
+    </plurals>
     <string name="pref_title_qhybrid_top_button_function">Felső gomb funkciója</string>
     <string name="pref_title_qhybrid_middle_button_function">Középső gomb funkciója</string>
     <string name="pref_title_qhybrid_bottom_button_function">Alsó gomb funkciója</string>
@@ -4399,7 +4427,9 @@
     <string name="metric_garmin_running_lactate_threshold_power">Futási laktátküszöb-teljesítmény</string>
     <string name="metric_garmin_training_readiness">Edzési felkészültség</string>
     <string name="metric_generic_resting_metabolic_rate">Nyugalmi anyagcsere-érték</string>
-    <string name="select_at_least_option">Válasszon ki legalább %1$d lehetőséget</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">Válasszon ki legalább %1$d lehetőséget</item>
+    </plurals>
     <string name="pref_header_auto_export_fit">FIT-követések automatikus exportálása</string>
     <string name="pref_auto_export_fit_summary">FIT-fájlok automatikus exportálása a tevékenységkövetések szinkronizálásakor</string>
     <string name="pref_auto_export_fit_all_devices_summary">FIT-követések exportálása minden eszközről</string>
@@ -4700,7 +4730,9 @@
     <string name="race_prediction_trend">Verseny idő trend</string>
     <string name="training_optimal_load">Optimális terhelés</string>
     <string name="medium_amount">Közepes</string>
-    <string name="seconds_value_unit">%1$d másodperc</string>
+    <plurals name="seconds_value_unit">
+        <item quantity="other">%1$d másodperc</item>
+    </plurals>
     <string name="solar_charging_lux_hours">Nappali órák</string>
     <string name="solar_charging_peak_intensity">Legnagyobb fényerő</string>
     <string name="solar_charging_lux_hours_avg">Nappali órák ÁTLAG</string>

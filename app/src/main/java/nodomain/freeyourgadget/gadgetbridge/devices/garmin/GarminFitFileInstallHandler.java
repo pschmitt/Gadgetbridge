@@ -217,7 +217,11 @@ public class GarminFitFileInstallHandler implements InstallHandler {
                 long count = fitFile.getRecords().stream()
                         .filter(r -> r instanceof FitLocation)
                         .count();
-                name = mContext.getString(R.string.waypoint_count, count);
+                name = mContext.getResources().getQuantityString(
+                        R.plurals.waypoint_count,
+                        Math.toIntExact(count),
+                        count
+                );
                 break;
             case SEGMENTS:
                 kindName = mContext.getString(R.string.kind_segments);

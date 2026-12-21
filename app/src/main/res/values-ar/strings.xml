@@ -734,7 +734,9 @@
     <string name="pref_summary_pebble_health_store_raw">يخزن البيانات \"كما هي\" ، مما يزيد من استخدام قاعدة البيانات للسماح بتفسيرها لاحقًا.</string>
     <string name="activity_type_biking">ركوب الدراجة</string>
     <string name="activity_summary_yesterday">أمس</string>
-    <string name="sports_activity_confirm_delete_description">هل أنت متأكد أنك تريد حذف أنشطة %d؟</string>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">هل أنت متأكد أنك تريد حذف أنشطة %d؟</item>
+    </plurals>
     <string name="qhybrid_pref_summary_external_intents">يسمح لتطبيقات Android الأخرى بتحميل / الكتابة فوق الملفات</string>
     <string name="prefs_game_mode_summary">فقط إذا كان هاتفك يدعم وضع اللعبة</string>
     <string name="pref_explanation_authkey_new_protocol">إذا تلقيت رسالة \"تحديث التطبيق إلى أحدث إصدار\" على السوار ، فتأكد من التحقق من \"بروتوكول مصادقة جديد\" أعلاه. انقر هنا لمزيد من التفاصيل في الويكي.</string>
@@ -1018,7 +1020,9 @@
     <string name="DEVINFO_HR_VER">"HR: "</string>
     <string name="pref_title_pebble_health_store_raw">تخزين السجل الخام في قاعدة البيانات</string>
     <string name="action_db_management">إدارة البيانات</string>
-    <string name="notification_gps_text">إرسال موقع GPS إلى أجهزة %1$d</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">إرسال موقع GPS إلى أجهزة %1$d</item>
+    </plurals>
     <string name="qhybrid_use_activity_hand_as_notification_counter">استخدام يد النشاط كعداد إعلام</string>
     <string name="pref_summary_developer_settings">الإعدادات والوظائف المستخدمة من قبل المطورين</string>
     <string name="qhybrid_pref_summary_actions">إجراءات لتطبيق التنقل</string>
@@ -1299,7 +1303,9 @@
     <string name="save_configuration">حفظ التكوين</string>
     <string name="add_widget">إضافة الويدجيت</string>
     <string name="qhybrid_time_shift">تحول الوقت</string>
-    <string name="gpx_receiver_files_received">تم استلام ملف (ملفات) GPX:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">تم استلام ملف (ملفات) GPX: %1$d</item>
+    </plurals>
     <string name="sonyswr12_settings_title">إعدادات سوني SWR12</string>
     <string name="watchface_dialog_title_set_name">تعيين اسم واجهة الساعة</string>
     <string name="button_watchface_save_apply">حفظ وتطبيق</string>
@@ -1395,7 +1401,9 @@
     <string name="prefs_double_tap_edge">حافة النقر المزدوج</string>
     <string name="sony_speak_to_chat_focus_on_voice">ركز على الصوت</string>
     <string name="sony_speak_to_chat_timeout">نفذ الوقت</string>
-    <string name="info_connected_count">%d الأجهزة المتصلة</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d الأجهزة المتصلة</item>
+    </plurals>
     <string name="controlcenter_set_parent_folder">تعيين مجلد الأصل</string>
     <string name="supercars_turbo_speed_label">سرعة توربو</string>
     <string name="live_activity_current_steps_per_minute">الخطوات الحالية / دقيقة</string>
@@ -1432,7 +1440,9 @@
     <string name="steps_streaks_total_steps">مجموع
 \nالخطوات</string>
     <string name="pref_title_screentime">مدة تشغيل الشاشة</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">يجلب كل %d دقيقة</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">يجلب كل %d دقيقة</item>
+    </plurals>
     <string name="bluetooth_is_not_supported_">البلوتوث غير مدعوم.</string>
     <string name="bluetooth_is_disabled_">تم تعطيل البلوتوث.</string>
     <string name="activity_summary_detail_clear_gpx_track">مسح مسار GPX</string>
@@ -1750,7 +1760,9 @@
     <string name="title_activity_LenovoWatch_calibration">معايرة Watch X Plus</string>
     <string name="pref_title_sensors_altitude">معايرة الارتفاع</string>
     <string name="pref_workout_detection_sensitivity">الحساسية</string>
-    <string name="pref_summary_auto_export_interval">تصدير كل %d ساعة</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">تصدير كل %d ساعة</item>
+    </plurals>
     <string name="pref_auto_fetch">الجلب التلقائي لبيانات النشاط</string>
     <string name="pref_disable_new_ble_scanning">تعطيل فحص BLE الجديد</string>
     <string name="not_connected">غير متصل</string>
@@ -1804,7 +1816,9 @@
     <string name="baseAltitude">ارتفاع القاعدة</string>
     <string name="spm">خطوات / دقيقة</string>
     <string name="addto_filter">إضافة إلى التصفية</string>
-    <string name="sports_activity_confirm_delete_title">حذف أنشطة %d</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">حذف أنشطة %d</item>
+    </plurals>
     <string name="prefs_autolight">ضوء تلقائي</string>
     <string name="medley">ميدلي</string>
     <string name="qhybrid_calibration_100_steps">100 خطوة</string>
@@ -2070,7 +2084,9 @@
     <string name="loyalty_cards_sync_options">خيارات المزامنة</string>
     <string name="loyalty_cards_sync">مزامنة</string>
     <string name="loyalty_cards_catima_permissions_title">أذونات مفقودة</string>
-    <string name="loyalty_cards_syncing">مزامنة بطاقات الولاء %d مع الجهاز</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">مزامنة بطاقات الولاء %d مع الجهاز</item>
+    </plurals>
     <string name="loyalty_cards_sync_groups">المجموعات المراد مزامنتها</string>
     <string name="loyalty_cards_sync_archived">مزامنة البطاقات المؤرشفة</string>
     <string name="loyalty_cards_sync_starred">مزامنة البطاقات المميزة بنجمة فقط</string>
@@ -2527,7 +2543,10 @@
     <string name="pref_test_features_summary">الميزات الممكنة لهذا الجهاز الاختباري</string>
     <string name="alarm_smart_wakeup_interval_default">5 دقائق</string>
     <string name="auto_reconnect_ble_scan_summary">انتظر فحص الجهاز بدلاً من محاولات الاتصال العمياء</string>
-    <string name="scan_scanning_single_device">فحص جهاز واحد</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">فحص جهاز واحد</item>
+        <item quantity="other">جارٍ فحص %d جهاز</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">خدمة الفحص</string>
     <string name="device_state_waiting_scan">في انتظار فحص الجهاز</string>
     <string name="auto_reconnect_ble_scan_title">أعد الاتصال عن طريق فحص BLE</string>
@@ -2536,7 +2555,6 @@
     <string name="error_scan_failed">فشل الفحص: %d</string>
     <string name="scan_not_scanning">لا يتم الفحص</string>
     <string name="scan_scanning_all_devices">فحص جميع الأجهزة</string>
-    <string name="scan_scanning_multiple_devices">جارٍ فحص %d جهاز</string>
     <string name="pref_header_sony_sound_control">التحكم في الصوت</string>
     <string name="pref_wide_area_tap_summary">التعرف على النقرات بين الخدين والأذنين</string>
     <string name="pref_wide_area_tap_title">منطقة واسعة للنقر</string>
@@ -2897,7 +2915,9 @@
     <string name="activity_db_management_backup_restore_explanation">تسمح لك عمليات الاستيراد/التصدير بترحيل أو نسخ جميع إعدادات Gadgetbridge والأجهزة والبيانات من وإلى ملف مضغوط.\n\nسيؤدي استيراد ملف إلى إزالة جميع البيانات والأجهزة والتفضيلات الموجودة، واستبدالها بالكامل بالنسخة الاحتياطية.</string>
     <string name="pref_dnd_follow_phone_summary">عند تمكين وضع عدم الإزعاج أو تعطيله على الهاتف، قم بتبديله تلقائيًا على الجهاز أيضًا</string>
     <string name="pref_title_calendar_lookahead">عدد الأيام المقبلة</string>
-    <string name="pref_summary_calendar_lookahead">مزامنة ما يصل إلى %1s أيام من أحداث التقويم</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">مزامنة ما يصل إلى %1s أيام من أحداث التقويم</item>
+    </plurals>
     <string name="pref_crash_notification_summary">عند تعطل التطبيق، اعرض إشعارًا يحتوي على الخطأ</string>
     <string name="miscale_weight_unit_summary">تعيين وحدة الوزن للقياسات المعروضة</string>
     <string name="pref_header_deprecated_functionalities_warning">تم إهمال الوظائف التالية وسيتم إزالتها قريبًا من البرنامج.\nإذا كنت بحاجة إلى تمكين أحد الإعدادات التالية، فتأكد من التواصل مع فريق المشروع.</string>
@@ -3055,7 +3075,9 @@
     <string name="backup_restore_exporting_files">تصدير الملفات…</string>
     <string name="backup_restore_export_complete">تم التصدير</string>
     <string name="backup_restore_import_complete">تم الاستيراد</string>
-    <string name="backup_restore_warning_files">فشل استعادة %1$d ملف:\n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">فشل استعادة %1$d ملف:\n%2$s</item>
+    </plurals>
     <string name="backup_restore_error_export">فشل التصدير للملف المضغوط</string>
     <string name="backup_restore_restart_title">إعادة تشغيل</string>
     <string name="prefs_title_gatt_client_api_package">حزمة BLE API</string>

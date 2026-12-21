@@ -55,7 +55,6 @@
             android:inputType="number"
             android:key="auto_fetch_interval_limit"
             android:maxLength="3"
-            android:summary="@string/pref_auto_fetch_limit_fetches_summary"
             android:title="@string/pref_auto_fetch_limit_fetches"
             app:iconSpaceReserved="false" />
     </PreferenceCategory>

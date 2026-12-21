@@ -356,7 +356,10 @@ public class WorkoutDetailsSummaryConsistencyTest {
         if (summaryMaxCadence == null) summaryMaxCadence = data.getNumber("stepRateMax", null);
         if (summaryMaxCadence == null) summaryMaxCadence = data.getNumber("maxStrokeRate", null);
         if (summaryMaxCadence == null) summaryMaxCadence = data.getNumber("maxJumpRate", null);
-        if (summaryMaxCadence != null && summaryMaxCadence.intValue() > 0) {
+        // Walking v1 DETAILS v1 has no cadence column, while its summary carries the peak.
+        final boolean detailsHaveCadence = !(fileId.getSubtype() == XiaomiActivityFileId.Subtype.SPORTS_OUTDOOR_WALKING_V1
+                && fileId.getVersion() == 1);
+        if (detailsHaveCadence && summaryMaxCadence != null && summaryMaxCadence.intValue() > 0) {
             if (!hasCadence) {
                 failures.add(label + ": no cadence, summary max " + summaryMaxCadence);
             } else if (Math.abs(maxCadence - summaryMaxCadence.intValue()) > 1) {

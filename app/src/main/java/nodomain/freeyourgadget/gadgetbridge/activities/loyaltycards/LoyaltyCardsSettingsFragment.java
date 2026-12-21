@@ -398,7 +398,7 @@ public class LoyaltyCardsSettingsFragment extends AbstractPreferenceFragment {
         final Context context = requireContext();
         final View view = LayoutInflater.from(context).inflate(R.layout.dialog_progress, null);
         final TextView text = view.findViewById(R.id.progress_text);
-        text.setText(getString(R.string.loyalty_cards_syncing, count));
+        text.setText(getResources().getQuantityString(R.plurals.loyalty_cards_syncing, count, count));
 
         LocalBroadcastManager.getInstance(context)
             .registerReceiver(syncedReceiver, new IntentFilter(CatimaManager.ACTION_LOYALTY_CARDS_SYNCED));

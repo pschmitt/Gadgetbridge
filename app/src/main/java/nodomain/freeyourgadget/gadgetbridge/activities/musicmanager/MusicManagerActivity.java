@@ -469,7 +469,11 @@ public class MusicManagerActivity extends AbstractGBActivity {
     private void deleteMusicMultipleConfirm(final ArrayList<Integer> list) {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.delete)
-                .setMessage(this.getString(R.string.music_delete_multiple_confirm_description, list.size()))
+                .setMessage(this.getResources().getQuantityString(
+                        R.plurals.music_delete_multiple_confirm_description,
+                        list.size(),
+                        list.size()
+                ))
                 .setIcon(R.drawable.ic_warning)
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
                     deleteMusicFromDevice((GBDeviceMusicPlaylist) playlistsSpinner.getSelectedItem(), list);

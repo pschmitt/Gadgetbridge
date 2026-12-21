@@ -3,6 +3,7 @@ package nodomain.freeyourgadget.gadgetbridge.util.preferences;
 import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.PluralsRes;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.preference.EditTextPreference;
@@ -16,14 +17,25 @@ public final class GBSimpleSummaryProvider implements Preference.SummaryProvider
 
     @StringRes
     private final int templateString;
+    @PluralsRes
+    private final int templatePlural;
 
     public GBSimpleSummaryProvider(final String defaultText) {
-        this(defaultText, 0);
+        this(defaultText, 0, 0);
     }
 
-    public GBSimpleSummaryProvider(final String defaultText, final int templateString) {
+    public GBSimpleSummaryProvider(final String defaultText, @StringRes final int templateString) {
+        this(defaultText, templateString, 0);
+    }
+
+    public static GBSimpleSummaryProvider withPluralTemplate(final String defaultText, @PluralsRes final int templatePlural) {
+        return new GBSimpleSummaryProvider(defaultText, 0, templatePlural);
+    }
+
+    private GBSimpleSummaryProvider(final String defaultText, @StringRes final int templateString, @PluralsRes final int templatePlural) {
         this.defaultText = defaultText;
         this.templateString = templateString;
+        this.templatePlural = templatePlural;
     }
 
     @Nullable
@@ -31,6 +43,13 @@ public final class GBSimpleSummaryProvider implements Preference.SummaryProvider
     public CharSequence provideSummary(@NonNull final EditTextPreference preference) {
         if (TextUtils.isEmpty(preference.getText())) {
             return defaultText;
+        } else if (templatePlural != 0) {
+            try {
+                final int quantity = Integer.parseInt(preference.getText());
+                return preference.getContext().getResources().getQuantityString(templatePlural, quantity, quantity);
+            } catch (NumberFormatException e) {
+                return preference.getText();
+            }
         } else if (templateString != 0) {
             return preference.getContext().getString(templateString, preference.getText());
         } else {

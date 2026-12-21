@@ -441,7 +441,9 @@
     <string name="pref_title_auto_export_enabled">Exportação automática ativa</string>
     <string name="pref_title_auto_export_location">Exportar localização</string>
     <string name="pref_title_auto_export_interval">Intervalo de exportação</string>
-    <string name="pref_summary_auto_export_interval">Exportar a cada %d horas</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Exportar a cada %d horas</item>
+    </plurals>
     <string name="horizontal">Horizontal</string>
     <string name="vertical">Vertical</string>
     <string name="watch9_pairing_tap_hint">Quando o seu relógio vibrar, agite-o ou carregue no botão.</string>
@@ -819,7 +821,9 @@
     <string name="you_slept">%1$s – %2$s</string>
     <string name="mi3_prefs_band_screen_unlock_summary">Deslize para cima para desbloquear o ecrã da pulseira</string>
     <string name="watch9_calibration_hint">Defina o horário que seu aparelho está mostrando para si agora mesmo.</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Coleta a cada %d minutos</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Coleta a cada %d minutos</item>
+    </plurals>
     <string name="pref_auto_fetch_limit_fetches">Tempo mínimo entre coletas</string>
     <string name="pref_auto_fetch_summary">A coleta acontece ao bloquear o ecrã. Só funciona se um mecanismo de bloqueio estiver definido!</string>
     <string name="pref_auto_fetch">Coletar os dados de atividade automaticamente</string>
@@ -1278,7 +1282,9 @@
     <string name="watchface_dialog_widget_color_white">Branca</string>
     <string name="watchface_dialog_widget_color_black">Preta</string>
     <string name="qhybrid_watchface_configuration_old_firmware">Ecrã de configuração do mostrador para relógios com o firmware versão DN1.0.2.19r ou inferior</string>
-    <string name="gpx_receiver_files_received">Ficheiro(s) GPX recebido:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Ficheiro(s) GPX recebido: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_overwrite_some_files">Um ou mais ficheiros recebidos já existem. Sobrescrever\?</string>
     <string name="watchface_setting_wrist_flick_move_relative">Mover as mãos em relação ao tempo</string>
     <string name="watchface_setting_wrist_flick_hour">Ponteiro das horas (-360 a 360)</string>
@@ -1789,7 +1795,9 @@
     <string name="fw_upgrade_notice_zepp_os">Está prestes a instalar o firmware %1$s no seu %2$s. \n \nA sua pulseira será reiniciada após a instalação do ficheiro .zip. \n \nPROSSIGA POR SUA PRÓPRIA CONTA E RISCO!</string>
     <string name="pref_pair_bluetooth_calls_help_summary">Para receber chamadas por Bluetooth, é necessário parear o telefone com uma segunda instância do relógio.</string>
     <string name="prefs_wena3_vibration_warning">Aviso</string>
-    <string name="info_connected_count">%d dispositivos conectados</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d dispositivos conectados</item>
+    </plurals>
     <string name="error_deleting_device">Erro ao apagar o dispositivo: %s</string>
     <string name="fossil_hr_pairing_successful">Pareamento bem-sucedido com o relógio</string>
     <string name="title">Título</string>
@@ -2281,7 +2289,9 @@
     <string name="activity_db_management_backup_restore_explanation">As operações de importação/exportação permitem migrar ou fazer backup de todas as configurações, dispositivos e dados do Gadgetbridge de e para um ficheiro zip.\n\nA importação de um ficheiro removerá todos os dados, dispositivos e preferências existentes, substituindo-os completamente pelo backup.</string>
     <string name="backup_restore_importing_files_i_of_n">A importar ficheiros... %1$d de %2$d</string>
     <string name="backup_restore_importing_database">A importar banco de dados…</string>
-    <string name="backup_restore_warning_files">%1$d ficheiros não puderam ser restaurados: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d ficheiros não puderam ser restaurados: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_error_export">Falha ao exportar para zip</string>
     <string name="backup_restore_abort_export_confirmation">Abortar a exportação? O ficheiro zip parcial será apagado.</string>
     <string name="inactivity_warnings_minimum_steps_title">Quantidade mínima de passos</string>
@@ -2318,7 +2328,9 @@
     <string name="pref_title_screen_on_on_notifications_timeout">Tempo de exibição da notificação</string>
     <string name="pref_summary_screen_on_on_notifications_timeout">Atraso de %s antes de desligar o visor após uma notificação</string>
     <string name="pref_title_calendar_lookahead">Número de dias pela frente</string>
-    <string name="pref_summary_calendar_lookahead">Sincronizar até %1s dias de eventos do calendário</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Sincronizar até %1s dias de eventos do calendário</item>
+    </plurals>
     <string name="pref_summary_overwrite_settings_on_connection">Ao conectar-se à pulseira, substitua todas as configurações nela.</string>
     <string name="pref_watch_face">Mostrador do relógio</string>
     <string name="connection_priority_low_power_title">Solicitar baixa potência</string>
@@ -2766,7 +2778,9 @@
     <string name="notification_channel_full_battery_name">Pilha cheia</string>
     <string name="notification_channel_gps">Rastreamento por GPS</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="notification_gps_text">A enviar localização GPS para %1$d dispositivos</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">A enviar localização GPS para %1$d dispositivos</item>
+    </plurals>
     <string name="devicetype_generic_thermal_printer">Impressora térmica</string>
     <string name="devicetype_generic_headphones">Fones de ouvido</string>
     <string name="devicetype_generic_heart_rate_sensor">Sensor de frequência cardíaca</string>
@@ -3071,8 +3085,12 @@
     <string name="activity_detail_share_json_details">Partilhar pormenores JSON</string>
     <string name="dev_tools">Ferramentas de desenvolvimento</string>
     <string name="prefs_events_forwarding_broadcast_package">Pacote de transmissão</string>
-    <string name="sports_activity_confirm_delete_title">Apagar %d atividades</string>
-    <string name="sports_activity_confirm_delete_description">Tem certeza que deseja apagar %d atividades?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Apagar %d atividades</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Tem certeza que deseja apagar %d atividades?</item>
+    </plurals>
     <string name="swim_style_butterfly">Borboleta</string>
     <string name="swim_style_drill">Broca</string>
     <string name="swim_style_mixed">Misto</string>
@@ -3446,7 +3464,9 @@
     <string name="sleep_restless_moments">Momentos de inquietação</string>
     <string name="kind_waypoints">Pontos de passagem</string>
     <string name="kind_segments">Segmentos</string>
-    <string name="waypoint_count">%d pontos de passagem</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d pontos de passagem</item>
+    </plurals>
     <string name="permission_navigation_comaps">%1$s precisa de permissão para ler os dados de navegação do CoMaps. Toque em \"%2$s\" para ser direcionado às configurações da app do sistema e ativar a permissão; depois volte aqui para alternar a opção novamente.</string>
     <string name="pref_log_level_trace_title">Registo de logs de rastreamento</string>
     <string name="pref_log_level_trace_summary">Elevar o nível de registo de logs para TRACE</string>
@@ -3928,7 +3948,9 @@
     <string name="loyalty_cards_app_not_compatible">A versão instalada do %1$s não é compatível com o Gadgetbridge. Atualize o %1$s e o Gadgetbridge para as versões mais recentes.</string>
     <string name="loyalty_cards_app_permissions_summary">O Gadgetbridge precisa de permissões de leitura nos cartões %1s para sincronizá-los. Toque neste botão para concedê-las.</string>
     <string name="loyalty_cards">Cartões de fidelidade</string>
-    <string name="loyalty_cards_syncing">A sincronizar %d cartões de fidelidade para o dispositivo</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">A sincronizar %d cartões de fidelidade para o dispositivo</item>
+    </plurals>
     <string name="withings_calibration_text_hours">Use o mostrador abaixo para alinhar o ponteiro das horas à posição 12.</string>
     <string name="withings_calibration_text_minutes">Agora use o mostrador para alinhar o ponteiro dos minutos à posição 12.</string>
     <string name="withings_calibration_text_activity_target">Por fim, alinhe o ponteiro de atividade a 100%. Lembre-se de que este ponteiro só se move no sentido horário.</string>
@@ -4027,8 +4049,10 @@
     <string name="error_scan_failed">Falha na varredura: %d</string>
     <string name="scan_not_scanning">Sem varredura</string>
     <string name="scan_scanning_all_devices">A varrer todos os dispositivos</string>
-    <string name="scan_scanning_single_device">A varrer 1 dispositivo</string>
-    <string name="scan_scanning_multiple_devices">A varrer %d dispositivos</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">A varrer %1$d dispositivo</item>
+        <item quantity="other">A varrer %d dispositivos</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">Serviço de varredura</string>
     <string name="companion_pairing_request_title">Dispositivo auxiliar</string>
     <string name="companion_pairing_request_description">Parear este dispositivo como auxiliar?.\n\nIsto é recomendado para algumas funções, como encontrar dispositivo e proporciona uma conexão melhor.</string>
@@ -4096,7 +4120,9 @@
     <string name="prefs_hrv_monitoring_title">Monitoramento de HRV</string>
     <string name="pref_music_management_title">Gerir música</string>
     <string name="pref_music_management_summary">Gerir a música no relógio</string>
-    <string name="music_delete_multiple_confirm_description">Tem certeza que deseja apagar \"%1$d\" músicas?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Tem certeza que deseja apagar \"%1$d\" músicas?</item>
+    </plurals>
     <string name="music_add_to_playlist">Adicionar à playlist</string>
     <string name="music_delete_from_playlist">Apagar da playlist</string>
     <string name="music_delete">Apagar música</string>
@@ -4290,7 +4316,9 @@
     <string name="notifications_app_icon_upload_to_device">Enviar para o dispositivo</string>
     <string name="notifications_app_icon_nothing_selected">Selecione pelo menos uma app para enviar</string>
     <string name="notifications_app_icon_uploading">Os ícones serão enviados em segundo plano. Pode fechar esta atividade</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Tem certeza que deseja enviar %1$d ícones de apps?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Tem certeza que deseja enviar %1$d ícones de apps?</item>
+    </plurals>
     <string name="notifications_app_icon_uploading_limit_reached">O limite para envio de ícones de apps foi atingido.</string>
     <string name="pref_notifications_app_icon_upload_title">Enviar ícones de apps de notificação</string>
     <string name="pref_notifications_app_icon_upload_summary">Enviar ícones de apps de notificação para o dispositivo</string>
@@ -4725,7 +4753,9 @@
     <string name="pref_wanderer_enter_api_token_summary">Toque aqui para inserir o servidor Wanderer e o token da API</string>
     <string name="pref_wanderer_log_out_title">Sair do Wanderer</string>
     <string name="activity_detail_upload_to_wanderer">Enviar GPX para o Wanderer</string>
-    <string name="select_at_least_option">Selecione pelo menos %1$d opção</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">Selecione pelo menos %1$d opção</item>
+    </plurals>
     <string name="auto_upload_timed_out">O envio expirou</string>
     <string name="workout_upload_status_title">Estado do envio</string>
     <string name="workout_upload_status_uploaded">Enviado</string>

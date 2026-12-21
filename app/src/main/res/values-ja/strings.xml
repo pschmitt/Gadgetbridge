@@ -459,7 +459,9 @@
     <string name="pref_title_auto_export_enabled">自動エクスポートを有効にする</string>
     <string name="pref_title_auto_export_location">エクスポートする場所</string>
     <string name="pref_title_auto_export_interval">エクスポートする間隔</string>
-    <string name="pref_summary_auto_export_interval">%d 時間ごとにエクスポート</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">%d 時間ごとにエクスポート</item>
+    </plurals>
     <string name="notif_export_failed_title">データベースのエクスポートに失敗しました！設定を確認してください。</string>
     <string name="choose_auto_export_location">エクスポート先を選択</string>
     <string name="spanish">スペイン語</string>
@@ -514,7 +516,9 @@
     <string name="pref_auto_fetch">アクティビティデータの自動取得</string>
     <string name="pref_auto_fetch_summary">画面のロック解除時に取得を行います。ロック機能が設定されている場合のみ動作します！</string>
     <string name="pref_auto_fetch_limit_fetches">取得間隔の最小時間</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">%d 分ごとに取得</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">%d 分ごとに取得</item>
+    </plurals>
     <string name="horizontal">横向き</string>
     <string name="vertical">縦向き</string>
     <string name="watch9_pairing_tap_hint">ウォッチが振動したとき、デバイスを振るかボタンを押してください。</string>
@@ -1544,7 +1548,9 @@
     <string name="zepp_os_watchface_vast_sky">Vast Sky</string>
     <string name="zepp_os_watchface_pure_white">Pure white</string>
     <string name="activity_summary_detail_clear_gpx_track">GPS トラックの削除</string>
-    <string name="notification_gps_text">位置情報を %1$d デバイスに送信中</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">位置情報を %1$d デバイスに送信中</item>
+    </plurals>
     <string name="menuitem_nothing">なし</string>
     <string name="menuitem_aqi">空気質指数</string>
     <string name="menuitem_recommendation">おすすめ</string>
@@ -1684,7 +1690,9 @@
     <string name="hr_widget_nothing">なし</string>
     <string name="about_core_team_title">コア チーム（貢献した順）</string>
     <string name="about_hash">コミット %s</string>
-    <string name="gpx_receiver_files_received">GPX ファイルを受信しました：</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">GPX ファイルを受信しました：%1$d</item>
+    </plurals>
     <string name="appmanager_downloaded_to_cache">%s をキャッシュにダウンロードしました</string>
     <string name="pref_title_mb_intents">メディアボタンのインテントを直接送信する</string>
     <string name="low_power_gps">省電力 GPS</string>
@@ -2119,7 +2127,9 @@
     <string name="wifi_hotspot">Wi-Fi ホットスポット</string>
     <string name="ftp_server">FTP サーバー</string>
     <string name="controlcenter_set_folder_title">フォルダの設定</string>
-    <string name="info_connected_count">%d 台のデバイスが接続済みです</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d 台のデバイスが接続済みです</item>
+    </plurals>
     <string name="pref_force_options">オプションを強制的に有効化</string>
     <string name="pref_spo_automatic_enable">自動SpO2測定を有効にする</string>
     <string name="auto_reconnect_ble_title">自動でデバイスに再接続</string>
@@ -2314,7 +2324,9 @@
     <string name="changelog_title">What\'s New</string>
     <string name="activity_summaries_statistics">統計</string>
     <string name="loyalty_cards">ポイントカード</string>
-    <string name="loyalty_cards_syncing">%d 枚のポイントカードをデバイスに同期しています</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">%d 枚のポイントカードをデバイスに同期しています</item>
+    </plurals>
     <string name="withings_bt_calibration_next">進む</string>
     <string name="pref_test_features_title">機能</string>
     <string name="sports_activity_quick_filter_this_month">今月</string>
@@ -2376,12 +2388,16 @@
     <string name="activity_filter_name_contains">ラベル</string>
     <string name="activity_filter_apply_filter">フィルタを適用</string>
     <string name="no">いいえ</string>
-    <string name="sports_activity_confirm_delete_description">%d のアクティビティを削除しますか？</string>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">%d のアクティビティを削除しますか？</item>
+    </plurals>
     <string name="prefs_autolight">自動点灯</string>
     <string name="fossil_hr_commute_processing">リクエストの処理中…</string>
     <string name="activity_filter_filter_title">フィルタ</string>
     <string name="addto_filter">フィルタに追加</string>
-    <string name="sports_activity_confirm_delete_title">%d のアクティビティの削除</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">%d のアクティビティの削除</item>
+    </plurals>
     <string name="backstroke">背泳ぎ</string>
     <string name="fossil_hr_commute_actions_explanation">ここで設定したアクションは、ウォッチの Commute アプリに表示されます。これらのアクションによって生成されるインテントの処理方法については、wiki をお読みください。</string>
     <string name="prefs_autoremove_message">SMS 通知を自動的に削除する</string>
@@ -2472,7 +2488,9 @@
     <string name="dialog_open_url">URLを開く</string>
     <string name="zepp_os_install_map_instructions">スマートフォンでインストールが始まり次第、ウォッチでも承認が必要です。</string>
     <string name="pref_summary_notification_media_ignores_application_list">メディア通知をアプリ一覧より先に処理します。この設定がオフの場合、デバイスでメディアコントールを利用するには、メディアアプリをアプリ一覧で許可する必要があります。</string>
-    <string name="pref_summary_calendar_lookahead">最大%1s日分のカレンダーのイベントを同期する</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">最大%1s日分のカレンダーのイベントを同期する</item>
+    </plurals>
     <string name="pref_title_stable_connection">安定接続</string>
     <string name="pref_title_notification_media_ignores_application_list">メディア通知を無視するアプリ一覧</string>
     <string name="pref_title_calendar_lookahead">先の日数</string>

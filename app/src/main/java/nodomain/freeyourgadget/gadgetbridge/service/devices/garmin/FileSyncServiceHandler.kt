@@ -182,6 +182,7 @@ class FileSyncServiceHandler(val deviceSupport: GarminSupport) {
             // Exclusion flags? If we omit this, it sends back already synced files going back months.
             addExcludeAllFlags(GdiDataTypes.UUID.newBuilder().setMostSignificant(FLAGS_SYNCED).setLeastSignificant(FLAGS_SYNCED).build())
             addGetFlags(GdiDataTypes.UUID.newBuilder().setMostSignificant(FLAGS_SYNCED).setLeastSignificant(FLAGS_SYNCED).build())
+            addRequestedMetadata(GdiFileAccess.ItemListRequest.MetaDataType.MODIFIED_TIME)
         }
 
         val currentcursorId = cursorId

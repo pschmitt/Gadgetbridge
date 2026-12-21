@@ -492,7 +492,9 @@
     <string name="pref_title_allow_high_mtu">اجازه MTU بالا</string>
     <string name="pref_summary_allow_high_mtu">سرعت انتقال را افزایش می‌دهد، اما ممکن است روی برخی دستگاه‌های اندروید کار نکند.</string>
     <string name="pref_title_calendar_lookahead">تعداد روزهای آینده</string>
-    <string name="pref_summary_calendar_lookahead">همگام‌سازی رویدادهای تقویم تا %1s روز</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">همگام‌سازی رویدادهای تقویم تا %1s روز</item>
+    </plurals>
     <string name="pref_title_overwrite_settings_on_connection">بازنویسی تنظیمات هنگام اتصال</string>
     <string name="pref_summary_overwrite_settings_on_connection">هنگام اتصال به دستبند، همه تنظیمات آن بازنویسی می‌شود.</string>
     <string name="pref_title_device_internet_access">اجازه دسترسی به اینترنت</string>
@@ -697,7 +699,9 @@
     <string name="pref_title_auto_export_enabled">برون‌بری خودکار فعال</string>
     <string name="pref_title_auto_export_location">محل برون‌بری</string>
     <string name="pref_title_auto_export_interval">بازه برون‌بری</string>
-    <string name="pref_summary_auto_export_interval">برون‌بری هر %d ساعت</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">برون‌بری هر %d ساعت</item>
+    </plurals>
     <string name="pref_auto_export_gpx_summary">فایل‌های GPX هنگام همگام‌سازی مسیرهای فعالیت به‌طور خودکار برون‌بری می‌شوند</string>
     <string name="pref_export_directory">پوشه برون‌بری</string>
     <string name="pref_auto_export_gpx_all_devices_summary">برون‌بری مسیرهای GPX از همه دستگاه‌ها</string>
@@ -711,7 +715,9 @@
     <string name="pref_auto_fetch">دریافت خودکار داده‌های فعالیت</string>
     <string name="pref_auto_fetch_summary">دریافت هنگام باز شدن قفل صفحه نمایش انجام می‌شود. فقط در صورتی کار می‌کند که روش قفل تنظیم شده باشد!</string>
     <string name="pref_auto_fetch_limit_fetches">کمترین فاصله زمانی بین دریافت‌ها</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">دریافت هر %d دقیقه</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">دریافت هر %d دقیقه</item>
+    </plurals>
     <string name="prefs_title_gatt_settings">Generic Attribute Profile (GATT)</string>
     <string name="gatt_synchronous_writes_title">نوشتن همگام GATT</string>
     <string name="gatt_synchronous_writes_summary">اگر یک characteristic از هر دو حالت پشتیبانی کند، نوشتن همگام GATT بر نوشتن ناهمگام ترجیح داده می‌شود.</string>
@@ -1932,7 +1938,9 @@
     <string name="notification_channel_full_battery_name">باتری پر</string>
     <string name="notification_channel_gps">ردیابی GPS</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="notification_gps_text">ارسال موقعیت GPS به %1$d دستگاه</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">ارسال موقعیت GPS به %1$d دستگاه</item>
+    </plurals>
     <string name="devicetype_generic_thermal_printer">چاپگر گرمایی</string>
     <string name="devicetype_generic_headphones">هدفون</string>
     <string name="devicetype_generic_heart_rate_sensor">حسگر ضربان قلب</string>
@@ -2212,7 +2220,9 @@
     <string name="qhybrid_offset_time_by">اختلاف زمان به میزان</string>
     <string name="kind_waypoints">نقاط مسیر</string>
     <string name="kind_segments">بخش‌های مسیر</string>
-    <string name="waypoint_count">%d نقطه مسیر</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d نقطه مسیر</item>
+    </plurals>
     <string name="hr_widget_heart_rate">ضربان قلب</string>
     <string name="hr_widget_steps">قدم‌ها</string>
     <string name="hr_widget_date">تاریخ</string>
@@ -2249,7 +2259,9 @@
     <string name="about_hash">کامیت %s</string>
     <string name="gpx_receiver_activity_title">دریافت‌کننده GPX در Gadgetbridge</string>
     <string name="text_receiver_activity_title">ارسال متن به دستگاه</string>
-    <string name="gpx_receiver_files_received">فایل(های) GPX دریافت‌شده:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">فایل(های) GPX دریافت‌شده: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_overwrite_some_files">برخی فایل(ها) از قبل وجود دارند. بازنویسی شوند؟</string>
     <string name="about_core_team_title">تیم اصلی (به ترتیب نخستین مشارکت در کد)</string>
     <string name="about_contributors">مشارکت‌کنندگان</string>
@@ -2634,8 +2646,12 @@
     <string name="sports_activity_quick_filter_30days">30 روز</string>
     <string name="sports_activity_quick_filter_distant_past">گذشته دور (همه تمرین‌ها)</string>
     <string name="sports_activity_quick_filter_select">بازه زمانی</string>
-    <string name="sports_activity_confirm_delete_title">حذف %d فعالیت</string>
-    <string name="sports_activity_confirm_delete_description">آیا از حذف %d فعالیت مطمئن هستید؟</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">حذف %d فعالیت</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">آیا از حذف %d فعالیت مطمئن هستید؟</item>
+    </plurals>
     <string name="activity_summaries_all_devices">همه دستگاه‌ها</string>
     <string name="activity_filter_from_placeholder">گذشته دور</string>
     <string name="activity_filter_to_placeholder">امروز</string>
@@ -3313,7 +3329,9 @@
     <string name="huawei_reparse_workout_data_description">این کار فقط پس از برخی به‌روزرسانی‌ها اثر دارد.</string>
     <string name="info_no_devices_connected">هیچ دستگاهی متصل نیست</string>
     <string name="info_no_devices_to_sync">دستگاه‌های متصل از همگام‌سازی داده پشتیبانی نمی‌کنند</string>
-    <string name="info_connected_count">%d دستگاه متصل است</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d دستگاه متصل است</item>
+    </plurals>
     <string name="controlcenter_test_new_function">آزمایش عملکرد جدید</string>
     <string name="controlcenter_set_parent_folder">تعیین پوشه والد</string>
     <string name="controlcenter_set_preferences">تعیین تنظیمات</string>
@@ -3448,7 +3466,9 @@
     <string name="loyalty_cards_app_not_installed">برای مدیریت کارت‌های وفاداری به یک برنامه کارت وفاداری نیاز است. لطفاً یکی از برنامه‌های پشتیبانی‌شده زیر را نصب کنید.</string>
     <string name="loyalty_cards_app_permissions_summary">Gadgetbridge برای همگام‌سازی کارت‌های %1s به مجوز خواندن نیاز دارد. برای اعطای مجوز این دکمه را لمس کنید.</string>
     <string name="loyalty_cards">کارت‌های وفاداری</string>
-    <string name="loyalty_cards_syncing">در حال همگام‌سازی %d کارت وفاداری با دستگاه</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">در حال همگام‌سازی %d کارت وفاداری با دستگاه</item>
+    </plurals>
     <string name="withings_calibration_text_hours">لطفاً با استفاده از حلقه پایین، عقربه ساعت‌شمار را روی 12 تنظیم کنید.</string>
     <string name="withings_calibration_text_minutes">اکنون با همان حلقه، عقربه دقیقه‌شمار را روی 12 تنظیم کنید.</string>
     <string name="withings_calibration_text_activity_target">در پایان عقربه فعالیت را روی 100% تنظیم کنید. توجه داشته باشید که این عقربه تنها در جهت عقربه‌های ساعت می‌چرخد.</string>
@@ -3658,8 +3678,10 @@
     <string name="error_scan_failed">پویش ناموفق بود: %d</string>
     <string name="scan_not_scanning">پویش انجام نمی‌شود</string>
     <string name="scan_scanning_all_devices">پویش همه دستگاه‌ها</string>
-    <string name="scan_scanning_single_device">پویش 1 دستگاه</string>
-    <string name="scan_scanning_multiple_devices">پویش %d دستگاه</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">پویش %1$d دستگاه</item>
+        <item quantity="other">پویش %d دستگاه</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">سرویس پویش</string>
     <string name="unbind_before_pair_title">از قبل پیوند خورده است</string>
     <string name="unbind_before_pair_message">این دستگاه از قبل در تنظیمات Android پیوند خورده است و این می‌تواند باعث ناموفق شدن جفت‌سازی برخی دستگاه‌ها شود.\n\nاگر افزودن دستگاه ناموفق بود، لطفاً آن را در تنظیمات Android حذف کنید و دوباره تلاش کنید.</string>
@@ -3833,7 +3855,9 @@
     <string name="backup_restore_importing_files_i_of_n">درون‌ریزی فایل‌ها… %1$d از %2$d</string>
     <string name="backup_restore_importing_database">درون‌ریزی پایگاه داده…</string>
     <string name="backup_restore_importing_preferences">درون‌ریزی تنظیمات…</string>
-    <string name="backup_restore_warning_files">بازگردانی %1$d فایل ناموفق بود: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">بازگردانی %1$d فایل ناموفق بود: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">برون‌بری کامل شد</string>
     <string name="backup_restore_import_complete">درون‌ریزی کامل شد</string>
     <string name="backup_restore_error_export">برون‌بری به ZIP ناموفق بود</string>
@@ -3866,7 +3890,9 @@
     <string name="pref_music_management_title">مدیریت موسیقی</string>
     <string name="pref_music_management_summary">مدیریت موسیقی روی ساعت</string>
     <string name="music_delete_confirm_description">آیا از حذف \"%1$s\" اطمینان دارید؟</string>
-    <string name="music_delete_multiple_confirm_description">آیا از حذف \"%1$d\" آهنگ اطمینان دارید؟</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">آیا از حذف \"%1$d\" آهنگ اطمینان دارید؟</item>
+    </plurals>
     <string name="music_add_to_playlist">افزودن به فهرست پخش</string>
     <string name="music_delete_from_playlist">حذف از فهرست پخش</string>
     <string name="music_delete">حذف آهنگ</string>
@@ -4063,7 +4089,9 @@
     <string name="notifications_app_icon_upload_to_device">بارگذاری در دستگاه</string>
     <string name="notifications_app_icon_nothing_selected">برای بارگذاری حداقل یک برنامه انتخاب کنید</string>
     <string name="notifications_app_icon_uploading">نمادها در پس‌زمینه بارگذاری می‌شوند. می‌توانید این صفحه را ببندید</string>
-    <string name="notifications_app_icon_uploading_confirm_description">آیا از بارگذاری %1$d نماد برنامه اطمینان دارید؟</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">آیا از بارگذاری %1$d نماد برنامه اطمینان دارید؟</item>
+    </plurals>
     <string name="notifications_app_icon_uploading_limit_reached">به محدودیت بارگذاری نمادهای برنامه رسیده‌اید.</string>
     <string name="pref_notifications_app_icon_upload_title">بارگذاری نمادهای برنامه اعلان</string>
     <string name="pref_notifications_app_icon_upload_summary">بارگذاری نمادهای برنامه اعلان در دستگاه</string>
@@ -4504,7 +4532,9 @@
     <string name="pref_wanderer_enter_api_token_summary">برای وارد کردن نشانی سرور Wanderer و توکن API اینجا ضربه بزنید.</string>
     <string name="pref_wanderer_log_out_title">خروج از Wanderer</string>
     <string name="activity_detail_upload_to_wanderer">بارگذاری GPX در Wanderer</string>
-    <string name="select_at_least_option">لطفاً حداقل %1$d گزینه انتخاب کنید</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">لطفاً حداقل %1$d گزینه انتخاب کنید</item>
+    </plurals>
     <string name="goals">اهداف</string>
     <string name="predictions">پیش‌بینی‌ها</string>
     <string name="punches">مشت‌ها</string>

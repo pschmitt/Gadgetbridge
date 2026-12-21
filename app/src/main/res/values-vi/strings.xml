@@ -681,7 +681,9 @@
     <string name="casio_location_indicator_use_current">Dùng vị trí hiện tại</string>
     <string name="casio_location_indicator_import_gpx">Nhập GPX</string>
     <string name="casio_location_indicator_export_gpx">Xuất GPX</string>
-    <string name="casio_location_indicator_imported">Đã nhập %1$d điểm đánh dấu</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="other">Đã nhập %1$d điểm đánh dấu</item>
+    </plurals>
     <string name="casio_location_indicator_import_no_waypoints">Không tìm thấy điểm đánh dấu nào trong tệp</string>
     <string name="casio_location_indicator_import_failed">Không thể nhập tệp GPX</string>
     <string name="casio_location_indicator_exported">Đã xuất GPX</string>
@@ -728,7 +730,9 @@
     <string name="pref_summary_pebble_always_ack_pebblekit">Tin nhắn gửi đến ứng dụng bên thứ ba sẽ luôn được xác nhận ngay lập tức</string>
     <string name="pref_title_pebble_reconnect_attempts">Số lần thử kết nối lại</string>
     <string name="pref_title_calendar_lookahead">Số ngày tới</string>
-    <string name="pref_summary_calendar_lookahead">Đồng bộ sự kiện lịch trong tối đa %1s ngày tới</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Đồng bộ sự kiện lịch trong tối đa %1s ngày tới</item>
+    </plurals>
     <string name="pref_title_overwrite_settings_on_connection">Ghi đè cài đặt khi kết nối</string>
     <string name="pref_summary_overwrite_settings_on_connection">Khi kết nối với vòng đeo tay, ghi đè toàn bộ cài đặt trên đó.</string>
     <string name="pref_title_device_internet_access">Cho phép truy cập Internet</string>
@@ -912,7 +916,9 @@
     <string name="pref_title_auto_export_enabled">Đã bật tự động xuất</string>
     <string name="pref_title_auto_export_location">Vị trí xuất</string>
     <string name="pref_title_auto_export_interval">Chu kỳ xuất</string>
-    <string name="pref_summary_auto_export_interval">Xuất mỗi %d giờ</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Xuất mỗi %d giờ</item>
+    </plurals>
     <string name="pref_auto_export_gpx_summary">Tự động xuất tệp GPX khi đồng bộ lộ trình hoạt động</string>
     <string name="pref_export_directory">Thư mục xuất</string>
     <string name="pref_auto_export_gpx_all_devices_summary">Xuất lộ trình GPX từ mọi thiết bị</string>
@@ -926,7 +932,9 @@
     <string name="pref_auto_fetch">Tự động tải dữ liệu hoạt động</string>
     <string name="pref_auto_fetch_summary">Tải dữ liệu khi mở khoá màn hình. Chỉ hoạt động khi đã đặt phương thức khoá màn hình!</string>
     <string name="pref_auto_fetch_limit_fetches">Thời gian tối thiểu giữa các lần tải</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Tải mỗi %d phút</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Tải mỗi %d phút</item>
+    </plurals>
     <string name="prefs_title_gatt_settings">Generic Attribute Profile</string>
     <string name="gatt_synchronous_writes_title">Ghi GATT đồng bộ</string>
     <string name="gatt_synchronous_writes_summary">Ưu tiên ghi GATT đồng bộ thay vì bất đồng bộ nếu characteristic hỗ trợ cả hai.</string>
@@ -2167,7 +2175,9 @@
     <string name="very_high">Rất cao</string>
     <string name="training_daily_load">Tải hằng ngày</string>
     <string name="bpm_value_unit">%1$d bpm</string>
-    <string name="seconds_value_unit">%1$d giây</string>
+    <plurals name="seconds_value_unit">
+        <item quantity="other">%1$d giây</item>
+    </plurals>
     <string name="glucose_value_mg_dl">%1$d mg/dL</string>
     <string name="steps_distance_unit">%1$,.2f km</string>
     <string name="body_energy_gained">Đã nạp</string>
@@ -2223,7 +2233,9 @@
     <string name="notification_channel_full_battery_name">Pin đầy</string>
     <string name="notification_channel_gps">Theo dõi GPS</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="notification_gps_text">Đang gửi vị trí GPS tới %1$d thiết bị</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Đang gửi vị trí GPS tới %1$d thiết bị</item>
+    </plurals>
     <string name="devicetype_generic_thermal_printer">Máy in nhiệt</string>
     <string name="devicetype_generic_headphones">Tai nghe</string>
     <string name="devicetype_generic_heart_rate_sensor">Cảm biến nhịp tim</string>
@@ -2244,7 +2256,9 @@
     <string name="vo2max_any_sport">Mọi môn thể thao</string>
     <string name="generic_watch_measured_metrics">Chỉ số</string>
     <string name="generic_metric_select_metric">Chỉ số</string>
-    <string name="number_of_generic_metrics">%1$d chỉ số</string>
+    <plurals name="number_of_generic_metrics">
+        <item quantity="other">%1$d chỉ số</item>
+    </plurals>
     <string name="generic_metric_samples">Mẫu</string>
     <string name="generic_metric_chart_label_with_unit">%1$s (%2$s)</string>
     <string name="metric_garmin_endurance_score">Điểm sức bền</string>
@@ -2611,7 +2625,9 @@
     <string name="qhybrid_offset_time_by">Lệch giờ thêm</string>
     <string name="kind_waypoints">Điểm đánh dấu</string>
     <string name="kind_segments">Đoạn</string>
-    <string name="waypoint_count">%d điểm đánh dấu</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d điểm đánh dấu</item>
+    </plurals>
     <string name="hr_widget_heart_rate">Nhịp tim</string>
     <string name="hr_widget_steps">Số bước</string>
     <string name="hr_widget_date">Ngày</string>
@@ -2648,7 +2664,9 @@
     <string name="about_hash">Commit %s</string>
     <string name="gpx_receiver_activity_title">Bộ nhận GPX Gadgetbridge</string>
     <string name="text_receiver_activity_title">Gửi văn bản tới thiết bị</string>
-    <string name="gpx_receiver_files_received">Đã nhận file GPX:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Đã nhận file GPX: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_overwrite_some_files">Một số file đã tồn tại. Ghi đè?</string>
     <string name="about_core_team_title">Nhóm phát triển chính (theo thứ tự đóng góp mã đầu tiên)</string>
     <string name="about_contributors">Người đóng góp</string>
@@ -3081,8 +3099,12 @@
     <string name="sports_activity_quick_filter_30days">30 ngày</string>
     <string name="sports_activity_quick_filter_distant_past">Từ trước đến nay (mọi bài tập)</string>
     <string name="sports_activity_quick_filter_select">Khoảng thời gian</string>
-    <string name="sports_activity_confirm_delete_title">Xoá %d hoạt động</string>
-    <string name="sports_activity_confirm_delete_description">Bạn có chắc muốn xoá %d hoạt động?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Xoá %d hoạt động</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Bạn có chắc muốn xoá %d hoạt động?</item>
+    </plurals>
     <string name="sports_activity_confirm_single_delete_title">Xoá hoạt động</string>
     <string name="sports_activity_confirm_single_delete_description">Bạn có chắc muốn xoá hoạt động này?</string>
     <string name="workout_export_title">Xuất bài tập</string>
@@ -3896,7 +3918,9 @@
     <string name="huawei_reparse_workout_data_description">Chỉ có tác dụng sau một số bản cập nhật nhất định</string>
     <string name="info_no_devices_connected">Không có thiết bị nào được kết nối</string>
     <string name="info_no_devices_to_sync">Các thiết bị đã kết nối không hỗ trợ đồng bộ dữ liệu</string>
-    <string name="info_connected_count">Đã kết nối %d thiết bị</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">Đã kết nối %d thiết bị</item>
+    </plurals>
     <string name="controlcenter_test_new_function">Thử chức năng mới</string>
     <string name="controlcenter_set_parent_folder">Đặt thư mục cha</string>
     <string name="controlcenter_set_preferences">Đặt tuỳ chọn</string>
@@ -4152,7 +4176,9 @@
     <string name="loyalty_cards_app_not_compatible">Phiên bản %1$s đã cài không tương thích với Gadgetbridge. Vui lòng cập nhật %1$s và Gadgetbridge lên phiên bản mới nhất.</string>
     <string name="loyalty_cards_app_permissions_summary">Gadgetbridge cần quyền đọc thẻ của %1s để đồng bộ. Nhấn nút này để cấp quyền.</string>
     <string name="loyalty_cards">Thẻ thành viên</string>
-    <string name="loyalty_cards_syncing">Đang đồng bộ %d thẻ thành viên sang thiết bị</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">Đang đồng bộ %d thẻ thành viên sang thiết bị</item>
+    </plurals>
     <string name="withings_calibration_text_hours">Vui lòng dùng núm xoay bên dưới để chỉnh kim giờ về số 12.</string>
     <string name="withings_calibration_text_minutes">Giờ dùng núm xoay để chỉnh kim phút về số 12.</string>
     <string name="withings_calibration_text_activity_target">Cuối cùng chỉnh kim hoạt động về 100%. Lưu ý kim này chỉ quay theo chiều kim đồng hồ.</string>
@@ -4368,8 +4394,10 @@
     <string name="error_scan_failed">Quét thất bại: %d</string>
     <string name="scan_not_scanning">Không quét</string>
     <string name="scan_scanning_all_devices">Đang quét tất cả thiết bị</string>
-    <string name="scan_scanning_single_device">Đang quét 1 thiết bị</string>
-    <string name="scan_scanning_multiple_devices">Đang quét %d thiết bị</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Đang quét 1 thiết bị</item>
+        <item quantity="other">Đang quét %d thiết bị</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">Dịch vụ quét</string>
     <string name="unbind_before_pair_title">Đã liên kết</string>
     <string name="unbind_before_pair_message">Thiết bị này đã được liên kết trong cài đặt Android, điều này có thể khiến một số thiết bị ghép đôi thất bại.\n\nNếu thêm thiết bị thất bại, vui lòng xoá nó trong cài đặt Android rồi thử lại.</string>
@@ -4674,7 +4702,9 @@
     <string name="backup_restore_importing_files_i_of_n">Đang nhập tệp… %1$d / %2$d</string>
     <string name="backup_restore_importing_database">Đang nhập cơ sở dữ liệu…</string>
     <string name="backup_restore_importing_preferences">Đang nhập tuỳ chọn…</string>
-    <string name="backup_restore_warning_files">Không khôi phục được %1$d tệp: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">Không khôi phục được %1$d tệp: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">Đã xuất xong</string>
     <string name="backup_restore_import_complete">Đã nhập xong</string>
     <string name="backup_restore_error_export">Xuất ra zip thất bại</string>
@@ -4708,7 +4738,9 @@
     <string name="pref_music_management_title">Quản lý nhạc</string>
     <string name="pref_music_management_summary">Quản lý nhạc trên đồng hồ</string>
     <string name="music_delete_confirm_description">Bạn có chắc muốn xoá \"%1$s\"?</string>
-    <string name="music_delete_multiple_confirm_description">Bạn có chắc muốn xoá \"%1$d\" bài hát?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Bạn có chắc muốn xoá \"%1$d\" bài hát?</item>
+    </plurals>
     <string name="music_add_to_playlist">Thêm vào danh sách phát</string>
     <string name="music_delete_from_playlist">Xoá khỏi danh sách phát</string>
     <string name="music_delete">Xoá bài hát</string>
@@ -4946,7 +4978,9 @@
     <string name="notifications_app_icon_upload_to_device">Tải lên thiết bị</string>
     <string name="notifications_app_icon_nothing_selected">Chọn ít nhất một ứng dụng để tải lên</string>
     <string name="notifications_app_icon_uploading">Các biểu tượng sẽ được tải lên trong nền. Bạn có thể đóng màn hình này</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Bạn có chắc muốn tải lên %1$d biểu tượng ứng dụng?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Bạn có chắc muốn tải lên %1$d biểu tượng ứng dụng?</item>
+    </plurals>
     <string name="notifications_app_icon_uploading_limit_reached">Đã đạt giới hạn tải lên biểu tượng ứng dụng.</string>
     <string name="pref_notifications_app_icon_upload_title">Tải lên biểu tượng ứng dụng thông báo</string>
     <string name="pref_notifications_app_icon_upload_summary">Tải biểu tượng ứng dụng thông báo lên thiết bị</string>
@@ -5528,7 +5562,9 @@
     <string name="pref_wanderer_enter_api_token_summary">Chạm vào đây để nhập máy chủ Wanderer và token API</string>
     <string name="pref_wanderer_log_out_title">Đăng xuất khỏi Wanderer</string>
     <string name="activity_detail_upload_to_wanderer">Tải GPX lên Wanderer</string>
-    <string name="select_at_least_option">Vui lòng chọn ít nhất %1$d tuỳ chọn</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">Vui lòng chọn ít nhất %1$d tuỳ chọn</item>
+    </plurals>
     <string name="pref_endurain_auto_upload_title">Tự động tải lên Endurain</string>
     <string name="pref_endurain_auto_upload_summary">Tự động tải các bài tập mới đồng bộ lên Endurain</string>
     <string name="pref_wanderer_auto_upload_title">Tự động tải lên Wanderer</string>
@@ -5892,7 +5928,9 @@
     <string name="vendor_data_import_scanning">Đang đọc tệp xuất…</string>
     <string name="vendor_data_import_scan_failed">Không đọc được tệp. Hãy chắc chắn bạn đã chọn tệp zip của hãng và chưa giải nén nó.</string>
     <string name="vendor_data_import_no_devices">Tệp không chứa dữ liệu nào mà Gadgetbridge có thể nhập.</string>
-    <string name="vendor_data_import_select_device">Bản xuất dữ liệu của hãng có %1$d thiết bị, hãy chọn thiết bị có dữ liệu bạn muốn nhập vào %2$s.</string>
+    <plurals name="vendor_data_import_select_device">
+        <item quantity="other">Bản xuất dữ liệu của hãng có %1$d thiết bị, hãy chọn thiết bị có dữ liệu bạn muốn nhập vào %2$s.</item>
+    </plurals>
     <string name="vendor_data_import_running_other">Đang có một lần nhập vào %1$s.</string>
     <string name="vendor_data_import_model_mismatch">%1$s không cùng mẫu với %2$s.</string>
     <string name="vendor_data_import_categories">Dữ liệu cần nhập</string>

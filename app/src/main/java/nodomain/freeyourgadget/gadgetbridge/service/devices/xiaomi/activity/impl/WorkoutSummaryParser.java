@@ -444,47 +444,15 @@ public class WorkoutSummaryParser extends XiaomiActivityParser implements Activi
     @Nullable
     private XiaomiSimpleActivityParser getOutdoorWalkingV1Parser(final XiaomiActivityFileId fileId) {
         final int version = fileId.getVersion();
-        final int headerSize;
         switch (version) {
             case 3:   // Mi Watch Color Sport
                 return getOutdoorV3Parser(true);
-            case 4:
-                headerSize = 4;
-                break;
+            case 4:   // Redmi Watch 2 Lite
+                return getOutdoorV3Parser(5, true, false);
             default:
                 LOG.warn("Unable to parse outdoor walking v1 summary version {}", fileId.getVersion());
                 return null;
         }
-
-        final XiaomiSimpleActivityParser.Builder builder = new XiaomiSimpleActivityParser.Builder();
-        builder.setHeaderSize(headerSize);
-        builder.addInt(TIME_START, UNIT_UNIX_EPOCH_SECONDS);
-        builder.addInt(TIME_END, UNIT_UNIX_EPOCH_SECONDS);
-        builder.addInt(ACTIVE_SECONDS, UNIT_SECONDS);
-        builder.addInt(DISTANCE_METERS, UNIT_METERS);
-        builder.addInt(CALORIES_BURNT, UNIT_KCAL);
-        builder.addInt(PACE_MAX, UNIT_SECONDS_PER_M);
-        builder.addInt(PACE_MIN, UNIT_SECONDS_PER_M);
-        builder.addUnknown(4);
-        builder.addInt(STEPS, UNIT_STEPS);
-        builder.addUnknown(2); // pace?
-        builder.addByte(HR_AVG, UNIT_BPM);
-        builder.addByte(HR_MAX, UNIT_BPM);
-        builder.addByte(HR_MIN, UNIT_BPM);
-        // FIXME identify field lengths to align with the header
-        builder.addUnknown(20);
-        builder.addFloat(TRAINING_EFFECT_ANAEROBIC, UNIT_NONE);
-        builder.addUnknown(9);
-        builder.addByte(RECOVERY_TIME, UNIT_SECONDS);
-        builder.addUnknown(2);
-        builder.addInt(HR_ZONE_EXTREME, UNIT_SECONDS);
-        builder.addInt(HR_ZONE_ANAEROBIC, UNIT_SECONDS);
-        builder.addInt(HR_ZONE_AEROBIC, UNIT_SECONDS);
-        builder.addInt(HR_ZONE_FAT_BURN, UNIT_SECONDS);
-        builder.addInt(HR_ZONE_WARM_UP, UNIT_SECONDS);
-        builder.addInt(TIME_GOAL, UNIT_SECONDS);
-
-        return builder.build();
     }
 
     @Nullable
@@ -1130,8 +1098,20 @@ public class WorkoutSummaryParser extends XiaomiActivityParser implements Activi
      * decode the captured files byte for byte.
      */
     private XiaomiSimpleActivityParser getOutdoorV3Parser(final boolean withSteps) {
+        return getOutdoorV3Parser(4, withSteps, true);
+    }
+
+    /**
+     * The v3 layout, also used by version 4 of the outdoor walking v1 summary (Redmi Watch 2 Lite),
+     * which has a 5-byte header and 18 trailing bytes that are always 0. That watch flags the
+     * aerobic training effect, VO2 max and recovery time as not valid and fills them with
+     * constants (aerobic training effect 50.0, recovery 1), so they are skipped when
+     * {@code withTrainingEffect} is false.
+     */
+    private XiaomiSimpleActivityParser getOutdoorV3Parser(final int headerSize, final boolean withSteps,
+                                                          final boolean withTrainingEffect) {
         final XiaomiSimpleActivityParser.Builder builder = new XiaomiSimpleActivityParser.Builder();
-        builder.setHeaderSize(4);
+        builder.setHeaderSize(headerSize);
         builder.addInt(TIME_START, UNIT_UNIX_EPOCH_SECONDS);
         builder.addInt(TIME_END, UNIT_UNIX_EPOCH_SECONDS);
         builder.addInt(ACTIVE_SECONDS, UNIT_SECONDS);
@@ -1152,10 +1132,14 @@ public class WorkoutSummaryParser extends XiaomiActivityParser implements Activi
         builder.addFloat(ALTITUDE_AVG, UNIT_METERS);
         builder.addFloat(ALTITUDE_MAX, UNIT_METERS);
         builder.addFloat(ALTITUDE_MIN, UNIT_METERS);
-        builder.addFloat(TRAINING_EFFECT_AEROBIC, UNIT_NONE);
-        builder.addByte(MAXIMUM_OXYGEN_UPTAKE, UNIT_ML_KG_MIN);
-        builder.addUnknown(1); // energy consumed
-        builder.addShort(RECOVERY_TIME, UNIT_HOURS);
+        if (withTrainingEffect) {
+            builder.addFloat(TRAINING_EFFECT_AEROBIC, UNIT_NONE);
+            builder.addByte(MAXIMUM_OXYGEN_UPTAKE, UNIT_ML_KG_MIN);
+            builder.addUnknown(1); // reserved (1 byte)
+            builder.addShort(RECOVERY_TIME, UNIT_HOURS);
+        } else {
+            builder.addUnknown(8);
+        }
         builder.addInt(HR_ZONE_EXTREME, UNIT_SECONDS);
         builder.addInt(HR_ZONE_ANAEROBIC, UNIT_SECONDS);
         builder.addInt(HR_ZONE_AEROBIC, UNIT_SECONDS);

@@ -482,7 +482,9 @@
     <string name="pref_title_auto_export_enabled">Включить автоматический экспорт</string>
     <string name="pref_title_auto_export_location">Путь для экспорта данных</string>
     <string name="pref_title_auto_export_interval">Интервал экспорта</string>
-    <string name="pref_summary_auto_export_interval">Экспорт каждые %d часов</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Экспорт каждые %d часов</item>
+    </plurals>
     <string name="spanish">Испанский</string>
     <string name="russian">Русский</string>
     <string name="activity_type_not_measured">Не измерялось</string>
@@ -504,7 +506,9 @@
     <string name="pref_auto_fetch">Получать данные активности автоматически</string>
     <string name="pref_auto_fetch_summary">Получать данные активности при разблокировке. Работает только при настроенной блокировке экрана!</string>
     <string name="pref_auto_fetch_limit_fetches">Минимальный интервал</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Забирает данные каждые %d минут</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Забирает данные каждые %d минут</item>
+    </plurals>
     <string name="horizontal">Горизонтально</string>
     <string name="vertical">Вертикально</string>
     <string name="controlcenter_start_activity_tracks">Отслеживание активности</string>
@@ -1161,7 +1165,9 @@
     <string name="button_watchface_select_image">Изменить фоновое изображение</string>
     <string name="button_watchface_edit_name">Изменить имя</string>
     <string name="gpx_receiver_overwrite_some_files">Некоторый файл(ы) уже существует. Перезаписать\?</string>
-    <string name="gpx_receiver_files_received">Получен файл(ы) GPX:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Получен файл(ы) GPX: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_activity_title">GPX-приемник Gadgetbridge</string>
     <string name="activity_summary_detail_editing_gpx_track">Редактирование связанного GPX трека</string>
     <string name="activity_summary_detail_clear_gpx_track">Очистить GPX трек</string>
@@ -1678,7 +1684,9 @@
     <string name="about_activity_title_banglejs_nightly">О Bangle.js Gadgetbridge (Nightly)</string>
     <string name="gadgetbridge_running_banglejs_nightly">Nightly Bangle.js запущен</string>
     <string name="connection_over_bt_classic">Подключение через обычный Bluetooth</string>
-    <string name="info_connected_count">%d устройств подключено</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d устройств подключено</item>
+    </plurals>
     <string name="controlcenter_toggle_details">Показать подробности</string>
     <string name="controlcenter_folder_name">Имя папки:</string>
     <string name="connection_over_ble">Подключение по BLE</string>
@@ -1786,7 +1794,9 @@
     <string name="pref_agps_expire_time">Время истечения AGPS</string>
     <string name="menuitem_wechat_pay">Оплата через WeChat</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="notification_gps_text">Отправка GPS местоположения на устройства %1$d</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Отправка GPS местоположения на устройства %1$d</item>
+    </plurals>
     <string name="prefs_shortcut_cards">Карточки быстрого доступа</string>
     <string name="kind_gpx_route">GPX Маршрут</string>
     <string name="activity_type_rowing">Гребля</string>
@@ -1827,7 +1837,9 @@
     <string name="quick_alarm">Быстрое оповещение</string>
     <string name="quick_alarm_description">Оповещение из виджета</string>
     <string name="hrZoneWarmUp">Разминка</string>
-    <string name="sports_activity_confirm_delete_title">Удалить %d активностей</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Удалить %d активностей</item>
+    </plurals>
     <string name="pai_chart_per_month">PAI в месяц</string>
     <string name="pai_plus_num">+%d</string>
     <string name="num_min">%d минут</string>
@@ -1838,7 +1850,9 @@
     <string name="activity_detail_share_raw_details">Поделиться Необработанными Деталями</string>
     <string name="dev_tools">Инструменты Разработчика</string>
     <string name="prefs_always_on_display_follow_watchface">Стиль как на циферблате</string>
-    <string name="sports_activity_confirm_delete_description">Вы точно хотите удалить %d активности(-ей)?</string>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Вы точно хотите удалить %d активности(-ей)?</item>
+    </plurals>
     <string name="menuitem_offline_voice">Оффлайн голос</string>
     <string name="pref_title_mb_intents">Транслировать Интенты Медиа-кнопок Напрямую</string>
     <string name="pref_summary_mb_intents">Включите, если управление медиа устройства не работает для определённых приложений</string>
@@ -2043,7 +2057,9 @@
     <string name="voice_service">Служба голоса</string>
     <string name="loyalty_cards_sync_starred">Синхронизировать только карты в избранном</string>
     <string name="loyalty_cards">Бонусные карты</string>
-    <string name="loyalty_cards_syncing">Синхронизация %d бонусных карт на устройство</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">Синхронизация %d бонусных карт на устройство</item>
+    </plurals>
     <string name="withings_calibration_text_hours">Пожалуйста, используйте циферблат ниже для установки часовой стрелки на 12.</string>
     <string name="withings_calibration_text_activity_target">Наконец, установите стрелку активности на 100%. Пожалуйста, учтите, что она движется только в одном направлении.</string>
     <string name="withings_bt_calibration_next">Следующая</string>
@@ -2678,8 +2694,10 @@
     <string name="widget_name_untitled">Виджет без названия (%1$s)</string>
     <string name="scan_not_scanning">Не сканируется</string>
     <string name="scan_scanning_all_devices">Сканирование всех устройств</string>
-    <string name="scan_scanning_single_device">Сканирование 1 устройства</string>
-    <string name="scan_scanning_multiple_devices">Сканирование %d устройств</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Сканирование %1$d устройства</item>
+        <item quantity="other">Сканирование %d устройств</item>
+    </plurals>
     <string name="pref_dashboard_cards_title">Показывайте виджеты на карточках</string>
     <string name="pref_dashboard_widget_settings">Настройки виджета</string>
     <string name="pref_dashboard_widget_goals_chart_title">Таблица целей</string>
@@ -2982,7 +3000,9 @@
     <string name="menuitem_night_display">Ночной дисплей</string>
     <string name="busy_task_fetch_hrv_data">Получение данных HRV</string>
     <string name="pref_title_calendar_lookahead">Количество дней вперед</string>
-    <string name="pref_summary_calendar_lookahead">Синхронизация до %1s дней событий календаря</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Синхронизация до %1s дней событий календаря</item>
+    </plurals>
     <string name="sleep_colored_stats_light_avg">Легкий (ср.)</string>
     <string name="activity_type_esports">Эспорт</string>
     <string name="activity_type_wall_ball">Настенный мяч</string>
@@ -3217,7 +3237,9 @@
     <string name="permission_external_storage_summary">Использование изображений, мелодий, файлов приложений и многого другого</string>
     <string name="first_start_overview_desc">В Гаджетбридже есть два основных вида, каждый из которых имеет свое предназначение.</string>
     <string name="first_start_get_started_add_first_device_button">Добавьте первое устройство</string>
-    <string name="music_delete_multiple_confirm_description">Вы уверены, что хотите удалить песни \"%1$d\"?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Вы уверены, что хотите удалить песни \"%1$d\"?</item>
+    </plurals>
     <string name="first_start_overview_dashboard">Экран сводки позволяет быстро получить представление о том, как обстоят ваши дела на сегодняшний день. В календаре отображается состояние ваших целей за целый месяц.</string>
     <string name="first_start_overview_devices">В окне устройств отображаются все настроенные устройства и их состояние, а также доступ к функциям конкретного устройства, таким как подробные графики, настройки, приложения и сигналы тревоги.</string>
     <string name="first_start_permissions_request_button">Запрос</string>
@@ -3238,7 +3260,9 @@
     <string name="backup_restore_do_not_exit">%s Пожалуйста, держите этот экран открытым до завершения операции.</string>
     <string name="backup_restore_importing_loading">Загрузка файла…</string>
     <string name="backup_restore_importing_validating">Проверка файла…</string>
-    <string name="backup_restore_warning_files">Не удалось восстановить %1$d файлов: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">Не удалось восстановить %1$d файлов: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_abort_import_confirmation">Прервать импорт? Это может привести к повреждению или несогласованности базы данных.</string>
     <string name="backup_restore_import_complete">Импорт завершен</string>
     <string name="backup_restore_error_export">Экспорт в zip не удался</string>
@@ -3711,7 +3735,9 @@
     <string name="notifications_app_icon_upload_to_device">Загрузить на устройство</string>
     <string name="notifications_app_icon_nothing_selected">Выберите хотя бы одно приложение для загрузки</string>
     <string name="notifications_app_icon_uploading">Иконки будут загружаться в фоновом режиме. Вы можете закрыть эту активность</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Вы уверены, что хотите загрузить %1$d иконок приложений?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Вы уверены, что хотите загрузить %1$d иконок приложений?</item>
+    </plurals>
     <string name="pref_notifications_app_icon_upload_title">Загрузка иконок уведомлений для приложений</string>
     <string name="pref_notifications_app_icon_upload_summary">Загрузить иконки уведомлений для приложений</string>
     <string name="body_energy_legend_average">Среднее за 30 дней</string>
@@ -4132,7 +4158,9 @@
     <string name="sleep_restless_moments">Беспокойные мгновения</string>
     <string name="kind_waypoints">Путевые точки</string>
     <string name="kind_segments">Сегменты</string>
-    <string name="waypoint_count">%d путевых точек</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d путевых точек</item>
+    </plurals>
     <string name="average_ascent_velocity">Средняя скорость подъема</string>
     <string name="calories_consumed">Потребляемые калории</string>
     <string name="mountain_bike_grit_score">Оценка зернистости</string>
@@ -4603,7 +4631,9 @@
     <string name="pref_wanderer_enter_api_token_summary">Нажмите здесь, чтобы указать сервер Wanderer и токен API</string>
     <string name="pref_wanderer_log_out_title">Выйти из Wanderer</string>
     <string name="activity_detail_upload_to_wanderer">Загрузить GPX в Wanderer</string>
-    <string name="select_at_least_option">Выберите как минимум %1$d вариант</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">Выберите как минимум %1$d вариант</item>
+    </plurals>
     <string name="goals">Целевой</string>
     <string name="predictions">Прогнозы</string>
     <string name="punches">Удары</string>

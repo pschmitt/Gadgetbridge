@@ -296,7 +296,11 @@ public class GB {
                     Html.fromHtml(contentText.substring(0, contentText.length() - 4)) // cut away last <br>
             );
 
-            String title = context.getString(R.string.info_connected_count, devices.size());
+            String title = context.getResources().getQuantityString(
+                    R.plurals.info_connected_count,
+                    devices.size(),
+                    devices.size()
+            );
 
             builder.setContentTitle(title)
                     .setContentText(formated)

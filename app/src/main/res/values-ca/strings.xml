@@ -180,7 +180,9 @@
     <string name="pref_title_auto_export_enabled">Exportació automàtica activada</string>
     <string name="pref_title_auto_export_location">Ubicació de l\'exportació</string>
     <string name="pref_title_auto_export_interval">Interval de l\'exportació</string>
-    <string name="pref_summary_auto_export_interval">Exporta cada %d hores</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Exporta cada %d hores</item>
+    </plurals>
     <string name="app_install_info">Sou a punt d\'instal·lar la següent aplicació:
 \n
 \n%1$s
@@ -524,7 +526,9 @@
     <string name="pref_auto_fetch">Recull automàticament les dades d\'activitats</string>
     <string name="pref_auto_fetch_summary">Es recullen dades quan es bloqueja la pantalla. Només funciona si hi ha un sistema de bloqueig establert!</string>
     <string name="pref_auto_fetch_limit_fetches">Temps mínim entre extraccions</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Extraccions cada %d minuts</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Extraccions cada %d minuts</item>
+    </plurals>
     <string name="russian">Rus</string>
     <string name="horizontal">Horitzontal</string>
     <string name="vertical">Vertical</string>
@@ -1184,7 +1188,9 @@
     <string name="pref_summary_developer_settings">Configuració i funcionalitat usada per programadors</string>
     <string name="qhybrid_pref_title_external_intents">Permetre el intents externs perillosos</string>
     <string name="gpx_receiver_overwrite_some_files">Algun(s) fitxer(s) ja existeixen. Sobreescriure\'ls\?</string>
-    <string name="gpx_receiver_files_received">Fitxer(s) GPX rebut(s):</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Fitxer(s) GPX rebut(s): %1$d</item>
+    </plurals>
     <string name="fossil_hr_auth_failed">Autenticació fallada, funcionalitat limitada</string>
     <string name="fossil_hr_unavailable_unauthed">No disponible en mode no autenticat</string>
     <string name="qhybrid_calibration_1_step">1 passa</string>

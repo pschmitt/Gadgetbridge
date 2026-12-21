@@ -460,7 +460,9 @@
     <string name="pref_title_auto_export_enabled">Exportation automatique activée</string>
     <string name="pref_title_auto_export_location">Position de l\'exportation</string>
     <string name="pref_title_auto_export_interval">Intervalle d\'exportation</string>
-    <string name="pref_summary_auto_export_interval">Exporter toutes les %d heures</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Exporter toutes les %d heures</item>
+    </plurals>
     <string name="notif_export_failed_title">L\'exportation de la base de données a échoué ! Veuillez vérifier vos paramètres.</string>
     <string name="choose_auto_export_location">Choisissez l\'emplacement d\'exportation</string>
     <string name="spanish">Espagnol</string>
@@ -505,7 +507,9 @@
     <string name="pref_auto_fetch">Récupérer automatiquement les données d\'activité</string>
     <string name="pref_auto_fetch_summary">Récupération au déverrouillage de l\'écran. Fonctionne uniquement si un mécanisme de verrouillage est configuré !</string>
     <string name="pref_auto_fetch_limit_fetches">Temps minimum entre synchronisations</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Synchronisation toutes les %d minutes</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Synchronisation toutes les %d minutes</item>
+    </plurals>
     <string name="horizontal">Horizontal</string>
     <string name="vertical">Vertical</string>
     <string name="russian">Russe</string>
@@ -1124,7 +1128,9 @@
     <string name="menuitem_barometer">Baromètre</string>
     <string name="pref_theme_black_background">Utiliser un fond sombre en mode Thème Sombre</string>
     <string name="gpx_receiver_overwrite_some_files">Certain(s) fichier(s) existe(nt) déja. Les écraser \?</string>
-    <string name="gpx_receiver_files_received">Fichier(s) GPX reçu(s):</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Fichier(s) GPX reçu(s): %1$d</item>
+    </plurals>
     <string name="gpx_receiver_activity_title">Récepteur GPX Gadgetbridge</string>
     <string name="activity_summary_detail_editing_gpx_track">Modifier les traces GPX liées</string>
     <string name="activity_summary_detail_clear_gpx_track">Effacer la trace GPX</string>
@@ -1506,7 +1512,9 @@
     <string name="pref_workout_send_gps_title">Envoyer le GPS durant la séance d\'entraînement</string>
     <string name="pref_workout_send_gps_summary">Envoyer les données GPS en cours durant une séance d\'entraînement</string>
     <string name="notification_gps_title">GPS Gadgebridge</string>
-    <string name="notification_gps_text">Envoi des données GPS au(x) appareil(s) %1$d</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Envoi des données GPS au(x) appareil(s) %1$d</item>
+    </plurals>
     <string name="notification_channel_gps">Suivi GPS</string>
     <string name="permission_notification_listener">%1$s a besoin d’accéder à vos notifications pour les afficher sur votre montre lorsque l’écran de votre téléphone est éteint.\n\nVeuillez appuyer sur « %2$s », puis sélectionner « %1$s » et activer « Autoriser l’accès aux notifications ». Ensuite, appuyez sur « Retour » pour revenir à %1$s.</string>
     <string name="portuguese_br">Portugais (Brésil)</string>
@@ -1550,7 +1558,9 @@
     <string name="permission_location">%1$s a besoin d’accéder à votre position en arrière-plan pour rester connecté à votre montre, même lorsque l’écran de votre téléphone est éteint.\n\nVeuillez sélectionner « %2$s » dans l’écran suivant, puis appuyez sur « Retour » pour revenir à %1$s.</string>
     <string name="pref_summary_banglejs_webview_url">Si vous souhaitez utiliser un chargeur d\'app spécifique mettre votre URL https://…/android.html ici. Sinon, laissez blanc pour https://banglejs.com/apps</string>
     <string name="info_no_devices_connected">Aucun appareil connecté</string>
-    <string name="info_connected_count">%d appareils connectés</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d appareils connectés</item>
+    </plurals>
     <string name="ukranian">Ukrainien</string>
     <string name="estonian">Estonien</string>
     <string name="icelandic">Islandais</string>
@@ -1751,8 +1761,12 @@
     <string name="supercars_lights_label">Lumières</string>
     <string name="abstract_chart_fragment_kind_rem_sleep">Sommeil REM</string>
     <string name="pref_header_authentication">Identification</string>
-    <string name="sports_activity_confirm_delete_title">Activités %d supprimées</string>
-    <string name="sports_activity_confirm_delete_description">Etes-vous sûr de vouloir effacer ces %d activités \?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Activités %d supprimées</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Etes-vous sûr de vouloir effacer ces %d activités \?</item>
+    </plurals>
     <string name="supercars_lights_blinking_label">Clignotant</string>
     <string name="pref_chart_sleep_lines_limit">Combien de lignes de sommeil doivent être affichées avant de les faire défiler</string>
     <string name="HeartRateZones">Zones de fréquence cardiaque</string>
@@ -2081,7 +2095,9 @@
     <string name="loyalty_cards_sync_archived">Synchroniser les cartes archivées</string>
     <string name="loyalty_cards_sync_starred">Synchroniser uniquement les cartes étoilées</string>
     <string name="loyalty_cards_sync_title">Synchroniser les cartes de fidélité</string>
-    <string name="loyalty_cards_syncing">Synchronisation de %d des cartes de fidélité dans l\'appareil</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">Synchronisation de %d des cartes de fidélité dans l\'appareil</item>
+    </plurals>
     <string name="loyalty_cards">Cartes de fidélité</string>
     <string name="pref_title_mb_intents">Diffuser les annonces Media directement</string>
     <string name="pref_summary_mb_intents">Activer si le contrôle des médias ne marche pas dans certaines applications</string>
@@ -2542,7 +2558,10 @@
     <string name="pref_wearing_tone_summary">Émet une tonalité lorsque l\'écouteur est inséré</string>
     <string name="pref_touch_tone">Tonalité tactile</string>
     <string name="pref_wearing_tone">Tonalité lors du port</string>
-    <string name="scan_scanning_multiple_devices">Scan de %d appareils</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Scan de %1$d appareil</item>
+        <item quantity="other">Scan de %d appareils</item>
+    </plurals>
     <string name="prompt_restart_gadgetbridge">Merci de redémarrer GB pour que cela soit effectif.</string>
     <string name="notification_channel_scan_service_name">Service de scan</string>
     <string name="fmtPaceTypeAverage">Type de moyenne %d de rythme</string>
@@ -2578,7 +2597,6 @@
     <string name="pref_force_enable_heartrate_support">Forcer la prise en charge de la fréquence cardiaque</string>
     <string name="pref_force_enable_spo2_support_summary">Forcer la prise en charge du SpO₂ \nUTILISER À VOS RISQUES ET PÉRILS</string>
     <string name="widget_name_colored_tile">%1$s (tuile colorée)</string>
-    <string name="scan_scanning_single_device">Scan d\'un appareil</string>
     <string name="companion_pairing_request_description">Appairer cet appareil comme compagnon ? \n\nCeci est conseillé pour certaines fonctions comme retrouver son appareil, et apporte une meilleure connexion.</string>
     <string name="state_scanned">Scanné</string>
     <string name="swolfAvg">Swolf moyen</string>
@@ -3050,7 +3068,9 @@
     <string name="backup_restore_importing">Importation à partir de Zip…</string>
     <string name="backup_restore_importing_validating">Validation du fichier…</string>
     <string name="backup_restore_export_complete">Exportation accomplie</string>
-    <string name="backup_restore_warning_files">Échec de restauration de %1$d fichiers :\n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">Échec de restauration de %1$d fichiers :\n%2$s</item>
+    </plurals>
     <string name="backup_restore_import_complete">Importation accomplie</string>
     <string name="label_distance_trip">Distance parcourue : %.1f km</string>
     <string name="label_distance_total">Total : %.1f km</string>
@@ -3102,7 +3122,9 @@
     <string name="prefs_hrv_monitoring_description">Surveiller automatiquement la variabilité de la fréquence cardiaque tout au long de la journée</string>
     <string name="pref_dashboard_widget_today_yesterday_data_summary">Afficher les données d’hier qui sont entre l’heure actuelle et minuit</string>
     <string name="pref_title_calendar_lookahead">Nombre de jours à venir</string>
-    <string name="pref_summary_calendar_lookahead">Synchroniser jusqu’à %1s jours d’événements du calendrier</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Synchroniser jusqu’à %1s jours d’événements du calendrier</item>
+    </plurals>
     <string name="app_crash_notification_title">%1s a planté</string>
     <string name="app_crash_share_stacktrace">Erreur de partage</string>
     <string name="hrZoneMaximum">Maximum</string>
@@ -3208,7 +3230,9 @@
     <string name="redmi_buds_5_pro_equalizer_2">2 dB</string>
     <string name="first_start_overview_desc">Gadgetbridge a deux vues principales, chacune avec son propre but.</string>
     <string name="redmi_buds_5_pro_equalizer_4">4 dB</string>
-    <string name="music_delete_multiple_confirm_description">Êtes-vous sûr(e) de vouloir supprimer \"%1$d\" morceaux ?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Êtes-vous sûr(e) de vouloir supprimer \"%1$d\" morceaux ?</item>
+    </plurals>
     <string name="first_start_overview_devices">La vue des appareils affiche tous les appareils que vous avez configurés et leur statut, et donne accès à des fonctions spécifiques aux appareils telles que des graphiques détaillés, des paramètres, des applications et des alarmes.</string>
     <string name="permission_notifications_summary">Transfert des notifications vers les gadgets connectés</string>
     <string name="permission_displayover_title">Afficher par-dessus d\'autres applications</string>
@@ -3464,7 +3488,9 @@
     <string name="notifications_app_icon_upload_to_device">Téléverser vers périphérique</string>
     <string name="notifications_app_icon_nothing_selected">Sélectionnez au moins une app à téléverser</string>
     <string name="notifications_app_icon_uploading">Les icônes seront téléversées en arrière-plan. Vous pouvez fermer cette activité</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Êtes-vous sûr(e) de vouloir téléverser %1$d icônes d’application ?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Êtes-vous sûr(e) de vouloir téléverser %1$d icônes d’application ?</item>
+    </plurals>
     <string name="pref_huawei_activity_reminders">Rappels d’activité</string>
     <string name="pref_huawei_activity_reminder_stand_title">Debout</string>
     <string name="pref_huawei_activity_reminder_stand_summary">Reçois un rappel pour te lever si tu ne t’es pas levé(e) depuis 1 heure</string>
@@ -4215,7 +4241,9 @@
     <string name="weather_condition_severe_gale">coups de vent forts</string>
     <string name="sleep_restless_moments">Sommeil agité</string>
     <string name="kind_waypoints">Points de passage</string>
-    <string name="waypoint_count">%d points de passage</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d points de passage</item>
+    </plurals>
     <string name="battery_status_ok">OK</string>
     <string name="body_energy_at_end">Énergie corporelle finale</string>
     <string name="body_energy_at_start">Énergie corporelle initiale</string>
@@ -4483,7 +4511,9 @@
     <string name="service_logged_in_to">Connecté à %s</string>
     <string name="wanderer_toast_successfully_uploaded">Téléversé avec succès vers Wanderer</string>
     <string name="wanderer_toast_upload_error">Erreur de téléversement Wanderer : %1$s</string>
-    <string name="select_at_least_option">Veuillez sélectionner au moins l’option %1$d</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">Veuillez sélectionner au moins l’option %1$d</item>
+    </plurals>
     <string name="activity_summary_set_header_photo_title">Définir photo d’en-tête</string>
     <string name="activity_summary_remove_header_photo_title">Retirer photo d’en-tête</string>
     <string name="feature_exploresync_summary">Synchroniser les tracés GPS d\'activité via le protocole ExploreSync. À utiliser uniquement si l\'appareil ne fournit pas de fichiers FIT.</string>
@@ -4842,7 +4872,9 @@
     <string name="temperature_daily">Température quotidienne</string>
     <string name="blood_pressure_daily">Pression artérielle quotidienne</string>
     <string name="stress_daily_levels">Niveau de stress quotidien</string>
-    <string name="seconds_value_unit">%1$d secondes</string>
+    <plurals name="seconds_value_unit">
+        <item quantity="other">%1$d secondes</item>
+    </plurals>
     <string name="avg_speed">Vitesse moyenne</string>
     <string name="avg_power">Puissance moyenne</string>
     <string name="max_speed">Vitesse maximum</string>
@@ -5018,7 +5050,9 @@
     <string name="discovery_show_details">Montrer les détails</string>
     <string name="title_activity_device_candidate_details">Détails de l\'appareil</string>
     <string name="vo2max_any_sport">Tout sport</string>
-    <string name="number_of_generic_metrics">%1$d statistiques</string>
+    <plurals name="number_of_generic_metrics">
+        <item quantity="other">%1$d statistiques</item>
+    </plurals>
     <string name="metric_garmin_dive_readiness">Aptitude à la plongée</string>
     <string name="zepp_os_watchface_elegant">Élégant</string>
     <string name="avg_aerobic_effect">Effet aérobique moyen</string>
@@ -5193,7 +5227,9 @@
         <item quantity="many">%d variantes</item>
         <item quantity="other">%d variantes</item>
     </plurals>
-    <string name="casio_location_indicator_imported">%1$d points de passage importés</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="other">%1$d points de passage importés</item>
+    </plurals>
     <string name="casio_location_indicator_import_gpx">Importer GPX</string>
     <string name="casio_location_indicator_export_gpx">Exporter GPX</string>
     <string name="pref_casio_mode_carousel_stopwatch">Chronomètre</string>

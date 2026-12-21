@@ -327,7 +327,9 @@
     <string name="pref_title_canned_messages_dismisscall">Odrzucenie połączenia</string>
     <string name="prefs_title_all_day_heart_rate">Całodobowy pomiar tętna</string>
     <string name="pref_header_auto_export">Automatyczny eksport</string>
-    <string name="pref_summary_auto_export_interval">Eksportuj co %d godzin(y)</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Eksportuj co %d godzin(y)</item>
+    </plurals>
     <string name="prefs_title_heartrate_measurement_interval">Całodobowy pomiar tętna</string>
     <string name="interval_one_minute">raz na minutę</string>
     <string name="interval_five_minutes">co 5 minut</string>
@@ -394,7 +396,9 @@
     <string name="pref_auto_fetch">Automatycznie pobieraj dane o aktywności</string>
     <string name="pref_auto_fetch_summary">Pobranie danych nastąpi po odblokowaniu ekranu. Działa tylko jeśli blokada jest włączona!</string>
     <string name="pref_auto_fetch_limit_fetches">Minimalny odstęp czasu pomiędzy pobraniami</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Pobieranie co %d minut(y)</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Pobieranie co %d minut(y)</item>
+    </plurals>
     <string name="horizontal">Poziomo</string>
     <string name="vertical">Pionowo</string>
     <string name="discovery_connected_devices_hint">Ustaw urządzenie w trybie wykrywania. Obecnie połączone urządzenia prawdopodobnie nie zostaną wykryte. Włącz lokalizację (np. GPS). Wyłącz funkcję Privacy Guard dla aplikacji Gadgetbridge, ponieważ może ona spowodować błąd i ponowne uruchomienie telefonu. Jeśli po kilku minutach nie zostanie znalezione żadne urządzenie, spróbuj ponownie po zrestartowaniu telefonu.</string>
@@ -1135,7 +1139,9 @@
     <string name="pref_theme_black_background">Używaj czarnego tła w ciemnym motywie</string>
     <string name="activity_summary_detail_editing_gpx_track">Edycja połączonej ścieżki GPX</string>
     <string name="set">Ustaw</string>
-    <string name="gpx_receiver_files_received">Otrzymane pliki GPX:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Otrzymane pliki GPX: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_overwrite_some_files">Niektóre pliki już istnieją. Nadpisać\?</string>
     <string name="gpx_receiver_activity_title">Odbiornik GPX Gadgetbridge</string>
     <string name="activity_summary_detail_clear_gpx_track">Wyczyść trasę GPX</string>
@@ -1515,7 +1521,9 @@
     <string name="spo2_off">Wył.</string>
     <string name="watchface_setting_button_toggle_backlight">Włącz podświetlenie</string>
     <string name="prefs_active_noise_cancelling_level_high">Wysoki</string>
-    <string name="info_connected_count">%d połączone urządzenia</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d połączone urządzenia</item>
+    </plurals>
     <string name="connection_over_ble">Połączenie poprzez BLE</string>
     <string name="watchface_dialog_widget_timezone_duration">Czas widoczności zegara (w sekundach)</string>
     <string name="controlcenter_set_folder_title">Ustaw lub utwórz nowy folder</string>
@@ -1615,7 +1623,9 @@
     <string name="notification_gps_title">Gadgetbridge GPS</string>
     <string name="menuitem_unknown_app">Nieznane (%s)</string>
     <string name="devicetype_binary_sensor">Czujnik binarny</string>
-    <string name="notification_gps_text">Wysyłanie lokalizacji GPS do %1$d urządzeń</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Wysyłanie lokalizacji GPS do %1$d urządzeń</item>
+    </plurals>
     <string name="menuitem_workout_history">Historia treningów</string>
     <string name="menuitem_female_health">Zdrowie kobiety</string>
     <string name="menuitem_workout_status">Status treningu</string>
@@ -1774,8 +1784,12 @@
     <string name="hrZoneAnaerobic">Anaerobowa</string>
     <string name="hrZoneNa">Niedostępne</string>
     <string name="hrZoneAerobic">Aerobowa</string>
-    <string name="sports_activity_confirm_delete_title">Usuń %d aktywności</string>
-    <string name="sports_activity_confirm_delete_description">Czy na pewno chcesz usunąć %d aktywności\?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Usuń %d aktywności</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Czy na pewno chcesz usunąć %d aktywności\?</item>
+    </plurals>
     <string name="accuracy">Dokładność</string>
     <string name="all_satellites">Wszystkie satelity</string>
     <string name="gps_bds">GPS + BDS</string>
@@ -2181,7 +2195,9 @@
     <string name="yellow">Żółty</string>
     <string name="prefs_wena3_notification_default_call_led">Kolor diody LED połączenia przychodzącego</string>
     <string name="pref_activity_full_sync_trigger_title">Pełna synchronizacja</string>
-    <string name="loyalty_cards_syncing">Synchronizowanie %d kart lojalnościowych z urządzeniem</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">Synchronizowanie %d kart lojalnościowych z urządzeniem</item>
+    </plurals>
     <string name="french_fr">Francuski (Francja)</string>
     <string name="wifi_hotspot_stop_summary">Zatrzymaj hotspot Wi-Fi na zegarku</string>
     <string name="intent_api_allow_debug_commands_title">Zezwalaj na polecenia debugowania</string>
@@ -2761,7 +2777,10 @@
     <string name="pref_auto_reply_calls_summary">Telefon będzie automatycznie odbierał przychodzące połączenia</string>
     <string name="pref_header_calls_and_notifications">Połączenia i powiadomienia</string>
     <string name="pref_sleepasandroid_feat_notifications">Powiadomienia</string>
-    <string name="scan_scanning_single_device">Skanowanie 1 urządzenia</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Skanowanie 1 urządzenia</item>
+        <item quantity="other">Skanowanie %d urządzeń</item>
+    </plurals>
     <string name="pref_sleepasandroid_feat_alarms">Alarmy</string>
     <string name="pref_auto_reply_calls_title">Automatycznie odpowiadaj na połączenia telefoniczne</string>
     <string name="pref_dashboard_cards_title">Pokazuj widżety na kartach</string>
@@ -2798,7 +2817,6 @@
     <string name="pref_sleepasandroid_enable_summary">Włącz integrację Sleep As Android</string>
     <string name="pref_sleepasandroid_features_title">Funkcje</string>
     <string name="error_scan_failed">Skan nie powiódł się: %d</string>
-    <string name="scan_scanning_multiple_devices">Skanowanie %d urządzeń</string>
     <string name="pref_sleepasandroid_feat_movement">Akcelerometr</string>
     <string name="intent_api_broadcast_activity_sync_title">Rozgłaszaj przy zakończeniu synchronizacji aktywności</string>
     <string name="devicetype_scannable">Skanowalne urządzenie</string>
@@ -2947,7 +2965,9 @@
     <string name="backup_restore_importing">Importowanie z zip…</string>
     <string name="backup_restore_importing_database">Importowanie bazy danych…</string>
     <string name="backup_restore_importing_preferences">Importowanie preferencji…</string>
-    <string name="backup_restore_warning_files">Przywrócenie %1$d plików nie powiodło się: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">Przywrócenie %1$d plików nie powiodło się: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">Eksport zakończony</string>
     <string name="backup_restore_error_export">Eksport do zip nie powiódł się</string>
     <string name="backup_restore_error_import">Import z zip nie powiódł się</string>
@@ -3049,7 +3069,9 @@
     <string name="date_placeholders__start_time__end_time">%1$s – %2$s</string>
     <string name="pref_dnd_follow_phone_title">Śledź ustawienia trybu „nie przeszkadzać” w telefonie</string>
     <string name="pref_title_calendar_lookahead">Liczba kolejnych dni</string>
-    <string name="pref_summary_calendar_lookahead">Synchronizuj wydarzenia z kalendarza do %1s dni</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Synchronizuj wydarzenia z kalendarza do %1s dni</item>
+    </plurals>
     <string name="breaths_per_min">oddechy/min</string>
     <string name="milliseconds_ms">ms</string>
     <string name="inactivity_warnings_minimum_steps_title">Minimalna ilość kroków</string>
@@ -3274,7 +3296,9 @@
     <string name="redmi_buds_5_pro_equalizer_preset_custom">Własne</string>
     <string name="redmi_buds_5_pro_equalizer_band_125">125 Hz</string>
     <string name="redmi_buds_5_pro_equalizer_band_250">250 Hz</string>
-    <string name="music_delete_multiple_confirm_description">Czy na pewno chcesz usunąć \"%1$d\" utworów?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Czy na pewno chcesz usunąć \"%1$d\" utworów?</item>
+    </plurals>
     <string name="redmi_buds_5_pro_anc_balanced">Zrównoważony</string>
     <string name="redmi_buds_5_pro_equalizer_band_4k">4 kHz</string>
     <string name="redmi_buds_5_pro_equalizer_band_8k">8 kHz</string>
@@ -3614,7 +3638,9 @@
     <string name="metabolic_rate">Tempo metabolizmu</string>
     <string name="ultrahuman_breathing_start">Start</string>
     <string name="ultrahuman_breathing_title">Oddychanie</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Czy na pewno chcesz przesłać %1$d ikon aplikacji?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Czy na pewno chcesz przesłać %1$d ikon aplikacji?</item>
+    </plurals>
     <string name="pref_notifications_app_icon_upload_title">Prześlij ikony aplikacji powiadomień</string>
     <string name="pref_notifications_app_icon_upload_summary">Przesyłanie ikon aplikacji powiadomień do urządzenia</string>
     <string name="notifications_app_icon_nothing_selected">Wybierz co najmniej jedną aplikację do przesłania</string>
@@ -4283,7 +4309,9 @@
     <string name="uploadrpkoperation_failed">Instalacja rpk nie powiodła się</string>
     <string name="kind_waypoints">Punkty orientacyjne</string>
     <string name="kind_segments">Segmenty</string>
-    <string name="waypoint_count">%d punktów orientacyjnych</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d punktów orientacyjnych</item>
+    </plurals>
     <string name="pref_title_qhybrid_top_button_function">Funkcja górnego przycisku</string>
     <string name="pref_title_qhybrid_middle_button_function">Funkcja środkowego przycisku</string>
     <string name="pref_title_qhybrid_bottom_button_function">Funkcja dolnego przycisku</string>
@@ -4574,7 +4602,9 @@
     <string name="pref_wanderer_enter_api_token_summary">Kliknij tutaj, aby wprowadzić serwer Wanderer i token API</string>
     <string name="pref_wanderer_log_out_title">Wyloguj się z Wanderer</string>
     <string name="activity_detail_upload_to_wanderer">Prześlij GPX do Wanderera</string>
-    <string name="select_at_least_option">Proszę wybrać co najmniej %1$d opcję</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">Proszę wybrać co najmniej %1$d opcję</item>
+    </plurals>
     <string name="goals">Cele</string>
     <string name="predictions">Prognozy</string>
     <string name="punches">Uderzenia</string>
@@ -5378,7 +5408,9 @@
     <string name="calories_daily_active">Dzienne zużycie kalorii</string>
     <string name="race_prediction_trend">Tendencja czasowa w wyścigu</string>
     <string name="medium_amount">Średnie</string>
-    <string name="number_of_generic_metrics">%1$d wskaźniki</string>
+    <plurals name="number_of_generic_metrics">
+        <item quantity="other">%1$d wskaźniki</item>
+    </plurals>
     <string name="workout_ascent">Wzniesienie</string>
     <string name="workout_descent">Spadek</string>
     <string name="avg_speed">Średnia prędkość</string>
@@ -5595,7 +5627,9 @@
     <string name="hrv_status_seven_days_avg_legend">Średnia z 7 dni</string>
     <string name="list_item_selected">Wybrano</string>
     <string name="list_item_not_selected">Nie wybrano</string>
-    <string name="seconds_value_unit">%1$d s</string>
+    <plurals name="seconds_value_unit">
+        <item quantity="other">%1$d s</item>
+    </plurals>
     <string name="discovery_show_details">Pokaż szczegóły</string>
     <string name="title_activity_device_candidate_details">Szczegóły kandydata urządzenia</string>
     <string name="device_candidate_details_read_gatt">Odczytaj usługi GATT</string>
@@ -5962,7 +5996,9 @@
     <string name="vendor_data_import_scanning">Odczytywanie pliku eksportu…</string>
     <string name="vendor_data_import_scan_failed">Nie udało się odczytać pliku. Upewnij się, że wybrano plik ZIP od producenta i że nie został on rozpakowany.</string>
     <string name="vendor_data_import_no_devices">Plik nie zawiera żadnych danych, które Gadgetbridge może zaimportować.</string>
-    <string name="vendor_data_import_select_device">Eksport danych producenta zawiera %1$d urządzeń. Wybierz urządzenie, którego dane chcesz zaimportować do %2$s.</string>
+    <plurals name="vendor_data_import_select_device">
+        <item quantity="other">Eksport danych producenta zawiera %1$d urządzeń. Wybierz urządzenie, którego dane chcesz zaimportować do %2$s.</item>
+    </plurals>
     <string name="vendor_data_import_running_other">Trwa już import do %1$s.</string>
     <string name="vendor_data_import_model_mismatch">Model %1$s różni się od %2$s.</string>
     <string name="vendor_data_import_categories">Kategorie danych</string>
@@ -5992,7 +6028,9 @@
     <string name="casio_location_indicator_use_current">Użyj bieżącej lokalizacji</string>
     <string name="casio_location_indicator_import_gpx">Importuj GPX</string>
     <string name="casio_location_indicator_export_gpx">Eksportuj GPX</string>
-    <string name="casio_location_indicator_imported">Zaimportowano %1$d punktów trasy</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="other">Zaimportowano %1$d punktów trasy</item>
+    </plurals>
     <string name="casio_location_indicator_import_no_waypoints">Nie znaleziono punktów trasy w pliku</string>
     <string name="casio_location_indicator_import_failed">Nie udało się zaimportować pliku GPX</string>
     <string name="casio_location_indicator_exported">Wyeksportowano GPX</string>

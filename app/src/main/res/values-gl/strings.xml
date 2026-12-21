@@ -450,7 +450,9 @@
     <string name="pref_title_auto_export_enabled">Autoexportación habilitada</string>
     <string name="pref_title_auto_export_location">Exportar localización</string>
     <string name="pref_title_auto_export_interval">Exportar intervalo</string>
-    <string name="pref_summary_auto_export_interval">Exportar cada %d horas</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Exportar cada %d horas</item>
+    </plurals>
     <string name="notif_export_failed_title">Fallou a exportación da base de datos! Por favor, comproba os teus axustes.</string>
     <string name="kind_watchface">Watchface</string>
     <string name="choose_auto_export_location">Escolle lugar para exportar</string>
@@ -551,7 +553,9 @@
     <string name="pref_header_filter">Filtro de actividades deportivas</string>
     <string name="pref_header_statistics">Estatísticas de actividades deportivas</string>
     <string name="activity_summaries_all_activities">Todas as actividades</string>
-    <string name="sports_activity_confirm_delete_title">Eliminar %d actividades</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Eliminar %d actividades</item>
+    </plurals>
     <string name="activity_filter_to_placeholder">hoxe</string>
     <string name="workout_intervals">Intervalos</string>
     <string name="qhybrid_calibration_10_steps">10 pasos</string>
@@ -1145,7 +1149,9 @@
     <string name="sports_activity_quick_filter_30days">30 días</string>
     <string name="sports_activity_quick_filter_distant_past">Pasado distante (todos os adestramentos)</string>
     <string name="sports_activity_quick_filter_select">Período de tempo</string>
-    <string name="sports_activity_confirm_delete_description">Tes certeza de querer eliminar %d actividades?</string>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Tes certeza de querer eliminar %d actividades?</item>
+    </plurals>
     <string name="workout_export_title">Exportar actividades</string>
     <string name="workout_export_fit">Ficheiros FIT</string>
     <string name="workout_export_gpx">Rutas GPX (adestramentos con GPS)</string>
@@ -1405,7 +1411,9 @@
     <string name="pref_force_smart_alarm_summary">Forzar a compatibilidade con alarmas intelixentes.\nBAIXO A TÚA RESPONSABILIDADE</string>
     <string name="info_no_devices_connected">Sen dispositivos conectados</string>
     <string name="info_no_devices_to_sync">Os dispositivos conectados non son compatibles coa sincronización de datos</string>
-    <string name="info_connected_count">%d dispositivos conectados</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d dispositivos conectados</item>
+    </plurals>
     <string name="controlcenter_test_new_function">Probar nova función</string>
     <string name="controlcenter_set_preferences">Establecer preferencias</string>
     <string name="controlcenter_toggle_details">Visualizar detalles</string>
@@ -1517,7 +1525,9 @@
     <string name="backup_restore_importing_files_i_of_n">Importando ficheiros... %1$d de %2$d</string>
     <string name="backup_restore_importing_database">Importando base de datos…</string>
     <string name="backup_restore_importing_preferences">Importando preferencias…</string>
-    <string name="backup_restore_warning_files">%1$d ficheiros non se puideron restablecer: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d ficheiros non se puideron restablecer: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">Exportación completa</string>
     <string name="backup_restore_import_complete">Importación completa</string>
     <string name="backup_restore_error_export">Fallou a exportación a zip</string>
@@ -1542,7 +1552,9 @@
     <string name="pref_music_management_title">Xestión da música</string>
     <string name="pref_music_management_summary">Xestionar a música no teléfono</string>
     <string name="music_delete_confirm_description">Tes certeza de querer eliminar \"%1$s\"?</string>
-    <string name="music_delete_multiple_confirm_description">Tes certeza de querer eliminar \"%1$d\" cancións?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Tes certeza de querer eliminar \"%1$d\" cancións?</item>
+    </plurals>
     <string name="music_add_to_playlist">Engadir a lista</string>
     <string name="music_delete_from_playlist">Retirar da lista</string>
     <string name="music_delete">Eliminar canción</string>

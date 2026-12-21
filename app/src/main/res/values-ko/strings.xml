@@ -475,11 +475,15 @@
     <string name="pref_title_auto_export_enabled">자동 내보내기 활성화</string>
     <string name="pref_title_auto_export_location">내보내기 위치</string>
     <string name="pref_title_auto_export_interval">내보내기 간격</string>
-    <string name="pref_summary_auto_export_interval">매 %d시간마다 내보내기</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">매 %d시간마다 내보내기</item>
+    </plurals>
     <string name="pref_auto_fetch">활동 데이터 자동 가져오기</string>
     <string name="pref_auto_fetch_summary">화면 잠금을 해제할 때 데이터를 가져옵니다. 잠금 기능이 설정된 경우에만 작동합니다!</string>
     <string name="pref_auto_fetch_limit_fetches">가져오기 간 최소 시간</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">매 %d분마다 가져오기</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">매 %d분마다 가져오기</item>
+    </plurals>
     <string name="horizontal">가로</string>
     <string name="vertical">세로</string>
     <string name="watch9_pairing_tap_hint">시계가 진동하면 기기를 흔들거나 버튼을 누르세요.</string>
@@ -802,7 +806,9 @@
     <string name="pref_title_allow_high_mtu">높은 MTU 허용</string>
     <string name="pref_summary_allow_high_mtu">전송 속도를 높이지만, 일부 안드로이드 기기에서는 작동하지 않을 수 있습니다.</string>
     <string name="pref_title_calendar_lookahead">미리 볼 일수</string>
-    <string name="pref_summary_calendar_lookahead">최대 %1s일 후의 캘린더 이벤트까지 동기화합니다.</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">최대 %1s일 후의 캘린더 이벤트까지 동기화합니다.</item>
+    </plurals>
     <string name="pref_title_overwrite_settings_on_connection">연결 시 설정 덮어쓰기</string>
     <string name="pref_summary_overwrite_settings_on_connection">밴드에 연결할 때, 밴드의 모든 설정을 덮어씁니다.</string>
     <string name="pref_title_device_internet_access">인터넷 접속 허용</string>
@@ -1759,7 +1765,9 @@
     <string name="notification_channel_full_battery_name">배터리 가득 참</string>
     <string name="notification_channel_gps">GPS 추적</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="notification_gps_text">%1$d개의 기기로 GPS 위치 전송 중</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">%1$d개의 기기로 GPS 위치 전송 중</item>
+    </plurals>
     <string name="devicetype_generic_thermal_printer">감열식 프린터</string>
     <string name="devicetype_generic_headphones">헤드폰</string>
     <string name="devicetype_generic_heart_rate_sensor">심박수 센서</string>
@@ -2015,7 +2023,9 @@
     <string name="about_hash">커밋 %s</string>
     <string name="gpx_receiver_activity_title">GPX 수신기 Gadgetbridge</string>
     <string name="text_receiver_activity_title">기기로 텍스트 보내기</string>
-    <string name="gpx_receiver_files_received">수신된 GPX 파일:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">수신된 GPX 파일: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_overwrite_some_files">일부 파일이 이미 존재합니다. 덮어쓸까요?</string>
     <string name="about_core_team_title">핵심 팀 (최초 코드 기여 순)</string>
     <string name="about_contributors">기여자</string>
@@ -2305,8 +2315,12 @@
     <string name="sports_activity_quick_filter_7days">7일</string>
     <string name="sports_activity_quick_filter_30days">30일</string>
     <string name="sports_activity_quick_filter_select">기간</string>
-    <string name="sports_activity_confirm_delete_title">%d개 활동 삭제</string>
-    <string name="sports_activity_confirm_delete_description">%d개의 활동을 삭제하시겠습니까?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">%d개 활동 삭제</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">%d개의 활동을 삭제하시겠습니까?</item>
+    </plurals>
     <string name="activity_summaries_all_devices">모든 기기</string>
     <string name="activity_filter_from_placeholder">먼 과거</string>
     <string name="activity_filter_to_placeholder">오늘</string>
@@ -2878,7 +2892,9 @@
     <string name="huawei_reparse_workout_data">운동 데이터 다시 파싱</string>
     <string name="huawei_reparse_workout_data_description">특정 업데이트 후에만 작동합니다.</string>
     <string name="info_no_devices_connected">연결된 기기 없음</string>
-    <string name="info_connected_count">%d개 기기 연결됨</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d개 기기 연결됨</item>
+    </plurals>
     <string name="controlcenter_set_parent_folder">상위 폴더 설정</string>
     <string name="controlcenter_set_preferences">환경 설정</string>
     <string name="controlcenter_toggle_details">세부 정보 전환</string>
@@ -2995,7 +3011,9 @@
     <string name="loyalty_cards_catima">Catima</string>
     <string name="loyalty_cards_catima_permissions_title">누락된 권한</string>
     <string name="loyalty_cards">멤버십 카드</string>
-    <string name="loyalty_cards_syncing">%d개의 멤버십 카드를 기기와 동기화하는 중</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">%d개의 멤버십 카드를 기기와 동기화하는 중</item>
+    </plurals>
     <string name="withings_calibration_text_hours">아래 다이얼을 사용하여 시침을 12시에 맞추세요.</string>
     <string name="withings_calibration_text_minutes">이제 다이얼을 사용하여 분침을 12시에 맞추세요.</string>
     <string name="withings_calibration_text_activity_target">마지막으로 활동 바늘을 100%에 맞추세요. 이 바늘은 시계 방향으로만 움직입니다.</string>
@@ -3188,8 +3206,10 @@
     <string name="error_scan_failed">스캔 실패: %d</string>
     <string name="scan_not_scanning">스캔 중 아님</string>
     <string name="scan_scanning_all_devices">모든 기기 스캔 중</string>
-    <string name="scan_scanning_single_device">기기 1개 스캔 중</string>
-    <string name="scan_scanning_multiple_devices">%d개 기기 스캔 중</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">기기 1개 스캔 중</item>
+        <item quantity="other">%d개 기기 스캔 중</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">스캔 서비스</string>
     <string name="unbind_before_pair_title">이미 연결됨</string>
     <string name="unbind_before_pair_message">이 기기는 이미 안드로이드 설정에 연결되어 있어 일부 기기에서 페어링이 실패할 수 있습니다.\n\n기기 추가에 실패하면 안드로이드 설정에서 기기를 제거하고 다시 시도하세요.</string>
@@ -3351,7 +3371,9 @@
     <string name="backup_restore_importing_files_i_of_n">파일 가져오는 중… %2$d 중 %1$d</string>
     <string name="backup_restore_importing_database">데이터베이스 가져오는 중…</string>
     <string name="backup_restore_importing_preferences">환경 설정 가져오는 중…</string>
-    <string name="backup_restore_warning_files">%1$d개 파일 복원 실패:\n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d개 파일 복원 실패:\n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">내보내기 완료</string>
     <string name="backup_restore_import_complete">가져오기 완료</string>
     <string name="backup_restore_error_export">zip으로 내보내기 실패</string>
@@ -3381,7 +3403,9 @@
     <string name="pref_music_management_title">음악 관리</string>
     <string name="pref_music_management_summary">시계에서 음악 관리</string>
     <string name="music_delete_confirm_description">%1$s을(를) 삭제하시겠습니까?</string>
-    <string name="music_delete_multiple_confirm_description">%1$d개의 노래를 삭제하시겠습니까?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">%1$d개의 노래를 삭제하시겠습니까?</item>
+    </plurals>
     <string name="music_add_to_playlist">재생 목록에 추가</string>
     <string name="music_delete_from_playlist">재생 목록에서 삭제</string>
     <string name="music_delete">노래 삭제</string>
@@ -3559,7 +3583,9 @@
     <string name="notifications_app_icon_upload_to_device">기기로 업로드</string>
     <string name="notifications_app_icon_nothing_selected">업로드할 앱을 하나 이상 선택하세요.</string>
     <string name="notifications_app_icon_uploading">아이콘은 백그라운드에서 업로드됩니다. 이 활동을 닫을 수 있습니다.</string>
-    <string name="notifications_app_icon_uploading_confirm_description">%1$d개의 앱 아이콘을 업로드하시겠습니까?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">%1$d개의 앱 아이콘을 업로드하시겠습니까?</item>
+    </plurals>
     <string name="notifications_app_icon_uploading_limit_reached">앱 아이콘 업로드 한도에 도달했습니다.</string>
     <string name="pref_notifications_app_icon_upload_title">알림 앱 아이콘 업로드</string>
     <string name="pref_notifications_app_icon_upload_summary">기기에 알림 앱 아이콘 업로드</string>

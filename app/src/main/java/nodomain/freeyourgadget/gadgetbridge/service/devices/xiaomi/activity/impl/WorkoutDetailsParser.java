@@ -980,9 +980,9 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
                         r.altitude = altitude;
                         break;
                     case 102:
-                        // SPORTS_OUTDOOR_WALKING_V1 v1: 4-byte record. Verified on two walks: steps,
-                        // calories and distance sum to the summary values, and the HR column
-                        // reproduces its min / max.
+                        // SPORTS_OUTDOOR_WALKING_V1 v1: 4-byte record. Verified on four walks (Redmi
+                        // Watch 2 Lite): steps, calories and distance sum to the summary values, and
+                        // the HR column reproduces its min / max. No cadence column.
                         //   byte 0: nibble-packed: high4=caloriesInc, low4=stepsInc
                         //   byte 1: HR (uint8 bpm)
                         //   byte 2: height change, see addHeightChange
@@ -990,10 +990,11 @@ public class WorkoutDetailsParser extends XiaomiActivityParser {
                     {
                         final int caloriesAndSteps = buf.get() & 0xFF;
                         r.steps = caloriesAndSteps & 0x0F;
+                        r.calories = caloriesAndSteps >> 4;
                         r.hr = buf.get() & 0xFF;
                         altitude = addHeightChange(altitude, buf.get());
                         r.altitude = altitude;
-                        buf.get();
+                        r.distanceDm = buf.get() & 0xFF;
                         break;
                     }
                     case 103:

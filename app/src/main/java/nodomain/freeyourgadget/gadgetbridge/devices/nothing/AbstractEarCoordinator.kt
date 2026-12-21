@@ -75,7 +75,8 @@ abstract class AbstractEarCoordinator : AbstractBLClassicDeviceCoordinator() {
                 key = "pref_screen_audio",
                 title = R.string.pref_header_audio,
                 icon = R.drawable.ic_music_note
-            ) {
+            )
+            {
                 if (supportsInEarDetection()) {
                     switchSetting(
                         key = "pref_nothing_inear_detection",
@@ -171,13 +172,17 @@ abstract class AbstractEarCoordinator : AbstractBLClassicDeviceCoordinator() {
                 R.xml.devicesettings_headphones,
                 connectedOnly = false,
             )
-            if (supportsLowLatency()) {
+
+            if (supportsLowLatency() || supportsDualConnection()) {
                 xmlScreen(
                     DeviceSpecificSettingsScreen.CONNECTION,
-                    R.xml.devicesettings_headphones_low_latency,
+                    if (supportsLowLatency()) R.xml.devicesettings_headphones_low_latency else null,
+                    if (supportsDualConnection()) R.xml.devicesettings_headphones_dual_connection else null,
+                    R.xml.devicesettings_headphones_dual_connection,
                     connectedOnly = false,
                 )
             }
+
             if (touchGestures.isNotEmpty()) {
                 screen(
                     key = "pref_screen_touch_options",
@@ -287,6 +292,10 @@ abstract class AbstractEarCoordinator : AbstractBLClassicDeviceCoordinator() {
     }
 
     open fun supportsLdac(): Boolean {
+        return false
+    }
+
+    open fun supportsDualConnection(): Boolean {
         return false
     }
 

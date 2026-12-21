@@ -460,7 +460,9 @@
     <string name="pref_title_auto_export_enabled">ייצוא אוטומטי מופעל</string>
     <string name="pref_title_auto_export_location">מיקום לייצוא</string>
     <string name="pref_title_auto_export_interval">הפרשים בין ייצוא לייצוא</string>
-    <string name="pref_summary_auto_export_interval">לייצא בכל %d שעות</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">לייצא בכל %d שעות</item>
+    </plurals>
     <string name="notif_export_failed_title">ייצוא מסד הנתונים נכשל! נא לבדוק את ההגדרות שלך.</string>
     <string name="choose_auto_export_location">נא לבחור את מיקום הייצוא</string>
     <string name="spanish">ספרדית</string>
@@ -504,7 +506,9 @@
     <string name="pref_auto_fetch">אחזור אוטומטי של נתוני פעילות</string>
     <string name="pref_auto_fetch_summary">האחזור מתבצע בעת שחרור נעילת המסך. עובד רק אם הוגדר מנגנון נעילה!</string>
     <string name="pref_auto_fetch_limit_fetches">זמן מזערי בין אחזורים</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">מתבצע אחזור כל %d דקות</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">מתבצע אחזור כל %d דקות</item>
+    </plurals>
     <string name="russian">רוסית</string>
     <string name="prefs_screen_orientation">כיוון המסך</string>
     <string name="horizontal">אופקי</string>
@@ -1127,7 +1131,9 @@
     <string name="menuitem_barometer">מד לחץ</string>
     <string name="pref_theme_black_background">להשתמש ברקע שחור בערכת עיצוב כהה</string>
     <string name="gpx_receiver_overwrite_some_files">חלק מהקבצים כבר קיימים. לדרוס\?</string>
-    <string name="gpx_receiver_files_received">קובצי GPX שהתקבלו:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">קובצי GPX שהתקבלו: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_activity_title">מקלט GPX ל־Gadgetbridge</string>
     <string name="activity_summary_detail_editing_gpx_track">עריכת מסלול GPX מקושר</string>
     <string name="activity_summary_detail_clear_gpx_track">מחיקת מסלול GPX</string>
@@ -1538,7 +1544,9 @@
     <string name="pref_workout_send_gps_title">שליחת GPS במהלך אימון</string>
     <string name="pref_workout_send_gps_summary">שליחת מיקום ה־GPS הנוכחי לצמיד במהלך אימון</string>
     <string name="notification_gps_title">GPS של Gadgetbridge</string>
-    <string name="notification_gps_text">שליחת מיקום GPS ל־%1$d מכשירים</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">שליחת מיקום GPS ל־%1$d מכשירים</item>
+    </plurals>
     <string name="pref_device_action_phone_gps_location_listener_stop">עצירת האזנת מיקום GPS</string>
     <string name="pref_workout_start_on_phone_title">מעקב ביישומון חיטוב</string>
     <string name="pref_workout_start_on_phone_summary">התחלת/עצירת מעקב ביישומון חיטוב בטלפון כאשר מופעל אימון GPS בצמיד</string>
@@ -1562,7 +1570,9 @@
     <string name="bengali">בנגלית</string>
     <string name="estonian">אסטונית</string>
     <string name="info_no_devices_connected">אין התקנים מחוברים</string>
-    <string name="info_connected_count">%d התקנים מחוברים</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d התקנים מחוברים</item>
+    </plurals>
     <string name="pref_title_notification_delay_calls">השהיית הודעת שיחה</string>
     <string name="pref_summary_notification_delay_calls">השהיה בטרם שליחת הודעות על שיחות נכנסות להתקן, בשניות.</string>
     <string name="prefs_password_summary">לנעול את הצמיד עם סיסמה כשהוא לא נענד</string>
@@ -1755,8 +1765,12 @@
     <string name="pref_header_authentication">אימות</string>
     <string name="supercars_lights_blinking_label">הבהוב</string>
     <string name="abstract_chart_fragment_kind_rem_sleep">שינה עם תנועת עיניים מהירה</string>
-    <string name="sports_activity_confirm_delete_title">מחיקת %d פעילויות</string>
-    <string name="sports_activity_confirm_delete_description">למחוק %d פעילויות\?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">מחיקת %d פעילויות</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">למחוק %d פעילויות\?</item>
+    </plurals>
     <string name="hrZoneExtreme">קיצוני</string>
     <string name="hrZoneAnaerobic">אנאירובי</string>
     <string name="anaerobicTrainingEffect">השפעה אנאירובית</string>
@@ -2085,7 +2099,9 @@
     <string name="loyalty_cards_sync_options">אפשרויות סנכרון</string>
     <string name="loyalty_cards_sync">סנכרון</string>
     <string name="loyalty_cards">כרטיסי מועדון</string>
-    <string name="loyalty_cards_syncing">%d כרטיסי מועדון מסונכרנים למכשיר</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">%d כרטיסי מועדון מסונכרנים למכשיר</item>
+    </plurals>
     <string name="pref_title_mb_intents">שידור Intents של כפתורי מדיה ישירות</string>
     <string name="pref_summary_mb_intents">יש להפעיל אם בקרת המדיה של המכשיר לא עובדת ביישומים מסוימים</string>
     <string name="busy_task_fetch_sports_summaries">תקצירי הספורט מעודכנים</string>
@@ -2380,7 +2396,10 @@
     <string name="widget_layout_top_2_bot_1">2 למעלה, 1 למטה</string>
     <string name="pref_title_osmand_packagename">שם חבילת OsmAnd</string>
     <string name="pref_summary_debug">שליחת בקשת ניפוי תקלות למכשיר Huawei</string>
-    <string name="scan_scanning_single_device">התקן נסרק</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">התקן נסרק</item>
+        <item quantity="other">נסרקים %d התקנים</item>
+    </plurals>
     <string name="scan_scanning_all_devices">כל ההתקנים נסרקים</string>
     <string name="scan_not_scanning">לא מתבצעת סריקה</string>
     <string name="error_scan_failed">הסריקה נכשלה: %d</string>
@@ -2400,7 +2419,6 @@
     <string name="widget_screen_min_screens">מוכרחים להיות לפחות %1$s מסכים</string>
     <string name="not_set">לא הוגדר</string>
     <string name="menuitem_stats">סטטיסטיקה</string>
-    <string name="scan_scanning_multiple_devices">נסרקים %d התקנים</string>
     <string name="notification_channel_scan_service_name">שירות סריקה</string>
     <string name="prompt_restart_gadgetbridge">נא להפעיל את GB מחדש כדי שזה ייכנס לתוקף.</string>
     <string name="activity_info">פרטי פעילות</string>
@@ -2724,7 +2742,9 @@
     <string name="busy_task_fetch_hrv_data">נתוני שונות קצב לב מעודכנים</string>
     <string name="milliseconds_ms">מ״ש</string>
     <string name="prefs_hrv_monitoring_description">למדוד שונות קצב לב במהלך היום</string>
-    <string name="pref_summary_calendar_lookahead">לסנכרן עד %1s ימים של אירועי לוח שנה</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">לסנכרן עד %1s ימים של אירועי לוח שנה</item>
+    </plurals>
     <string name="pref_title_calendar_lookahead">מספר הימים מראש</string>
     <string name="notif_battery_full">הסוללה של %1$s מלאה</string>
     <string name="gps_glonass">GPS + GLONASS</string>
@@ -2872,7 +2892,9 @@
         <item quantity="two">יומיים</item>
         <item quantity="other">%d ימים</item>
     </plurals>
-    <string name="music_delete_multiple_confirm_description">למחוק %1$d שירים?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">למחוק %1$d שירים?</item>
+    </plurals>
     <string name="bluetooth_multipoint_forget_message">להסיר את %1$s מההתקנים המצומדים? יש לצמד אותו שוב כדי להתחבר מחדש.</string>
     <string name="bluetooth_paired_devices">התקנים מצומדים</string>
     <string name="connect">חיבור</string>

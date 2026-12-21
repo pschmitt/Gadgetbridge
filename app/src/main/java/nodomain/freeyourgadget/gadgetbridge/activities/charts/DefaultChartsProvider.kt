@@ -449,9 +449,11 @@ open class DefaultChartsProvider : DeviceChartsProvider {
 
             // Other generic metrics - number of available metrics
             "genericmetrics" -> {
-                context.getString(
-                    R.string.number_of_generic_metrics,
-                    GenericMetricSampleProvider.getSupportedMetrics(device).size
+                val metricsCount = GenericMetricSampleProvider.getSupportedMetrics(device).size
+                context.resources.getQuantityString(
+                    R.plurals.number_of_generic_metrics,
+                    metricsCount,
+                    metricsCount
                 )
             }
 

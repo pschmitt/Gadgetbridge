@@ -393,8 +393,16 @@ class WorkoutListFragment : Fragment() {
                         }
 
                         MaterialAlertDialogBuilder(requireContext())
-                            .setTitle(getString(R.string.sports_activity_confirm_delete_title, toDelete.size))
-                            .setMessage(getString(R.string.sports_activity_confirm_delete_description, toDelete.size))
+                            .setTitle(requireContext().resources.getQuantityString(
+                                R.plurals.sports_activity_confirm_delete_title,
+                                toDelete.size,
+                                toDelete.size
+                            ))
+                            .setMessage(requireContext().resources.getQuantityString(
+                                R.plurals.sports_activity_confirm_delete_description,
+                                toDelete.size,
+                                toDelete.size
+                            ))
                             .setIcon(R.drawable.ic_delete_forever)
                             .setPositiveButton(R.string.yes) { _, _ -> deleteItems(toDelete) }
                             .setNegativeButton(R.string.no, null)

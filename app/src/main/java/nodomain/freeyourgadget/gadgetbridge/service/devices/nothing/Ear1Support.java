@@ -104,6 +104,9 @@ public class Ear1Support extends AbstractHeadphoneBTBRDeviceSupport {
         if (getCoordinator().supportsLdac()) {
             sendCommand(builder, nothingProtocol.encodeLdacRequest());
         }
+        if (getCoordinator().supportsDualConnection()) {
+            sendCommand(builder, nothingProtocol.encodeDualConnEnableReq());
+        }
 
         return builder;
     }
@@ -224,6 +227,9 @@ public class Ear1Support extends AbstractHeadphoneBTBRDeviceSupport {
                 byte ldac = (byte)(prefs.getBoolean(DeviceSettingsPreferenceConst.PREF_NOTHING_EAR1_LDAC, false) ? 0x02 : 0x00);
                 sendCommand("set ldac enabled", nothingProtocol.encodeLdac(ldac));
                 break;
+            case DeviceSettingsPreferenceConst.PREF_DUAL_CONNECTION:
+                byte dc = (byte)(prefs.getBoolean(DeviceSettingsPreferenceConst.PREF_DUAL_CONNECTION, false) ? 0x01 : 0x00);
+                sendCommand("set dual connection enabled", nothingProtocol.encodeDualConnEnable(dc));
             default:
                 LOG.debug("CONFIG: " + config);
                 break;
@@ -262,6 +268,7 @@ public class Ear1Support extends AbstractHeadphoneBTBRDeviceSupport {
         private static final short spatial_audio_status = (short) 0xc04f;
         private static final short custom_equalizer_status = (short) 0xc044;
         private static final short ldac_status = (short) 0xc029;
+        private static final short dual_connection_enable_status = (short) 0xc027;
 
         private static final short unk_maybe_ack = (short) 0xf002;
         private static final short unk_close_case = (short) 0xe002; //sent twice when the case is closed with earphones in
@@ -277,6 +284,7 @@ public class Ear1Support extends AbstractHeadphoneBTBRDeviceSupport {
         private static final short spatial_audio = (short) 0xf052;
         private static final short custom_equalizer = (short) 0xf041;
         private static final short ldac_enabled = (short) 0xf01c;
+        private static final short dual_connection_enabled = (short) 0xf01a;
 
         private static final byte CUSTOM_EQ_BAND_BASS = 0x00;
         private static final byte CUSTOM_EQ_BAND_MID = 0x01;
@@ -370,6 +378,10 @@ public class Ear1Support extends AbstractHeadphoneBTBRDeviceSupport {
                     if (payload.length > 0) {
                         devEvts.add(handleLdacStatus(payload));
                     }
+                case dual_connection_enable_status:
+                    if (payload.length > 0) {
+                        devEvts.add(handleDualConnEnableStatus(payload));
+                    }
                 case unk_maybe_ack:
                     LOG.debug("received ack");
                     break;
@@ -461,6 +473,10 @@ public class Ear1Support extends AbstractHeadphoneBTBRDeviceSupport {
 
         byte[] encodeLdacRequest() {
             return encodeMessage((short) 0x120, ldac_status, new byte[]{});
+        }
+
+        byte[] encodeDualConnEnableReq() {
+            return encodeMessage((short) 0x120, dual_connection_enable_status, new byte[]{});
         }
 
         private GBDeviceEventVersionInfo handleFirmwareVersion(byte[] payload) {
@@ -619,6 +635,14 @@ public class Ear1Support extends AbstractHeadphoneBTBRDeviceSupport {
             return preferencesEvent;
         }
 
+        private GBDeviceEventUpdatePreferences handleDualConnEnableStatus(byte[] payload) {
+            final GBDeviceEventUpdatePreferences preferencesEvent = new GBDeviceEventUpdatePreferences();
+            if (payload.length >= 1) {
+                preferencesEvent.withPreference(DeviceSettingsPreferenceConst.PREF_DUAL_CONNECTION, payload[0] == 0x01);
+            }
+            return preferencesEvent;
+        }
+
         byte[] encodeInEarDetection(byte enabled) {
             return encodeMessage((short) 0x120, in_ear_detection, new byte[]{0x01, 0x01, enabled});
         }
@@ -703,6 +727,10 @@ public class Ear1Support extends AbstractHeadphoneBTBRDeviceSupport {
 
         byte[] encodeLdac(byte enabled) {
             return encodeMessage((short) 0x120, ldac_enabled, new byte[]{enabled});
+        }
+
+        byte[] encodeDualConnEnable(byte enabled) {
+            return encodeMessage((short) 0x120, dual_connection_enabled, new byte[]{enabled});
         }
 
         public byte[] encodeSetTime() {

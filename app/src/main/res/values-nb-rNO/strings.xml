@@ -429,7 +429,9 @@
     <string name="pref_title_auto_export_enabled">Auto-eksport aktivert</string>
     <string name="pref_title_auto_export_location">Eksportplassering</string>
     <string name="pref_title_auto_export_interval">Eksportintervall</string>
-    <string name="pref_summary_auto_export_interval">Eksport hver %d time</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Eksport hver %d time</item>
+    </plurals>
     <string name="notif_export_failed_title">Eksport av database mislyktes! Vennligst sjekk innstillingene dine.</string>
     <string name="choose_auto_export_location">Velg eksportsted</string>
     <string name="spanish">Spansk</string>
@@ -467,7 +469,9 @@
     <string name="pref_auto_fetch">Auto-hent aktivitetsdata</string>
     <string name="pref_auto_fetch_summary">Henting skjer ved låseskjermopplåsing. Fungerer bare hvis en låsmekanisme er satt!</string>
     <string name="pref_auto_fetch_limit_fetches">Minimum tid mellom hentinger</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Henter hver %d minutter</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Henter hver %d minutter</item>
+    </plurals>
     <string name="controlcenter_calibrate_device">Kalibrer enhet</string>
     <string name="pref_title_notifications_timeout">Minimum tid mellom varsler</string>
     <string name="prefs_screen_orientation">Skjermretning</string>
@@ -1051,7 +1055,9 @@
     <string name="watchface_dialog_widget_x_coordinate">X-koordinat (maks 240)</string>
     <string name="button_watchface_save_apply">Lagre og bruk</string>
     <string name="gpx_receiver_overwrite_some_files">Noen fil(er) finnes allerede. Overskriv?</string>
-    <string name="gpx_receiver_files_received">GPX-fil(er) mottatt:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">GPX-fil(er) mottatt: %1$d</item>
+    </plurals>
     <string name="watchface_dialog_widget_color_black">Svart</string>
     <string name="watchface_dialog_widget_color_white">Hvit</string>
     <string name="watchface_dialog_widget_color">Farge</string>
@@ -1363,7 +1369,9 @@
     <string name="quick_alarm">Rask alarm</string>
     <string name="info_no_devices_connected">Ingen enheter koblet</string>
     <string name="title_activity_world_clock_details">Verdensklokkedetaljer</string>
-    <string name="info_connected_count">%d enheter koblet</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d enheter koblet</item>
+    </plurals>
     <string name="controlcenter_connected_fraction">Koblet: %1$d/%2$d</string>
     <string name="controlcenter_folder_name">Mappenavn:</string>
     <string name="prefs_heartrate_alert_experimental_title">Hjertefrekvensalarm (eksperimentell)</string>
@@ -1613,7 +1621,9 @@
     <string name="pref_summary_send_app_notifications">Send app-varsler til enheten</string>
     <string name="pref_header_navigation">Navigasjon</string>
     <string name="pref_title_calendar_lookahead">Antall dager fremover</string>
-    <string name="pref_summary_calendar_lookahead">Synkroniser opptil %1s dager med kalenderhendelser</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Synkroniser opptil %1s dager med kalenderhendelser</item>
+    </plurals>
     <string name="pref_title_overwrite_settings_on_connection">Overskriv innstillinger ved tilkobling</string>
     <string name="pref_summary_overwrite_settings_on_connection">Når du kobler til båndet, overskriv alle innstillingene på det.</string>
     <string name="pref_title_device_intents">Tillat Intents</string>
@@ -2315,7 +2325,9 @@
     <string name="devicetype_binary_sensor">Binær sensor</string>
     <string name="notification_channel_full_battery_name">Fullt batteri</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="notification_gps_text">Sender GPS-posisjon til %1$d enheter</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Sender GPS-posisjon til %1$d enheter</item>
+    </plurals>
     <string name="devicetype_generic_thermal_printer">Termisk skriver</string>
     <string name="devicetype_generic_headphones">Hodetelefoner</string>
     <string name="devicetype_generic_heart_rate_sensor">Pulssensor</string>
@@ -2667,8 +2679,12 @@
     <string name="activity_detail_share_json_details">Del JSON-detaljer</string>
     <string name="dev_tools">Utviklerverktøy</string>
     <string name="prefs_events_forwarding_broadcast_package">Send pakke</string>
-    <string name="sports_activity_confirm_delete_title">Slett %d aktiviteter</string>
-    <string name="sports_activity_confirm_delete_description">Er du sikker på at du vil slette %d aktiviteter?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Slett %d aktiviteter</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Er du sikker på at du vil slette %d aktiviteter?</item>
+    </plurals>
     <string name="swim_style_butterfly">Sommerfugl</string>
     <string name="swim_style_drill">Drill</string>
     <string name="swim_style_mixed">Blandet</string>
@@ -3053,7 +3069,9 @@
     <string name="loyalty_cards_catima">Catima</string>
     <string name="loyalty_cards_catima_permissions_title">Manglende tillatelser</string>
     <string name="loyalty_cards">Lojalitetskort</string>
-    <string name="loyalty_cards_syncing">Synkroniserer %d lojalitetskort til enhet</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">Synkroniserer %d lojalitetskort til enhet</item>
+    </plurals>
     <string name="withings_calibration_text_hours">Vennligst bruk skiven under for å justere timenålen til 12.</string>
     <string name="withings_calibration_text_minutes">Bruk nå skiven for å justere minutt-nålen til 12.</string>
     <string name="withings_calibration_text_activity_target">Til slutt juster aktivitetsnålen til 100 %. Vær oppmerksom på at denne nålen bare beveger seg med klokken.</string>
@@ -3251,8 +3269,10 @@
     <string name="error_scan_failed">Scan feilet: %d</string>
     <string name="scan_not_scanning">Ikke scanning</string>
     <string name="scan_scanning_all_devices">Scanner alle enheter</string>
-    <string name="scan_scanning_single_device">Scanner 1 enhet</string>
-    <string name="scan_scanning_multiple_devices">Scanner %d enheter</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Scanner 1 enhet</item>
+        <item quantity="other">Scanner %d enheter</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">Scan-tjeneste</string>
     <string name="unbind_before_pair_title">Allerede bundet</string>
     <string name="unbind_before_pair_message">Denne enheten er allerede bundet i Android-innstillingene, noe som kan få paring til å feile for noen enheter.\n\nHvis tilføying av enheten feiler, vennligst fjern den i Android-innstillingene og prøv igjen.</string>
@@ -3417,7 +3437,9 @@
     <string name="backup_restore_importing_files_i_of_n">Importerer filer… %1$d av %2$d</string>
     <string name="backup_restore_importing_database">Importerer database…</string>
     <string name="backup_restore_importing_preferences">Importerer preferanser…</string>
-    <string name="backup_restore_warning_files">%1$d filer feilet å gjenopprette: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d filer feilet å gjenopprette: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">Eksport fullført</string>
     <string name="backup_restore_import_complete">Import fullført</string>
     <string name="backup_restore_error_export">Eksport til zip feilet</string>
@@ -3448,7 +3470,9 @@
     <string name="pref_music_management_title">Administrer musikk</string>
     <string name="pref_music_management_summary">Administrer musikk på klokken</string>
     <string name="music_delete_confirm_description">Er du sikker på at du vil slette \"%1$s\"?</string>
-    <string name="music_delete_multiple_confirm_description">Er du sikker på at du vil slette \"%1$d\" sanger?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Er du sikker på at du vil slette \"%1$d\" sanger?</item>
+    </plurals>
     <string name="music_add_to_playlist">Legg til i spilleliste</string>
     <string name="music_delete_from_playlist">Slett fra spilleliste</string>
     <string name="music_delete">Slett sang</string>
@@ -3642,7 +3666,9 @@
     <string name="notifications_app_icon_upload_to_device">Last opp til enhet</string>
     <string name="notifications_app_icon_nothing_selected">Velg minst én app å laste opp</string>
     <string name="notifications_app_icon_uploading">Ikonene vil bli lastet opp i bakgrunnen. Du kan lukke denne aktiviteten</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Er du sikker på at du vil laste opp %1$d app-ikoner?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Er du sikker på at du vil laste opp %1$d app-ikoner?</item>
+    </plurals>
     <string name="notifications_app_icon_uploading_limit_reached">Grensen for opplasting av app-ikoner er nådd.</string>
     <string name="pref_notifications_app_icon_upload_title">Last opp varsel-app-ikoner</string>
     <string name="pref_notifications_app_icon_upload_summary">Last opp varsel-app-ikoner til enhet</string>
@@ -4104,7 +4130,9 @@
     <string name="lengths_goal_percent">Lengdemålet er nådd</string>
     <string name="kind_waypoints">Sjekkpunkter</string>
     <string name="kind_segments">Etapper</string>
-    <string name="waypoint_count">%d etapper</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d etapper</item>
+    </plurals>
     <string name="activity_type_geocaching">Geocaching</string>
     <string name="activity_type_mobility">Mobilitet</string>
     <string name="activity_type_motor_sport">Motorsport</string>

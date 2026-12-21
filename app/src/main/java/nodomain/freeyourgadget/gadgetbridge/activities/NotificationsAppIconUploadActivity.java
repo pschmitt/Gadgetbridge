@@ -90,7 +90,11 @@ public class NotificationsAppIconUploadActivity extends AbstractGBActivity {
             }
             new MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.notifications_app_icon_upload_to_device)
-                    .setMessage(this.getString(R.string.notifications_app_icon_uploading_confirm_description, selected.size()))
+                    .setMessage(this.getResources().getQuantityString(
+                            R.plurals.notifications_app_icon_uploading_confirm_description,
+                            selected.size(),
+                            selected.size()
+                    ))
                     .setIcon(R.drawable.ic_info)
                     .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
                         HashSet<String> iconsToUpload = new HashSet<>(appsAdapter.getSelectedItems());

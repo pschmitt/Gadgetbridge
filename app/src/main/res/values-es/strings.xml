@@ -438,7 +438,9 @@
     <string name="pref_title_auto_export_enabled">Exportación automática activada</string>
     <string name="pref_title_auto_export_location">Ubicación de exportación</string>
     <string name="pref_title_auto_export_interval">Intervalo de exportación</string>
-    <string name="pref_summary_auto_export_interval">Exportar cada %d hora(s)</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Exportar cada %d hora(s)</item>
+    </plurals>
     <string name="notif_export_failed_title">La exportación de la base de datos ha fallado. Revise la configuración.</string>
     <string name="choose_auto_export_location">Elija la ubicación para exportación</string>
     <string name="spanish">Español</string>
@@ -448,7 +450,9 @@
     <string name="controlcenter_calibrate_device">Calibrar dispositivo</string>
     <string name="pref_auto_fetch">Extracción automática de datos de actividad</string>
     <string name="pref_auto_fetch_limit_fetches">Tiempo mínimo entre extracciones</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Extraer datos cada %d minutos</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Extraer datos cada %d minutos</item>
+    </plurals>
     <string name="activity_type_light_sleep">Sueño ligero</string>
     <string name="activity_type_deep_sleep">Sueño profundo</string>
     <string name="activity_summaries">Actividades deportivas</string>
@@ -1075,7 +1079,9 @@
     <string name="qhybrid_calibration_clockwise">En sentido horario</string>
     <string name="qhybrid_calibration_counterclockwise">En sentido antihorario</string>
     <string name="gpx_receiver_overwrite_some_files">Algún(os) archivo(s) ya existen. ¿Sobreescribir\?</string>
-    <string name="gpx_receiver_files_received">Archivo(s) GPX recibido(s):</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Archivo(s) GPX recibido(s): %1$d</item>
+    </plurals>
     <string name="gpx_receiver_activity_title">Receptor GPX Gadgetbridge</string>
     <string name="menuitem_barometer">Barómetro</string>
     <string name="activity_summary_detail_editing_gpx_track">Edición del trayecto GPX enlazado</string>
@@ -1627,7 +1633,9 @@
     <string name="steps_streaks_since_date">Desde %s</string>
     <string name="pref_title_touch_volume">Volumen</string>
     <string name="pref_balance">Equilibrado</string>
-    <string name="notification_gps_text">Enviando localización GPS a %1$d dispositivos</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Enviando localización GPS a %1$d dispositivos</item>
+    </plurals>
     <string name="pref_device_action_phone_gps_location_listener_stop">Ubicación GPS receptor parado</string>
     <string name="devicetype_binary_sensor">Sensor binario</string>
     <string name="menuitem_offline_voice">Voz sin conexión</string>
@@ -1682,7 +1690,9 @@
     <string name="pref_screen_notification_profile_event_reminder">Recordatorio de evento</string>
     <string name="connection_over_ble">Conexión a través de BLE</string>
     <string name="prefs_always_on_display_summary">Mantener la pantalla de la pulsera siempre encendida</string>
-    <string name="info_connected_count">%d dispositivos conectados</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d dispositivos conectados</item>
+    </plurals>
     <string name="pref_write_logfiles_not_available">La iniciación del registro de archivos ha fallado, la escritura de archivos de registro no está disponible actualmente. Reinicie la aplicación para intentar inicializar de nuevo los archivos de registro.</string>
     <string name="persian">Persa</string>
     <string name="georgian">Georgiano</string>
@@ -1778,8 +1788,12 @@
     <string name="maximumOxygenUptake">Consumo máximo de oxígeno</string>
     <string name="aerobicTrainingEffect">Eficacia aeróbica</string>
     <string name="anaerobicTrainingEffect">Eficacia anaeróbica</string>
-    <string name="sports_activity_confirm_delete_title">Eliminar %d actividades</string>
-    <string name="sports_activity_confirm_delete_description">¿Confirma que quiere eliminar %d actividades?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Eliminar %d actividades</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">¿Confirma que quiere eliminar %d actividades?</item>
+    </plurals>
     <string name="prefs_switch_control_right">Botones de control a la derecha</string>
     <string name="prefs_heartrate_alert_low_threshold">Umbral de alerta de frecuencia cardiaca baja</string>
     <string name="prefs_stress_monitoring_title">Control del estrés</string>
@@ -1945,7 +1959,9 @@
     <string name="loyalty_cards_sync">Sincronizar</string>
     <string name="loyalty_cards_catima">Catima</string>
     <string name="loyalty_cards">Tarjetas de fidelización</string>
-    <string name="loyalty_cards_syncing">Sincronizando %d tarjetas de fidelización con el dispositivo</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">Sincronizando %d tarjetas de fidelización con el dispositivo</item>
+    </plurals>
     <string name="loyalty_cards_sync_groups_only">Sincronizar sólo grupos específicos</string>
     <string name="loyalty_cards_sync_archived">Sincronizar tarjetas archivadas</string>
     <string name="loyalty_cards_sync_summary">Toque para sincronizar las tarjetas con el reloj</string>
@@ -2386,8 +2402,10 @@
     <string name="error_scan_failed">Escaneo fallido: %d</string>
     <string name="scan_not_scanning">No escaneando</string>
     <string name="scan_scanning_all_devices">Escaneando todos los dispositivos</string>
-    <string name="scan_scanning_multiple_devices">Escaneando %d dispositivos</string>
-    <string name="scan_scanning_single_device">Escaneando 1 dispositivo</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Escaneando 1 dispositivo</item>
+        <item quantity="other">Escaneando %d dispositivos</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">Servicio de escaneo</string>
     <string name="pref_header_sony_sound_control">Control del sonido</string>
     <string name="pref_wide_area_tap_summary">Reconocer palpitaciones entre las mejillas y las orejas</string>
@@ -2897,7 +2915,9 @@
     <string name="backup_restore_export_complete">Exportación finalizada</string>
     <string name="backup_restore_importing_database">Importando base de datos…</string>
     <string name="backup_restore_importing_preferences">Importando preferencias…</string>
-    <string name="backup_restore_warning_files">No se pudieron restaurar %1$d archivos: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">No se pudieron restaurar %1$d archivos: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_import_complete">Importación finalizada</string>
     <string name="backup_restore_error_export">Falló la exportación a zip</string>
     <string name="menuitem_map">Mapa</string>
@@ -2929,7 +2949,9 @@
     <string name="pref_dashboard_widget_today_time_indicator_title">Indicador de la hora actual</string>
     <string name="pref_dashboard_widget_today_time_indicator_summary">Mostrar un indicador en la hora actual, para separar visualmente los datos de ayer y hoy</string>
     <string name="pref_title_calendar_lookahead">Número de días de antelación</string>
-    <string name="pref_summary_calendar_lookahead">Sincronizar hasta %1s días de eventos del calendario</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Sincronizar hasta %1s días de eventos del calendario</item>
+    </plurals>
     <string name="hrZoneEasy">Fácil</string>
     <string name="hrZoneThreshold">Umbral</string>
     <string name="hrZoneMaximum">Máximo</string>
@@ -3105,7 +3127,9 @@
     <string name="lowest">Más bajo</string>
     <string name="music_multiselect_limit">Se alcanzó el límite para seleccionar más de un elemento</string>
     <string name="highest">Más alto</string>
-    <string name="music_delete_multiple_confirm_description">¿Confirma que quiere eliminar «%1$d» canciones?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">¿Confirma que quiere eliminar «%1$d» canciones?</item>
+    </plurals>
     <string name="sleep_avg">Sueño (promedio)</string>
     <string name="watchface_widget_type_sp02">SpO2</string>
     <string name="sleep_score">Puntuación de sueño</string>
@@ -3304,7 +3328,9 @@
     <string name="catalan">Catalán</string>
     <string name="ultrahuman_airplane_mode_title">modo avión</string>
     <string name="notifications_app_icon_nothing_selected">Seleccione al menos una aplicación para cargar</string>
-    <string name="notifications_app_icon_uploading_confirm_description">¿Confirma que quiere cargar %1$d iconos de aplicaciones?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">¿Confirma que quiere cargar %1$d iconos de aplicaciones?</item>
+    </plurals>
     <string name="pref_notifications_app_icon_upload_title">Cargar iconos de aplicaciones de notificación</string>
     <string name="pref_notifications_app_icon_upload_summary">Cargar iconos de aplicaciones de notificación en el dispositivo</string>
     <string name="menuitem_calculator">Calculadora</string>
@@ -4114,7 +4140,9 @@
     <string name="blood_pressure_avg_format">%1$d/%2$d</string>
     <string name="kind_waypoints">Puntos de ruta</string>
     <string name="kind_segments">Segmentos</string>
-    <string name="waypoint_count">%d puntos de ruta</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d puntos de ruta</item>
+    </plurals>
     <string name="nautical_miles">M</string>
     <string name="knots">kn</string>
     <string name="stride">Zancada</string>
@@ -4414,7 +4442,9 @@
     <string name="pref_wanderer_enter_api_token_summary">Toca aquí para introducir el servidor de Wanderer y el token API</string>
     <string name="pref_wanderer_log_out_title">Cerrar sesión en Wanderer</string>
     <string name="activity_detail_upload_to_wanderer">Subir GPX a Wanderer</string>
-    <string name="select_at_least_option">Selecciona al menos %1$d opción</string>
+    <plurals name="select_at_least_option">
+        <item quantity="other">Selecciona al menos %1$d opción</item>
+    </plurals>
     <string name="workout_throws_count">Lanzamientos</string>
     <string name="workout_throws_low">Lanzamientos de baja intensidad</string>
     <string name="workout_throws_medium">Lanzamientos de intensidad media</string>
@@ -4672,7 +4702,9 @@
     <string name="casio_location_indicator_use_current">Usar ubicación actual</string>
     <string name="casio_location_indicator_import_gpx">Importar GPX</string>
     <string name="casio_location_indicator_export_gpx">Exportar GPX</string>
-    <string name="casio_location_indicator_imported">Se importaron %1$d puntos de referencia</string>
+    <plurals name="casio_location_indicator_imported">
+        <item quantity="other">Se importaron %1$d puntos de referencia</item>
+    </plurals>
     <string name="casio_location_indicator_import_no_waypoints">No se encontraron puntos de referencia en el archivo</string>
     <string name="casio_location_indicator_import_failed">No se pudo importar el archivo GPX</string>
     <string name="casio_location_indicator_exported">GPX exportado</string>
@@ -4868,7 +4900,9 @@
     <string name="calories_daily_active">Calorías activas diarias</string>
     <string name="race_prediction_trend">Tendencia de tiempo de carrera</string>
     <string name="medium_amount">Media</string>
-    <string name="seconds_value_unit">%1$d segundos</string>
+    <plurals name="seconds_value_unit">
+        <item quantity="other">%1$d segundos</item>
+    </plurals>
     <string name="solar_charging_lux_hours">Horas de lux</string>
     <string name="solar_charging_battery_gain">Ganancia de batería</string>
     <string name="solar_charging_lux_hours_avg">Media de horas de lux</string>
@@ -4882,7 +4916,9 @@
     <string name="devicetype_ls2_4x">LS2-4X</string>
     <string name="vo2max_any_sport">Cualquier deporte</string>
     <string name="generic_watch_measured_metrics">Métricas</string>
-    <string name="number_of_generic_metrics">%1$d métricas</string>
+    <plurals name="number_of_generic_metrics">
+        <item quantity="other">%1$d métricas</item>
+    </plurals>
     <string name="metric_garmin_dive_readiness">Preparación para el buceo</string>
     <string name="metric_garmin_training_status">Estado de entrenamiento</string>
     <string name="training_status_productive">Productivo</string>
@@ -6043,7 +6079,9 @@
     <string name="vendor_data_import_scanning">Leyendo el archivo de exportación…</string>
     <string name="vendor_data_import_scan_failed">No se pudo leer el archivo. Asegúrate de haber seleccionado el archivo ZIP del fabricante y de no haberlo descomprimido.</string>
     <string name="vendor_data_import_no_devices">El archivo no contiene datos que Gadgetbridge pueda importar.</string>
-    <string name="vendor_data_import_select_device">La exportación de datos del fabricante contiene %1$d dispositivos; selecciona el dispositivo cuyos datos quieres importar a %2$s.</string>
+    <plurals name="vendor_data_import_select_device">
+        <item quantity="other">La exportación de datos del fabricante contiene %1$d dispositivos; selecciona el dispositivo cuyos datos quieres importar a %2$s.</item>
+    </plurals>
     <string name="vendor_data_import_running_other">Ya hay una importación en curso en %1$s.</string>
     <string name="vendor_data_import_model_mismatch">%1$s no es el mismo modelo que %2$s.</string>
     <string name="vendor_data_import_categories">Datos para importar</string>

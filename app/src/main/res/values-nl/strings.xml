@@ -458,7 +458,9 @@
     <string name="pref_title_auto_export_enabled">Automatisch exporteren ingeschakeld</string>
     <string name="pref_title_auto_export_location">Locatie exporteren</string>
     <string name="pref_title_auto_export_interval">Interval voor exporteren</string>
-    <string name="pref_summary_auto_export_interval">Exporteer iedere %d uur</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Exporteer iedere %d uur</item>
+    </plurals>
     <string name="notif_export_failed_title">Database exporteren mislukt! Controleer uw instellingen.</string>
     <string name="spanish">Spaans</string>
     <string name="choose_auto_export_location">Kies export locatie</string>
@@ -477,7 +479,9 @@
     <string name="pref_auto_fetch">Activiteitsgegevens automatisch ophalen</string>
     <string name="pref_auto_fetch_summary">Ophalen gebeurt bij het ontgrendelen van het scherm. Werkt alleen als er een vergrendelmechanisme is ingesteld!</string>
     <string name="pref_auto_fetch_limit_fetches">Minimaal tijdsverloop tussen de ophaalbeurten</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Om de %d minuten ophalen</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Om de %d minuten ophalen</item>
+    </plurals>
     <string name="on">Aan</string>
     <string name="controlcenter_start_activity_tracks">Uw activiteit tracks</string>
     <string name="activity_type_not_measured">Niet gemeten</string>
@@ -1125,7 +1129,9 @@
     <string name="pref_theme_black_background">Gebruik zwarte achtergrond in Donker thema</string>
     <string name="set">Gebruik</string>
     <string name="gpx_receiver_overwrite_some_files">Sommige bestanden bestaan al. Overschrijven\?</string>
-    <string name="gpx_receiver_files_received">GPX-bestand(en) ontvangen:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">GPX-bestand(en) ontvangen: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_activity_title">GPX-ontvanger Gadgetbridge</string>
     <string name="activity_summary_detail_editing_gpx_track">Gekoppelde GPX-track bewerken</string>
     <string name="activity_summary_detail_clear_gpx_track">GPX-track wissen</string>
@@ -1537,12 +1543,16 @@
     <string name="quick_alarm_description">Alarm van widget</string>
     <string name="controlcenter_set_parent_folder">Map instellen</string>
     <string name="permission_location">%1$s heeft toegang tot je locatie op de achtergrond nodig om verbonden te blijven met je horloge als het scherm is uitgeschakeld. \n \nKies \"%2$s\" in het volgende scherm, tik darna op \"Terug\" om terug te gaan naar %1$s.</string>
-    <string name="info_connected_count">%d apparaten verbonden</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">%d apparaten verbonden</item>
+    </plurals>
     <string name="autoconnect_from_device_summary">Breng een verbinding tot stand wanneer de verbinding tot stand wordt gebracht door een apparaat, zoals een hoofdtelefoon</string>
     <string name="pref_workout_start_on_phone_title">Fitness-app tracking</string>
     <string name="pref_workout_send_gps_title">GPS verzenden tijdens training</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="notification_gps_text">GPS-locatie verzenden naar %1$d-apparaten</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">GPS-locatie verzenden naar %1$d-apparaten</item>
+    </plurals>
     <string name="permission_notification_policy_access">%1$s heeft toegang nodig tot de instellingen voor Niet storen om ze op je horloge te respecteren wanneer het scherm van je telefoon is uitgeschakeld. \n \nTik op \"%2$s\" en vervolgens op \"%1$s\" en schakel \"Niet storen toestaan\" in, tik vervolgens op \"Terug\" om terug te keren naar %1$s.</string>
     <string name="permission_notification_listener">%1$s heeft toegang tot meldingen nodig om ze op je horloge weer te geven wanneer het scherm van je telefoon is uitgeschakeld. \n \nTik op \"%2$s\" en vervolgens op \"%1$s\" en schakel \"Toegang tot meldingen toestaan\" in, tik vervolgens op \"Terug\" om terug te keren naar %1$s.</string>
     <string name="pref_device_action_phone_gps_location_listener_stop">GPS-locatie Listener Stop</string>
@@ -1753,8 +1763,12 @@
     <string name="hrZoneWarmUp">Opwarmen</string>
     <string name="hrZoneFatBurn">Vetverbranding</string>
     <string name="currentWorkoutLoad">Trainingsbelasting</string>
-    <string name="sports_activity_confirm_delete_description">Weet u zeker dat u %d activiteiten wilt verwijderen\?</string>
-    <string name="sports_activity_confirm_delete_title">Verwijder %d activiteiten</string>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Weet u zeker dat u %d activiteiten wilt verwijderen\?</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Verwijder %d activiteiten</item>
+    </plurals>
     <string name="supercars_lights_label">Lichten</string>
     <string name="pref_header_authentication">Authenticatie</string>
     <string name="supercars_lights_blinking_label">Knipperen</string>
@@ -2078,7 +2092,9 @@
     <string name="loyalty_cards_catima_permissions_title">Ontbrekende machtigingen</string>
     <string name="loyalty_cards_sync">Synchroniseren</string>
     <string name="loyalty_cards">Klantenkaarten</string>
-    <string name="loyalty_cards_syncing">%d klantenkaarten synchroniseren met apparaat</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">%d klantenkaarten synchroniseren met apparaat</item>
+    </plurals>
     <string name="loyalty_cards_sync_groups_only">Alleen specifieke groepen synchroniseren</string>
     <string name="loyalty_cards_sync_groups">Te synchroniseren groepen</string>
     <string name="loyalty_cards_sync_summary">Tik om de kaarten met het horloge te synchroniseren</string>
@@ -2544,8 +2560,10 @@
     <string name="error_scan_failed">Scan mislukt: %d</string>
     <string name="scan_scanning_all_devices">Scannen naar alle apparaten</string>
     <string name="scan_not_scanning">Niet aan het scannen</string>
-    <string name="scan_scanning_single_device">Scannen naar 1 apparaat</string>
-    <string name="scan_scanning_multiple_devices">Scannen naar %d apparaten</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Scannen naar 1 apparaat</item>
+        <item quantity="other">Scannen naar %d apparaten</item>
+    </plurals>
     <string name="notification_channel_scan_service_name">Scan-service</string>
     <string name="device_state_waiting_scan">Wachten op apparaatscan</string>
     <string name="alarm_smart_wakeup_interval_default">5 minuten</string>
@@ -3041,7 +3059,9 @@
     <string name="backup_restore_importing_files_i_of_n">Importeren van bestanden… %1$d van %2$d</string>
     <string name="backup_restore_importing_database">Importeren van database…</string>
     <string name="backup_restore_importing_preferences">Importeren van instellingen…</string>
-    <string name="backup_restore_warning_files">%1$d bestanden konden niet hersteld worden: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d bestanden konden niet hersteld worden: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">Export afgerond</string>
     <string name="backup_restore_import_complete">Import afgerond</string>
     <string name="backup_restore_error_export">Export naar zip-bestand mislukt</string>
@@ -3085,7 +3105,9 @@
     <string name="pref_dashboard_widget_today_yesterday_data_summary">Toon gegevens van gisteren tussen de huidige tijd en middernacht</string>
     <string name="pref_dashboard_widget_today_time_indicator_summary">Toon een indicator op de huidige tijd, als visuele scheiding tussen de gegevens van gisteren en vandaag</string>
     <string name="pref_title_calendar_lookahead">Aantal toekomstige dagen</string>
-    <string name="pref_summary_calendar_lookahead">Synchroniseer %1s dagen aan kalenderevenementen</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Synchroniseer %1s dagen aan kalenderevenementen</item>
+    </plurals>
     <string name="workout_set_reps">Herhalingen</string>
     <string name="hrZoneEasy">Makkelijk</string>
     <string name="hrZoneThreshold">Drempel</string>
@@ -3167,7 +3189,9 @@
     <string name="pref_music_management_title">Muziek beheren</string>
     <string name="music_delete_from_playlist">Van playlist verwijderen</string>
     <string name="first_start_overview_title">Overzicht</string>
-    <string name="music_delete_multiple_confirm_description">Weet u zeker dat u \"%1$d\" nummers wilt verwijderen?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Weet u zeker dat u \"%1$d\" nummers wilt verwijderen?</item>
+    </plurals>
     <string name="music_multiselect_limit">Limiet bereikt voor het selecteren van meer dan een item</string>
     <string name="first_start_intro_welcome_to">Welkom bij</string>
     <string name="garmin_intensity_minutes">Minuten intensiteit</string>
@@ -3618,7 +3642,9 @@
     <string name="connection_priority_low_power_title">Laag stroomverbruik</string>
     <string name="connection_priority_low_power_summary">Verminder de Bluetooth-prioriteit en verbindingssnelheidparameters.</string>
     <string name="notifications_app_icon_uploading">De iconen zullen op de achtergrond worden geüpload. U kunt dit scherm sluiten</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Weet u zeker dat u %1$d app-iconen wilt uploaden?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Weet u zeker dat u %1$d app-iconen wilt uploaden?</item>
+    </plurals>
     <string name="body_energy_legend_average">30-dagen gemiddelde</string>
     <string name="notifications_app_icon_info">Selecteer apps en klik op Upload naar apparaat. Eerder geüploade iconen kunnen hierdoor vervangen worden. Limitieten van het apparaat zijn onbekend.</string>
     <string name="notifications_app_icon_nothing_selected">Selecteer tenminste één app om te uploaden</string>
@@ -4242,7 +4268,9 @@
     <string name="ratingOfPerceivedExertion">Mate van gevoelde inspanning</string>
     <string name="activity_type_stop_watch">Stopwatch</string>
     <string name="activity_type_ccr_diving">Duiken met rebreather</string>
-    <string name="waypoint_count">%d waypoints</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">%d waypoints</item>
+    </plurals>
     <string name="kind_segments">Segmenten</string>
     <string name="kind_waypoints">Waypoints</string>
     <string name="pref_title_unit_weight">Gewichtseenheid</string>

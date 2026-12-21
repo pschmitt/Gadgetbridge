@@ -1578,6 +1578,9 @@ public class WorkoutDetailsParserTest {
         assertEquals(111, records.get(0).hr);
         assertEquals(112, records.get(1).hr);
         assertEquals(2, records.get(1).steps.intValue());
+        assertEquals(0, records.get(1).calories.intValue());
+        assertEquals(13, records.get(0).distanceDm.intValue());
+        assertEquals(1.3f, records.get(1).speedMps, 0.001f);
 
         // the field groups only identify the layout for the sport they were seen on
         assertNull(WorkoutDetailsParser.parseBytes(makeFileId(1), bytes));

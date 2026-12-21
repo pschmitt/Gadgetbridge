@@ -459,13 +459,17 @@
     <string name="pref_header_auto_export">Автоекспорт</string>
     <string name="pref_title_auto_export_location">Шлях для експорту</string>
     <string name="pref_title_auto_export_interval">Інтервал експорту</string>
-    <string name="pref_summary_auto_export_interval">Експортувати кожні %d годин(и)</string>
+    <plurals name="pref_summary_auto_export_interval">
+        <item quantity="other">Експортувати кожні %d годин(и)</item>
+    </plurals>
     <string name="spanish">Іспанська</string>
     <string name="pref_title_pebble_gatt_clientonly">Лише GATT-клієнт</string>
     <string name="pref_summary_pebble_gatt_clientonly">Експериментальне налаштування лише для Pebble 2. Спробуйте скористатися ним, якщо у вас виникають проблеми зі зʼєднанням</string>
     <string name="pref_auto_fetch">Автоматично отримувати дані про діяльність</string>
     <string name="pref_auto_fetch_limit_fetches">Найменший час між запитами</string>
-    <string name="pref_auto_fetch_limit_fetches_summary">Отримувати дані кожні %d хвилин(и)</string>
+    <plurals name="pref_auto_fetch_limit_fetches_summary">
+        <item quantity="other">Отримувати дані кожні %d хвилин(и)</item>
+    </plurals>
     <string name="russian">Російська</string>
     <string name="german">Німецька</string>
     <string name="italian">Італійська</string>
@@ -1023,7 +1027,9 @@
     <string name="pref_summary_canned_messages_dismisscall">Відхиляти виклики з годинника за допомогою SMS-повідомлення</string>
     <string name="pref_summary_canned_messages_set">Надіслати налаштовані нижче повідомлення на пристрій</string>
     <string name="gpx_receiver_overwrite_some_files">Деякі файли вже наявні. Перезаписати?</string>
-    <string name="gpx_receiver_files_received">Отримано GPX-файлів:</string>
+    <plurals name="gpx_receiver_files_received">
+        <item quantity="other">Отримано GPX-файлів: %1$d</item>
+    </plurals>
     <string name="gpx_receiver_activity_title">GPX-приймач Gadgetbridge</string>
     <string name="menuitem_barometer">Барометр</string>
     <string name="notification_channel_low_battery_name">Акумулятор розряджено</string>
@@ -1444,7 +1450,9 @@
     <string name="pref_workout_send_gps_summary">Надсилати поточне GPS-місцеперебування на браслет під час тренувань</string>
     <string name="notification_channel_gps">Відстеження GPS</string>
     <string name="notification_gps_title">Gadgetbridge GPS</string>
-    <string name="notification_gps_text">Надсилання GPS-місцеперебування на %1$d пристроїв</string>
+    <plurals name="notification_gps_text">
+        <item quantity="other">Надсилання GPS-місцеперебування на %1$d пристроїв</item>
+    </plurals>
     <string name="permission_notification_listener">%1$s потребує доступу до сповіщень, щоби показувати їх на годиннику, коли екран телефона вимкнено.\n\nНатисніть «%2$s», потім – «%1$s» і ввімкніть «Дозволити доступ до сповіщень». Після цього натисніть «Назад», щоби повернутися до %1$s.</string>
     <string name="permission_notification_policy_access">%1$s потребує доступу до режиму «Не турбувати», щоби дотримуватися його на годиннику, коли екран телефона вимкнено.\n\nНатисніть «%2$s», потім – «%1$s» і ввімкніть «Дозволити режим \"Не турбувати\"». Після цього натисніть «Назад», щоби повернутися до %1$s.</string>
     <string name="pref_device_action_phone_gps_location_listener_stop">Зупинка відстеження GPS-розташування</string>
@@ -1456,7 +1464,9 @@
     <string name="pref_summary_banglejs_webview_url">Якщо ви хочете використовувати власний завантажувач застосунків, укажіть тут URL-адресу «https://…/android.html». В іншому випадку залиште порожнім для «https://banglejs.com/apps»</string>
     <string name="permission_location">%1$s потребує доступу до місцеперебування у фоновому режимі, щоби підтримувати з\'єднання з годинником, навіть коли екран телефона вимкнено.\n\nНа наступному екрані виберіть «%2$s», після чого натисніть «Назад», щоби повернутися до %1$s.</string>
     <string name="info_no_devices_connected">Немає підʼєднаних пристроїв</string>
-    <string name="info_connected_count">Підʼєднано пристроїв: %d</string>
+    <plurals name="info_connected_count">
+        <item quantity="other">Підʼєднано пристроїв: %d</item>
+    </plurals>
     <string name="bengali">Бенгальська</string>
     <string name="persian">Перська</string>
     <string name="ukranian">Українська</string>
@@ -1639,8 +1649,12 @@
     <string name="supercars_turbo_speed_label">Турбошвидкість</string>
     <string name="pref_header_authentication">Автентифікація</string>
     <string name="abstract_chart_fragment_kind_rem_sleep">Швидкий сон</string>
-    <string name="sports_activity_confirm_delete_title">Видалити %d діяльностей</string>
-    <string name="sports_activity_confirm_delete_description">Ви впевнені, що хочете видалити %d діяльностей?</string>
+    <plurals name="sports_activity_confirm_delete_title">
+        <item quantity="other">Видалити %d діяльностей</item>
+    </plurals>
+    <plurals name="sports_activity_confirm_delete_description">
+        <item quantity="other">Ви впевнені, що хочете видалити %d діяльностей?</item>
+    </plurals>
     <string name="supercars_lights_blinking_label">Блимання</string>
     <string name="hrZoneNa">Н/Д</string>
     <string name="hrZoneFatBurn">Спалювання жиру</string>
@@ -1941,7 +1955,9 @@
     <string name="loyalty_cards_sync_options">Налаштування синхронізації</string>
     <string name="loyalty_cards_catima">Catima</string>
     <string name="loyalty_cards">Картки лояльності</string>
-    <string name="loyalty_cards_syncing">Синхронізація %d карток лояльності з пристроєм</string>
+    <plurals name="loyalty_cards_syncing">
+        <item quantity="other">Синхронізація %d карток лояльності з пристроєм</item>
+    </plurals>
     <string name="loyalty_cards_sync_archived">Синхронізувати архівні картки</string>
     <string name="loyalty_cards_sync_starred">Синхронізувати лише обрані картки</string>
     <string name="loyalty_cards_sync_summary">Натисніть, щоби синхронізувати картки з годинником</string>
@@ -2480,7 +2496,9 @@
     <string name="pref_summary_sync_birthdays">Синхронізувати дні народження контактів разом із подіями календаря</string>
     <string name="pref_title_stable_connection">Стабільне зʼєднання</string>
     <string name="pref_title_calendar_lookahead">Кількість днів наперед</string>
-    <string name="pref_summary_calendar_lookahead">Синхронізувати до %1s днів подій календаря</string>
+    <plurals name="pref_summary_calendar_lookahead">
+        <item quantity="other">Синхронізувати до %1s днів подій календаря</item>
+    </plurals>
     <string name="remote_control">Віддалене керування</string>
     <string name="pref_title_sync_birthdays">Синхронізувати дні народження</string>
     <string name="respiratoryrate">Частота дихання</string>
@@ -2937,7 +2955,10 @@
     <string name="pref_title_debug">Запит налагодження</string>
     <string name="huawei_reparse_workout_data">Повторно обробляти дані тренування</string>
     <string name="pref_test_features_summary">Увімкнені функції для цього перевірочного пристрою</string>
-    <string name="scan_scanning_multiple_devices">Виявлення %d пристроїв</string>
+    <plurals name="scan_scanning_devices">
+        <item quantity="one">Виявлення %1$d пристрою</item>
+        <item quantity="other">Виявлення %d пристроїв</item>
+    </plurals>
     <string name="unbind_before_pair_message">Цей пристрій уже пов\'язано в налаштуваннях Android, що може призвести до невдалого сполучення для певних пристроїв.\n\nЯкщо додати пристрій не вдається, видаліть його в налаштуваннях Android та спробуйте знову.</string>
     <string name="companion_pairing_request_title">Супутній пристрій</string>
     <string name="companion_pairing_request_description">Сполучити цей пристрій як супутній?\n\nЦе рекомендується для деяких функцій, таких як пошук пристрою, і забезпечує краще з\'єднання.</string>
@@ -2955,7 +2976,6 @@
     <string name="uploadwatchfaceoperation_failed">Не вдалося встановити циферблат</string>
     <string name="warning_missing_notification_permission">Не вдалося відправити поточне сповіщення через брак дозволу</string>
     <string name="uploading_watchface">Установлення циферблата…</string>
-    <string name="scan_scanning_single_device">Виявлення 1 пристрою</string>
     <string name="widget_layout_top_wide_bot_large">Широкий угорі, великий знизу</string>
     <string name="pref_force_connection_type_description">Можете спробувати примусово змінити тип з\'єднання, якщо ваш пристрій не відповідає Gadgetbridge</string>
     <string name="scan_not_scanning">Виявлення не відбувається</string>
@@ -3088,7 +3108,9 @@
     <string name="pref_music_management_title">Керувати музикою</string>
     <string name="pref_music_management_summary">Керувати музикою з годинника</string>
     <string name="music_delete_confirm_description">Ви впевнені, що хочете видалити \"%1$s\"?</string>
-    <string name="music_delete_multiple_confirm_description">Ви впевнені, що хочете видалити \"%1$d\" пісень?</string>
+    <plurals name="music_delete_multiple_confirm_description">
+        <item quantity="other">Ви впевнені, що хочете видалити \"%1$d\" пісень?</item>
+    </plurals>
     <string name="music_add_to_playlist">Додати в список відтворення</string>
     <string name="music_delete_from_playlist">Видалити зі списку відтворення</string>
     <string name="music_delete">Видалити пісню</string>
@@ -3414,7 +3436,9 @@
     <string name="backup_restore_importing_files_i_of_n">Імпорт файлів… %1$d з %2$d</string>
     <string name="backup_restore_importing_database">Імпорт бази даних…</string>
     <string name="backup_restore_importing_preferences">Імпорт налаштувань…</string>
-    <string name="backup_restore_warning_files">%1$d файли не вдалося відновити: \n%2$s</string>
+    <plurals name="backup_restore_warning_files">
+        <item quantity="other">%1$d файли не вдалося відновити: \n%2$s</item>
+    </plurals>
     <string name="backup_restore_export_complete">Експорт завершено</string>
     <string name="backup_restore_import_complete">Імпорт завершено</string>
     <string name="backup_restore_error_export">Не вдалося експортувати у zip-файл</string>
@@ -3551,7 +3575,9 @@
     <string name="notifications_app_icon_upload_to_device">Завантажити на пристрій</string>
     <string name="notifications_app_icon_nothing_selected">Виберіть принаймні один додаток для завантаження</string>
     <string name="notifications_app_icon_uploading">Значки будуть завантажені у фоновому режимі. Ви можете закрити цю дію</string>
-    <string name="notifications_app_icon_uploading_confirm_description">Ви впевнені, що хочете завантажити %1$d іконок програм?</string>
+    <plurals name="notifications_app_icon_uploading_confirm_description">
+        <item quantity="other">Ви впевнені, що хочете завантажити %1$d іконок програм?</item>
+    </plurals>
     <string name="pref_notifications_app_icon_upload_title">Значки програм для сповіщень про завантаження</string>
     <string name="pref_notifications_app_icon_upload_summary">Завантаження значків програм сповіщень на пристрій</string>
     <string name="pref_huawei_activity_reminders">Нагадування про активність</string>
@@ -4101,7 +4127,9 @@
     <string name="activity_type_floorball">Флорбол</string>
     <string name="kind_waypoints">Маршрутні точки</string>
     <string name="kind_segments">Відрізки</string>
-    <string name="waypoint_count">Маршрутних точок: %d</string>
+    <plurals name="waypoint_count">
+        <item quantity="other">Маршрутних точок: %d</item>
+    </plurals>
     <string name="task_installing_route">Завантаження маршруту</string>
     <string name="route_upload_completed">Завантаження маршруту завершено</string>
     <string name="route_upload_failed">Не вдалося завантажити маршрут</string>

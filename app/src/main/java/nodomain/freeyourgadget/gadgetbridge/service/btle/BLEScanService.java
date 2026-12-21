@@ -215,10 +215,12 @@ public class BLEScanService extends Service {
         String content = getString(R.string.scan_not_scanning);
         if (isScanning) {
             icon = R.drawable.ic_bluetooth_searching;
-            if (scannedDevicesCount == 1) {
-                content = getString(R.string.scan_scanning_single_device);
-            } else if (scannedDevicesCount > 1) {
-                content = getString(R.string.scan_scanning_multiple_devices, scannedDevicesCount);
+            if (scannedDevicesCount > 0) {
+                content = getResources().getQuantityString(
+                        R.plurals.scan_scanning_devices,
+                        scannedDevicesCount,
+                        scannedDevicesCount
+                );
             } else {
                 content = getString(R.string.scan_scanning_all_devices);
             }

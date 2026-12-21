@@ -310,8 +310,11 @@ public class CasioLocationIndicatorActivity extends AbstractGBActivity {
             library.activeIndex = 0;
         }
         persistAndRefresh();
-        Toast.makeText(this, getString(R.string.casio_location_indicator_imported, imported.size()),
-                Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getResources().getQuantityString(
+                R.plurals.casio_location_indicator_imported,
+                imported.size(),
+                imported.size()
+        ), Toast.LENGTH_SHORT).show();
     }
 
     private void exportGpx(final Uri uri) {
